@@ -138,20 +138,25 @@
 .theme-toggle:hover {
   transform: rotate(-20deg);
 }
-/* Le bouton de langue a la même pastille que celui du thème, juste à côté. */
-.lang-toggle {
-  width: 40px;
+/* Le menu des langues a la même hauteur et le même fond que le bouton du thème. */
+.lang-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   height: 40px;
-  border-radius: 50%;
+  padding: 0 10px 0 12px;
+  border-radius: 20px;
   background: var(--muted);
   color: var(--foreground);
-  font-size: 13px;
-  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.lang-toggle:hover {
-  transform: scale(1.08);
+.lang-trigger .chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s;
+}
+.lang-trigger[data-state="open"] .chevron {
+  transform: rotate(180deg);
 }
 .theme-toggle svg {
   grid-area: 1 / 1;
@@ -219,7 +224,7 @@
     animation: none !important;
   }
   .nav-marker,
-  .lang-toggle,
+  .lang-trigger .chevron,
   .theme-toggle,
   .theme-toggle svg {
     transition: none;

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { Button } from "@/components/ui/button";
-import { LANG_COOKIE, type Content, type Lang } from "@/lib/i18n";
+import { LanguageMenu } from "@/components/language-menu";
+import { type Content, type Lang } from "@/lib/i18n";
 
 // Attributs d'un élément qui apparaît au défilement, décalé de son rang pour
 // que les éléments d'une même liste montent l'un après l'autre.
@@ -173,14 +174,6 @@ export function Portfolio({ lang, content }: { lang: Lang; content: Content }) {
     });
   };
 
-  // Le choix est gardé un an : il passe avant la langue du navigateur.
-  const switchLang = () => {
-    const next: Lang = lang === "fr" ? "en" : "fr";
-    document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-    window.location.assign(`/${window.location.hash}`);
-    if (window.location.pathname === "/") window.location.reload();
-  };
-
   const sections = [
     { id: "intro", label: ui.nav.intro },
     { id: "about", label: ui.nav.about },
@@ -195,14 +188,9 @@ export function Portfolio({ lang, content }: { lang: Lang; content: Content }) {
 
   return (
     <div className="min-h-screen bg-background text-foreground relative">
-      <button
-        onClick={switchLang}
-        className="lang-toggle fixed top-8 right-20 z-20"
-        aria-label={ui.langLabel}
-        title={ui.langLabel}
-      >
-        {lang === "fr" ? "EN" : "FR"}
-      </button>
+      <div className="fixed top-8 right-20 z-20">
+        <LanguageMenu lang={lang} label={ui.langLabel} />
+      </div>
 
       <button
         ref={themeButtonRef}

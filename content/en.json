@@ -841,7 +841,7 @@
   ],
   "ui": {
     "themeLabel": "Toggle theme",
-    "langLabel": "Switch the site to French",
+    "langLabel": "Choose language",
     "navTo": "Go to",
     "nav": {
       "intro": "Introduction",
