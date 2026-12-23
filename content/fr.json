@@ -841,7 +841,7 @@
   ],
   "ui": {
     "themeLabel": "Changer le thème",
-    "langLabel": "Passer le site en anglais",
+    "langLabel": "Choisir la langue",
     "navTo": "Naviguer vers",
     "nav": {
       "intro": "Introduction",
