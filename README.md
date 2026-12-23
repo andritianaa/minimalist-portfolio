@@ -40,6 +40,6 @@ Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 
 The portfolio is designed to be easily customizable:
 
-- Update personal information in `app/page.tsx`
+- Update the texts in `content/fr.json` and `content/en.json` (same shape in both)
 - Modify colors and styling in `app/globals.css`
 - Add or remove sections as needed

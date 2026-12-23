@@ -838,5 +838,48 @@
       "handle": "+261 38 62 319 63",
       "url": "https://wa.me/261386231963"
     }
-  ]
+  ],
+  "ui": {
+    "themeLabel": "Changer le thème",
+    "langLabel": "Passer le site en anglais",
+    "navTo": "Naviguer vers",
+    "nav": {
+      "intro": "Introduction",
+      "about": "À Propos",
+      "experience": "Expériences",
+      "projects": "Projets",
+      "gallery": "Galerie",
+      "community": "Communautés",
+      "skills": "Compétences",
+      "thoughts": "Publications",
+      "connect": "Contact"
+    },
+    "and": "et",
+    "currently": "ACTUELLEMENT",
+    "expertise": "EXPERTISE",
+    "downloadCv": "Télécharger le CV",
+    "about": "À Propos",
+    "education": "FORMATION",
+    "languages": "LANGUES",
+    "contact": "CONTACT",
+    "experience": "Expériences Professionnelles",
+    "projects": "Projets Réalisés",
+    "viewProject": "Voir le projet",
+    "gallery": "Galerie",
+    "community": "Communautés & Réalisations",
+    "skills": "Compétences Techniques",
+    "publications": "Publications Récentes",
+    "readMore": "Lire plus",
+    "connect": "Restons en Contact",
+    "connectText": "Toujours ouvert pour échanger autour de nouveaux projets web, mobiles ou IA et d'opportunités de collaboration.",
+    "socials": "RÉSEAUX SOCIAUX",
+    "colon": " : ",
+    "basedIn": "Basé à",
+    "keywords": [
+      "développeur fullstack",
+      "développeur web Madagascar",
+      "portfolio développeur",
+      "intégration IA"
+    ]
+  }
 }
