@@ -7,7 +7,7 @@
   "hero": {
     "firstName": "Andritiana",
     "lastName": "Steve",
-    "tagline": "Développeur Fullstack et Lead technique, 4+ ans d'expérience. Je conçois et mets en ligne",
+    "tagline": "Développeur Fullstack et Lead technique, 4 ans d'expérience. Je conçois et mets en ligne",
     "highlights": [
       "des SaaS",
       "des applications mobiles",
@@ -18,21 +18,22 @@
     "current": {
       "status": "Ouvert à des opportunités",
       "domain": "Software Engineer · Full Stack & IA",
-      "experience": "4+ ans d'expérience · depuis février 2022"
+      "experience": "4 ans d'expérience · depuis février 2022"
     },
     "expertise": [
-      "React / Next.js",
-      "Node.js / Bun",
-      "PostgreSQL",
-      "SaaS",
-      "LLMs",
-      "Agentic AI"
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "Agents IA",
+      "LLM"
     ],
     "cvPath": "/CV-Andritiana-Steve-Rakotonimanana.pdf"
   },
   "about": {
     "paragraphs": [
-      "Développeur Fullstack et Lead technique, 4+ ans d'expérience. Je conçois et mets en ligne des SaaS de bout en bout : cadrage, architecture, web, mobile, paiement et déploiement.",
+      "Développeur Fullstack et Lead technique, 4 ans d'expérience. Je conçois et mets en ligne des SaaS de bout en bout : cadrage, architecture, web, mobile, paiement et déploiement.",
       "J'intègre l'IA dans les produits (LLM, RAG, agents, MCP). Très bonne communication avec les clients et les équipes."
     ],
     "education": [
