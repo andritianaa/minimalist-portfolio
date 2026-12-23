@@ -82,27 +82,30 @@
           {
             "name": "Le Petit Nid",
             "link": "https://c.lpn.mg",
-            "text": "gestion scolaire web et mobile, droits par rôle, journal d'audit, assistant IA et serveur MCP."
+            "text": "gestion scolaire web et mobile (présences, bulletins, emplois du temps, messagerie) pour toute l'école et les familles. Droits par rôle, journal d'audit, assistant IA et serveur MCP avec OAuth 2.1."
           },
           {
             "name": "Pandorra.ai",
             "link": "https://pandorra.ai",
-            "text": "SaaS de création de contenus par IA (vidéo, image, voix, texte)."
+            "text": "SaaS de création de contenus par IA (vidéo, image, voix, texte) : orchestration d'OpenAI, Fal.ai, ElevenLabs, RunwayML et Kling AI, abonnements et facturation par crédits."
           },
           {
             "name": "Voaaro",
             "link": "https://voaaro.com",
-            "text": "messagerie professionnelle en SaaS ou auto-hébergée, avec agenda, Drive et API d'envoi."
+            "text": "messagerie professionnelle en SaaS ou auto-hébergée : boîtes mail sur domaine personnalisé, agenda, Drive, newsletters et API d'envoi. Abonnements par Stripe et Mobile Money."
           },
           {
             "name": "YouSayBlue",
             "link": "https://yousayblue.com",
-            "text": "application web et mobile pour pratiquer l'anglais à l'oral, avec reconnaissance vocale."
+            "text": "application web et mobile d'anglais oral : 7 500 dialogues, reconnaissance vocale, API en Rust et backoffice."
           },
           {
             "name": "Selfhostsms",
             "link": "https://sms.araylab.com",
-            "text": "passerelle SMS auto-hébergée sur Android, avec API, campagnes et automatisations."
+            "text": "passerelle SMS auto-hébergée sur téléphones Android : API, campagnes, automatisations, boîte de réception partagée et vente de licences en ligne."
+          },
+          {
+            "text": "Déploiements sans interruption (Docker, GitHub Actions), supervision et sauvegardes."
           },
           {
             "text": "Publication sur Google Play et l'App Store ; paiements Stripe, Google Pay et Apple Pay."
@@ -130,32 +133,32 @@
         "location": "",
         "items": [
           {
-            "text": "30+ applications web, SaaS et mobiles livrées de A à Z, du cadrage à la maintenance."
+            "text": "30+ applications web, SaaS et mobiles livrées de A à Z : cadrage, maquettes, développement, déploiement et maintenance."
           },
           {
             "name": "Tiakaly",
             "link": "https://tiakaly.com",
-            "text": "carte interactive de bonnes adresses, abonnement par Mobile Money, montage vidéo."
+            "text": "guide de bonnes adresses avec carte interactive synchronisée avec Instagram, recherche géolocalisée et abonnement payant par Mobile Money. Montage des vidéos pour les réseaux sociaux."
           },
           {
             "name": "FlowSimplicity",
             "link": "https://play.google.com/store/apps/details?id=com.flowsimplicity.app",
-            "text": "application mobile de gestion d'interventions (GMAO), sur Google Play."
+            "text": "application mobile de gestion d'interventions (GMAO) publiée sur Google Play : planification, suivi GPS, stocks, rapports PDF et mode hors-ligne."
           },
           {
             "name": "Apply Now",
             "link": "https://cv.araylab.com",
-            "text": "CV et lettres de motivation générés par IA selon l'offre."
+            "text": "CV et lettres de motivation générés par IA selon l'offre, dix fournisseurs d'IA au choix, export PDF."
           },
           {
             "name": "Maka",
             "link": "https://maka.araylab.com",
-            "text": "gestionnaire de téléchargements pour Windows et Linux."
+            "text": "gestionnaire de téléchargements Windows et Linux : reprise après coupure, extension navigateur."
           },
           {
             "name": "Sowell",
             "link": "https://sowell.app",
-            "text": "frontend d'un SaaS de gestion immobilière, tests End-to-End (Cypress)."
+            "text": "interfaces d'un SaaS de gestion de patrimoine immobilier, tests End-to-End automatisés (Cypress)."
           }
         ],
         "tech": [
@@ -178,15 +181,15 @@
         "location": "Antananarivo, Madagascar",
         "items": [
           {
-            "text": "Lead technique du réseau social Teratany et de la plateforme citoyenne Hevitro."
-          },
-          {
-            "text": "Encadrement de l'équipe, architecture, CI/CD, fonctionnalités temps réel et géospatiales."
+            "text": "Lead technique du réseau social Teratany : publications, messagerie, traduction intégrée et carte des contenus."
           },
           {
             "name": "Hevitro",
             "link": "https://hevitro.com",
-            "text": "plateforme citoyenne d'idées, de votes et de signalements."
+            "text": "plateforme citoyenne d'idées, de votes et de signalements, avec carte interactive, messagerie et modération."
+          },
+          {
+            "text": "Encadrement de l'équipe, architecture, code reviews, CI/CD et infrastructures Docker et Kubernetes."
           }
         ],
         "tech": [
