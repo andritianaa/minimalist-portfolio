@@ -82,27 +82,27 @@
           {
             "name": "Le Petit Nid",
             "link": "https://c.lpn.mg",
-            "text": "gestion scolaire web et mobile (présences, bulletins, emplois du temps, messagerie) pour toute l'école et les familles. Droits par rôle, journal d'audit, assistant IA et serveur MCP avec OAuth 2.1."
+            "text": "gestion scolaire web et mobile, droits par rôle, journal d'audit, assistant IA et serveur MCP (OAuth 2.1)."
           },
           {
             "name": "Pandorra.ai",
             "link": "https://pandorra.ai",
-            "text": "SaaS de création de contenus par IA (vidéo, image, voix, texte) : orchestration d'OpenAI, Fal.ai, ElevenLabs, RunwayML et Kling AI, abonnements et facturation par crédits."
+            "text": "SaaS de création de contenus par IA (OpenAI, Fal.ai, ElevenLabs, RunwayML, Kling AI), avec abonnements."
           },
           {
             "name": "Voaaro",
             "link": "https://voaaro.com",
-            "text": "messagerie professionnelle en SaaS ou auto-hébergée : boîtes mail sur domaine personnalisé, agenda, Drive, newsletters et API d'envoi. Abonnements par Stripe et Mobile Money."
+            "text": "messagerie pro en SaaS ou auto-hébergée, avec agenda, Drive, API d'envoi et abonnements Stripe."
           },
           {
             "name": "YouSayBlue",
             "link": "https://yousayblue.com",
-            "text": "application web et mobile d'anglais oral : 7 500 dialogues, reconnaissance vocale, API en Rust et backoffice."
+            "text": "application web et mobile d'anglais oral, reconnaissance vocale, 7 500 dialogues, API en Rust."
           },
           {
             "name": "Selfhostsms",
             "link": "https://sms.araylab.com",
-            "text": "passerelle SMS auto-hébergée sur téléphones Android : API, campagnes, automatisations, boîte de réception partagée et vente de licences en ligne."
+            "text": "passerelle SMS auto-hébergée sur Android, avec API, campagnes, automatisations et vente de licences."
           },
           {
             "text": "Déploiements sans interruption (Docker, GitHub Actions), supervision et sauvegardes."
@@ -138,12 +138,12 @@
           {
             "name": "Tiakaly",
             "link": "https://tiakaly.com",
-            "text": "guide de bonnes adresses avec carte interactive synchronisée avec Instagram, recherche géolocalisée et abonnement payant par Mobile Money. Montage des vidéos pour les réseaux sociaux."
+            "text": "carte interactive de bonnes adresses liée à Instagram, abonnement par Mobile Money, montage vidéo."
           },
           {
             "name": "FlowSimplicity",
             "link": "https://play.google.com/store/apps/details?id=com.flowsimplicity.app",
-            "text": "application mobile de gestion d'interventions (GMAO) publiée sur Google Play : planification, suivi GPS, stocks, rapports PDF et mode hors-ligne."
+            "text": "application mobile de GMAO sur Google Play, avec suivi GPS, stocks, rapports PDF et mode hors-ligne."
           },
           {
             "name": "Apply Now",
@@ -153,7 +153,7 @@
           {
             "name": "Maka",
             "link": "https://maka.araylab.com",
-            "text": "gestionnaire de téléchargements Windows et Linux : reprise après coupure, extension navigateur."
+            "text": "gestionnaire de téléchargements Windows et Linux, avec reprise après coupure et extension navigateur."
           },
           {
             "name": "Sowell",
@@ -186,7 +186,7 @@
           {
             "name": "Hevitro",
             "link": "https://hevitro.com",
-            "text": "plateforme citoyenne d'idées, de votes et de signalements, avec carte interactive, messagerie et modération."
+            "text": "plateforme citoyenne d'idées, de votes et de signalements, avec carte interactive et modération."
           },
           {
             "text": "Encadrement de l'équipe, architecture, code reviews, CI/CD et infrastructures Docker et Kubernetes."
