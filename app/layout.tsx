@@ -26,14 +26,14 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://andritiana.tech"), // Remplacer par votre domaine
+  metadataBase: new URL("https://andritiana.vercel.app"), // Remplacer par votre domaine
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: `${content.hero.firstName} ${content.hero.lastName} - ${content.hero.current.domain}`,
     description: `${content.hero.tagline} ${content.hero.highlights.join(", ")}. Basé à ${content.hero.location}. ${content.hero.availability}.`,
-    url: "https://andritiana.tech",
+    url: "https://andritiana.vercel.app",
     siteName: `${content.hero.firstName} ${content.hero.lastName} Portfolio`,
     locale: "fr_FR",
     type: "website",

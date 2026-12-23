@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://andritiana.tech'; // Remplacer par votre domaine
+  const baseUrl = 'https://andritiana.vercel.app'; // Remplacer par votre domaine
 
   return [
     {

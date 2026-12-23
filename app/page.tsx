@@ -425,6 +425,22 @@ export default function Home() {
 
                 <div className="space-y-4">
                   <div className="text-sm text-muted-foreground font-mono">
+                    LANGUES
+                  </div>
+                  <ul className="space-y-1">
+                    {content.about.languages.map((language) => (
+                      <li key={language.name} className="text-foreground">
+                        {language.name}{" "}
+                        <span className="text-sm text-muted-foreground">
+                          : {language.level}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="text-sm text-muted-foreground font-mono">
                     CONTACT
                   </div>
                   <div className="space-y-2">
@@ -474,7 +490,7 @@ export default function Home() {
                   className="group grid lg:grid-cols-12 gap-4 sm:gap-8 py-6 sm:py-8 border-b border-border/50 hover:border-border transition-colors duration-500"
                 >
                   <div className="lg:col-span-3">
-                    <div className="text-xl sm:text-2xl font-light text-muted-foreground group-hover:text-foreground transition-colors duration-500">
+                    <div className="text-lg sm:text-xl font-light text-muted-foreground group-hover:text-foreground transition-colors duration-500">
                       {job.year}
                     </div>
                   </div>
@@ -485,13 +501,31 @@ export default function Home() {
                         {job.role}
                       </h3>
                       <div className="text-muted-foreground">{job.company}</div>
-                      <div className="text-xs text-muted-foreground mt-1">
-                        {job.location}
-                      </div>
+                      {job.location && (
+                        <div className="text-xs text-muted-foreground mt-1">
+                          {job.location}
+                        </div>
+                      )}
                     </div>
-                    <p className="text-muted-foreground leading-relaxed max-w-lg">
-                      {job.description}
-                    </p>
+                    <ul className="list-disc pl-4 space-y-1.5 text-muted-foreground leading-relaxed max-w-xl">
+                      {job.items.map((item) => (
+                        <li key={item.text}>
+                          {"link" in item && item.link && (
+                            <>
+                              <Link
+                                href={item.link}
+                                target="_blank"
+                                className="text-foreground underline underline-offset-4 decoration-muted-foreground/50 hover:decoration-foreground transition-colors duration-300"
+                              >
+                                {item.name}
+                              </Link>
+                              {" : "}
+                            </>
+                          )}
+                          {item.text}
+                        </li>
+                      ))}
+                    </ul>
                     <div className="flex flex-wrap gap-2 gap-y-1 mt-2 lg:mt-0">
                       {job.tech.map((tech) => (
                         <span
@@ -879,9 +913,8 @@ export default function Home() {
               </h2>
               <div className="space-y-6">
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-                  Toujours ouvert pour échanger autour de belles problématiques
-                  d'architecture, de nouveaux défis backend ou d'opportunités de
-                  collaboration.
+                  Toujours ouvert pour échanger autour de nouveaux projets web, mobiles
+                  ou IA et d'opportunités de collaboration.
                 </p>
                 <div className="space-y-4">
                   <Link
