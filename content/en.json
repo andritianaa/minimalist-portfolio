@@ -34,7 +34,7 @@
   "about": {
     "paragraphs": [
       "Full Stack Developer and Tech Lead with 4 years of experience. I design and ship SaaS products end to end: scoping, architecture, web, mobile, payments and deployment.",
-      "I build AI into products (LLM, RAG, agents, MCP). Strong communication with clients and teams."
+      "I build AI into products (LLM, RAG, agents, MCP). Used to handling sensitive data, KYC and payments. Strong communication with clients and teams."
     ],
     "education": [
       {
@@ -83,7 +83,7 @@
           {
             "name": "Le Petit Nid",
             "link": "https://c.lpn.mg",
-            "text": "school management on web and mobile, role-based access, audit log, AI assistant and MCP server (OAuth 2.1)."
+            "text": "school management on web and mobile, sensitive data on minors, role-based access, audit log, AI and MCP."
           },
           {
             "name": "Pandorra.ai",
@@ -93,7 +93,7 @@
           {
             "name": "Voaaro",
             "link": "https://voaaro.com",
-            "text": "business email as SaaS or self-hosted, with calendar, Drive, sending API and Stripe subscriptions."
+            "text": "business email as SaaS or self-hosted, sending API, Stripe subscriptions, invoices and refunds."
           },
           {
             "name": "YouSayBlue",
@@ -187,7 +187,7 @@
           {
             "name": "Hevitro",
             "link": "https://hevitro.com",
-            "text": "civic platform for ideas, votes and reports, with interactive map and moderation."
+            "text": "civic platform with identity verification (KYC), votes, reports, interactive map and moderation."
           },
           {
             "text": "Team leadership, architecture, code reviews, CI/CD, Docker and Kubernetes infrastructure."
@@ -661,6 +661,32 @@
       ]
     },
     {
+      "title": "SECURITY & COMPLIANCE",
+      "bgMuted": true,
+      "skills": [
+        {
+          "name": "KYC",
+          "iconUrl": ""
+        },
+        {
+          "name": "Data privacy",
+          "iconUrl": ""
+        },
+        {
+          "name": "Role-based access control",
+          "iconUrl": ""
+        },
+        {
+          "name": "Audit logs",
+          "iconUrl": ""
+        },
+        {
+          "name": "OAuth 2.1",
+          "iconUrl": ""
+        }
+      ]
+    },
+    {
       "title": "PRACTICES",
       "bgMuted": true,
       "skills": [
@@ -674,10 +700,6 @@
         },
         {
           "name": "SQL",
-          "iconUrl": ""
-        },
-        {
-          "name": "Security",
           "iconUrl": ""
         },
         {
