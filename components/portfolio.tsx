@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { Button } from "@/components/ui/button";
-import content from "./content.json";
+import { LANG_COOKIE, type Content, type Lang } from "@/lib/i18n";
 
 // Attributs d'un élément qui apparaît au défilement, décalé de son rang pour
 // que les éléments d'une même liste montent l'un après l'autre.
@@ -18,7 +18,8 @@ type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { ready: Promise<void> };
 };
 
-export default function Home() {
+export function Portfolio({ lang, content }: { lang: Lang; content: Content }) {
+  const { ui } = content;
   const [activeSection, setActiveSection] = useState("");
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
@@ -172,26 +173,42 @@ export default function Home() {
     });
   };
 
+  // Le choix est gardé un an : il passe avant la langue du navigateur.
+  const switchLang = () => {
+    const next: Lang = lang === "fr" ? "en" : "fr";
+    document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+    window.location.assign(`/${window.location.hash}`);
+    if (window.location.pathname === "/") window.location.reload();
+  };
+
   const sections = [
-    { id: "intro", label: "Introduction" },
-    { id: "about", label: "À Propos" },
-    { id: "experience", label: "Expériences" },
-    { id: "projects", label: "Projets" },
-    { id: "gallery", label: "Galerie" },
-    { id: "community", label: "Communautés" },
-    { id: "skills", label: "Compétences" },
-    { id: "thoughts", label: "Publications" },
-    { id: "connect", label: "Contact" },
+    { id: "intro", label: ui.nav.intro },
+    { id: "about", label: ui.nav.about },
+    { id: "experience", label: ui.nav.experience },
+    { id: "projects", label: ui.nav.projects },
+    { id: "gallery", label: ui.nav.gallery },
+    { id: "community", label: ui.nav.community },
+    { id: "skills", label: ui.nav.skills },
+    { id: "thoughts", label: ui.nav.thoughts },
+    { id: "connect", label: ui.nav.connect },
   ];
 
   return (
     <div className="min-h-screen bg-background text-foreground relative">
-      {/* Theme Toggle Button */}
+      <button
+        onClick={switchLang}
+        className="lang-toggle fixed top-8 right-20 z-20"
+        aria-label={ui.langLabel}
+        title={ui.langLabel}
+      >
+        {lang === "fr" ? "EN" : "FR"}
+      </button>
+
       <button
         ref={themeButtonRef}
         onClick={toggleTheme}
         className="theme-toggle fixed top-8 right-8 z-20"
-        aria-label="Changer le thème"
+        aria-label={ui.themeLabel}
       >
         <svg
           className="sun"
@@ -230,7 +247,7 @@ export default function Home() {
                 onMouseEnter={() => setHoveredSection(section.id)}
                 onMouseLeave={() => setHoveredSection(null)}
                 className="block w-2 h-8 rounded-full bg-muted-foreground/30 hover:bg-muted-foreground/60 transition-colors duration-500"
-                aria-label={`Naviguer vers ${section.label}`}
+                aria-label={`${ui.navTo} ${section.label}`}
                 aria-current={activeSection === section.id ? "true" : undefined}
               />
               {hoveredSection === section.id &&
@@ -301,7 +318,7 @@ export default function Home() {
                     {" "}
                     {content.hero.highlights[1]}
                   </span>{" "}
-                  et
+                  {ui.and}
                   <span className="text-foreground">
                     {" "}
                     {content.hero.highlights[2]}
@@ -322,7 +339,7 @@ export default function Home() {
             <div className="lg:col-span-2 flex flex-col justify-start space-y-6 sm:space-y-8 mt-8 lg:mt-0">
               <div className="space-y-4">
                 <div className="text-sm text-muted-foreground font-mono">
-                  ACTUELLEMENT
+                  {ui.currently}
                 </div>
                 <div className="space-y-2">
                   <div className="text-foreground">
@@ -339,7 +356,7 @@ export default function Home() {
 
               <div className="space-y-4">
                 <div className="text-sm text-muted-foreground font-mono">
-                  EXPERTISE
+                  {ui.expertise}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {content.hero.expertise.map((skill) => (
@@ -371,7 +388,7 @@ export default function Home() {
                       d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                     />
                   </svg>
-                  Télécharger le CV
+                  {ui.downloadCv}
                 </Button>
               </Link>
             </div>
@@ -387,7 +404,7 @@ export default function Home() {
           className="py-20 sm:py-32 opacity-0"
         >
           <div className="space-y-12 sm:space-y-16">
-            <h2 className="text-3xl sm:text-4xl font-light">À Propos</h2>
+            <h2 className="text-3xl sm:text-4xl font-light">{ui.about}</h2>
 
             <div className="grid lg:grid-cols-2 gap-12">
               <div className="space-y-6">
@@ -404,7 +421,7 @@ export default function Home() {
               <div className="space-y-6">
                 <div className="space-y-4">
                   <div className="text-sm text-muted-foreground font-mono">
-                    FORMATION
+                    {ui.education}
                   </div>
                   <div className="space-y-3">
                     {content.about.education.map((edu, index) => (
@@ -425,14 +442,15 @@ export default function Home() {
 
                 <div className="space-y-4">
                   <div className="text-sm text-muted-foreground font-mono">
-                    LANGUES
+                    {ui.languages}
                   </div>
                   <ul className="space-y-1">
                     {content.about.languages.map((language) => (
                       <li key={language.name} className="text-foreground">
-                        {language.name}{" "}
+                        {language.name}
                         <span className="text-sm text-muted-foreground">
-                          : {language.level}
+                          {ui.colon}
+                          {language.level}
                         </span>
                       </li>
                     ))}
@@ -441,7 +459,7 @@ export default function Home() {
 
                 <div className="space-y-4">
                   <div className="text-sm text-muted-foreground font-mono">
-                    CONTACT
+                    {ui.contact}
                   </div>
                   <div className="space-y-2">
                     <Link
@@ -475,7 +493,7 @@ export default function Home() {
           <div className="space-y-12 sm:space-y-16">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
               <h2 className="text-3xl sm:text-4xl font-light">
-                Expériences Professionnelles
+                {ui.experience}
               </h2>
               <div className="text-sm text-muted-foreground font-mono">
                 {content.experience.period}
@@ -519,7 +537,7 @@ export default function Home() {
                               >
                                 {item.name}
                               </Link>
-                              {" : "}
+                              {ui.colon}
                             </>
                           )}
                           {item.text}
@@ -553,7 +571,7 @@ export default function Home() {
         >
           <div className="space-y-12 sm:space-y-16">
             <h2 className="text-3xl sm:text-4xl font-light">
-              Projets Réalisés
+              {ui.projects}
             </h2>
 
             <div className="grid gap-8 lg:grid-cols-2">
@@ -603,7 +621,7 @@ export default function Home() {
                         href={project.link}
                         className="flex items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300"
                       >
-                        <span>Voir le projet</span>
+                        <span>{ui.viewProject}</span>
                         <svg
                           className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
                           fill="none"
@@ -635,7 +653,7 @@ export default function Home() {
           className="py-20 sm:py-32 opacity-0"
         >
           <div className="space-y-12 sm:space-y-16">
-            <h2 className="text-3xl sm:text-4xl font-light">Galerie</h2>
+            <h2 className="text-3xl sm:text-4xl font-light">{ui.gallery}</h2>
 
             <div className="flex flex-wrap lg:flex-nowrap gap-4">
               {(() => {
@@ -711,7 +729,7 @@ export default function Home() {
         >
           <div className="space-y-12 sm:space-y-16">
             <h2 className="text-3xl sm:text-4xl font-light">
-              Communautés & Réalisations
+              {ui.community}
             </h2>
             <div className="space-y-8">
               {content.community.map((activity, index) => (
@@ -752,7 +770,7 @@ export default function Home() {
         >
           <div className="space-y-12 sm:space-y-16">
             <h2 className="text-3xl sm:text-4xl font-light">
-              Compétences Techniques
+              {ui.skills}
             </h2>
 
             {/* Les outils, avec leur logo, en cartes ; les savoir-faire sans
@@ -843,7 +861,7 @@ export default function Home() {
         >
           <div className="space-y-12 sm:space-y-16">
             <h2 className="text-3xl sm:text-4xl font-light">
-              Publications Récentes
+              {ui.publications}
             </h2>
             <div className="grid gap-6 sm:gap-8 lg:grid-cols-2">
               {content.publications.map((post, index) => (
@@ -876,7 +894,7 @@ export default function Home() {
                       {post.excerpt}
                     </p>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                      <span>Lire plus</span>
+                      <span>{ui.readMore}</span>
                       <svg
                         className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
                         fill="none"
@@ -909,12 +927,11 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 sm:gap-16">
             <div className="space-y-6 sm:space-y-8">
               <h2 className="text-3xl sm:text-4xl font-light">
-                Restons en Contact
+                {ui.connect}
               </h2>
               <div className="space-y-6">
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-                  Toujours ouvert pour échanger autour de nouveaux projets web, mobiles
-                  ou IA et d'opportunités de collaboration.
+                  {ui.connectText}
                 </p>
                 <div className="space-y-4">
                   <Link
@@ -948,7 +965,7 @@ export default function Home() {
 
             <div className="space-y-6 sm:space-y-8">
               <div className="text-sm text-muted-foreground font-mono">
-                RÉSEAUX SOCIAUX
+                {ui.socials}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {content.socials.map((social, index) => (

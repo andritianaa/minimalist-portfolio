@@ -138,6 +138,21 @@
 .theme-toggle:hover {
   transform: rotate(-20deg);
 }
+/* Le bouton de langue a la même pastille que celui du thème, juste à côté. */
+.lang-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lang-toggle:hover {
+  transform: scale(1.08);
+}
 .theme-toggle svg {
   grid-area: 1 / 1;
   width: 19px;
@@ -204,6 +219,7 @@
     animation: none !important;
   }
   .nav-marker,
+  .lang-toggle,
   .theme-toggle,
   .theme-toggle svg {
     transition: none;
