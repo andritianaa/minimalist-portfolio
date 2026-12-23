@@ -34,7 +34,7 @@
   "about": {
     "paragraphs": [
       "Développeur Fullstack et Lead technique, 4 ans d'expérience. Je conçois et mets en ligne des SaaS de bout en bout : cadrage, architecture, web, mobile, paiement et déploiement.",
-      "J'intègre l'IA dans les produits (LLM, RAG, agents, MCP). Très bonne communication avec les clients et les équipes."
+      "J'intègre l'IA dans les produits (LLM, RAG, agents, MCP). Habitué aux données sensibles, au KYC et aux paiements. Très bonne communication client et équipe."
     ],
     "education": [
       {
@@ -83,7 +83,7 @@
           {
             "name": "Le Petit Nid",
             "link": "https://c.lpn.mg",
-            "text": "gestion scolaire web et mobile, droits par rôle, journal d'audit, assistant IA et serveur MCP (OAuth 2.1)."
+            "text": "gestion scolaire web et mobile, données sensibles de mineurs, droits par rôle, journal d'audit, IA et MCP."
           },
           {
             "name": "Pandorra.ai",
@@ -93,7 +93,7 @@
           {
             "name": "Voaaro",
             "link": "https://voaaro.com",
-            "text": "messagerie pro en SaaS ou auto-hébergée, avec agenda, Drive, API d'envoi et abonnements Stripe."
+            "text": "messagerie pro en SaaS ou auto-hébergée, API d'envoi, abonnements Stripe, factures et remboursements."
           },
           {
             "name": "YouSayBlue",
@@ -187,7 +187,7 @@
           {
             "name": "Hevitro",
             "link": "https://hevitro.com",
-            "text": "plateforme citoyenne d'idées, de votes et de signalements, avec carte interactive et modération."
+            "text": "plateforme citoyenne avec vérification d'identité (KYC), votes, signalements, carte interactive et modération."
           },
           {
             "text": "Encadrement de l'équipe, architecture, code reviews, CI/CD et infrastructures Docker et Kubernetes."
@@ -661,6 +661,32 @@
       ]
     },
     {
+      "title": "SÉCURITÉ & CONFORMITÉ",
+      "bgMuted": true,
+      "skills": [
+        {
+          "name": "KYC",
+          "iconUrl": ""
+        },
+        {
+          "name": "Données personnelles",
+          "iconUrl": ""
+        },
+        {
+          "name": "Contrôle d'accès par rôle",
+          "iconUrl": ""
+        },
+        {
+          "name": "Journal d'audit",
+          "iconUrl": ""
+        },
+        {
+          "name": "OAuth 2.1",
+          "iconUrl": ""
+        }
+      ]
+    },
+    {
       "title": "MÉTHODES",
       "bgMuted": true,
       "skills": [
@@ -674,10 +700,6 @@
         },
         {
           "name": "SQL",
-          "iconUrl": ""
-        },
-        {
-          "name": "Sécurité",
           "iconUrl": ""
         },
         {
