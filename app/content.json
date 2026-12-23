@@ -560,6 +560,15 @@
       "title": "DEVOPS & BASES DE DONNÉES",
       "skills": [
         {
+          "name": "Git",
+          "iconUrl": "/icons/git.svg"
+        },
+        {
+          "name": "GitHub",
+          "iconUrl": "/icons/github.svg",
+          "mono": true
+        },
+        {
           "name": "Docker",
           "iconUrl": "/icons/docker.svg"
         },
@@ -629,6 +638,10 @@
       "bgMuted": true,
       "skills": [
         {
+          "name": "IA générative",
+          "iconUrl": ""
+        },
+        {
           "name": "Intégration de LLMs",
           "iconUrl": ""
         },
@@ -688,6 +701,10 @@
         },
         {
           "name": "Gestion de serveurs email",
+          "iconUrl": ""
+        },
+        {
+          "name": "Code review",
           "iconUrl": ""
         }
       ]
