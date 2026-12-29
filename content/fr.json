@@ -7,17 +7,17 @@
   "hero": {
     "firstName": "Andritiana",
     "lastName": "Steve",
-    "tagline": "Développeur Fullstack et Lead technique, 4 ans d'expérience. Je conçois et mets en ligne",
+    "tagline": "Full Stack & AI Engineer. De l'idée à la production, je construis",
     "highlights": [
-      "des SaaS",
+      "des produits web",
       "des applications mobiles",
-      "des produits intégrant l'IA"
+      "des produits IA"
     ],
     "availability": "Disponible pour de nouveaux projets",
     "location": "Antananarivo, Madagascar",
     "current": {
       "status": "Ouvert à des opportunités",
-      "domain": "Software Engineer · Full Stack & IA",
+      "domain": "Full Stack & AI Engineer",
       "experience": "4 ans d'expérience · depuis février 2022"
     },
     "expertise": [
@@ -33,7 +33,7 @@
   },
   "about": {
     "paragraphs": [
-      "Développeur Fullstack et Lead technique, 4 ans d'expérience. Je conçois et mets en ligne des SaaS de bout en bout : cadrage, architecture, web, mobile, paiement et déploiement.",
+      "Full Stack & AI Engineer et Lead technique, 4 ans d'expérience. Je conçois et mets en ligne des SaaS de bout en bout : cadrage, architecture, web, mobile, paiement et déploiement.",
       "J'intègre l'IA dans les produits (LLM, RAG, agents, MCP). Habitué aux données sensibles, au KYC et aux paiements. Très bonne communication client et équipe."
     ],
     "education": [
@@ -49,7 +49,7 @@
       }
     ],
     "contact": {
-      "email": "andritianasteve@gmail.com",
+      "email": "andritiana@voaaro.com",
       "phone": "+261 38 62 319 63",
       "address": "Antananarivo, Madagascar"
     },
@@ -399,6 +399,42 @@
       "link": null
     }
   ],
+  "work": {
+    "title": "Travailler avec moi",
+    "text": "Dites-moi ce que vous voulez construire ou remettre d'aplomb. On commence par un court échange sur votre problème, vos utilisateurs et vos contraintes, puis je vous envoie un périmètre clair et un devis.",
+    "offers": [
+      {
+        "title": "Construire votre produit",
+        "description": "SaaS ou application mobile, du cadrage à la mise en production.",
+        "points": [
+          "Cadrage, architecture et maquettes",
+          "Développement web et mobile",
+          "Paiement, déploiement et supervision"
+        ]
+      },
+      {
+        "title": "Ajouter l'IA à votre produit",
+        "description": "Des fonctions IA utiles, reliées à vos propres données.",
+        "points": [
+          "Assistants, agents et RAG",
+          "Serveurs MCP et intégration de LLM",
+          "Droits d'accès et données sensibles respectés"
+        ]
+      },
+      {
+        "title": "Reprendre un projet",
+        "description": "Une base de code existante remise sur de bonnes bases.",
+        "points": [
+          "Audit du code et de la sécurité",
+          "Tests, CI/CD et déploiements",
+          "Corrections, puis nouvelles fonctionnalités"
+        ]
+      }
+    ],
+    "email": "M'écrire",
+    "whatsapp": "WhatsApp",
+    "subject": "Nouveau projet"
+  },
   "gallery": [
     {
       "src": "/galerie/3.jpg",
@@ -870,6 +906,7 @@
       "about": "À Propos",
       "experience": "Expériences",
       "projects": "Projets",
+      "work": "Travailler avec moi",
       "gallery": "Galerie",
       "community": "Communautés",
       "skills": "Compétences",

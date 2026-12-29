@@ -7,17 +7,17 @@
   "hero": {
     "firstName": "Andritiana",
     "lastName": "Steve",
-    "tagline": "Full Stack Developer and Tech Lead with 4 years of experience. I design and ship",
+    "tagline": "Full Stack & AI Engineer. From idea to production, I build",
     "highlights": [
-      "SaaS products",
+      "web products",
       "mobile apps",
-      "AI-powered products"
+      "AI products"
     ],
     "availability": "Available for new projects",
     "location": "Antananarivo, Madagascar",
     "current": {
       "status": "Open to opportunities",
-      "domain": "Software Engineer · Full Stack & AI",
+      "domain": "Full Stack & AI Engineer",
       "experience": "4 years of experience · since February 2022"
     },
     "expertise": [
@@ -33,7 +33,7 @@
   },
   "about": {
     "paragraphs": [
-      "Full Stack Developer and Tech Lead with 4 years of experience. I design and ship SaaS products end to end: scoping, architecture, web, mobile, payments and deployment.",
+      "Full Stack & AI Engineer and Tech Lead with 4 years of experience. I design and ship SaaS products end to end: scoping, architecture, web, mobile, payments and deployment.",
       "I build AI into products (LLM, RAG, agents, MCP). Used to handling sensitive data, KYC and payments. Strong communication with clients and teams."
     ],
     "education": [
@@ -49,7 +49,7 @@
       }
     ],
     "contact": {
-      "email": "andritianasteve@gmail.com",
+      "email": "andritiana@voaaro.com",
       "phone": "+261 38 62 319 63",
       "address": "Antananarivo, Madagascar"
     },
@@ -399,6 +399,42 @@
       "link": null
     }
   ],
+  "work": {
+    "title": "Work with me",
+    "text": "Tell me what you want to build or fix. We start with a short call about your problem, your users and your constraints, then I send you a clear scope and a quote.",
+    "offers": [
+      {
+        "title": "Build your product",
+        "description": "SaaS or mobile app, from scoping to production.",
+        "points": [
+          "Scoping, architecture and design",
+          "Web and mobile development",
+          "Payments, deployment and monitoring"
+        ]
+      },
+      {
+        "title": "Add AI to your product",
+        "description": "Useful AI features, connected to your own data.",
+        "points": [
+          "Assistants, agents and RAG",
+          "MCP servers and LLM integration",
+          "Access rights and sensitive data respected"
+        ]
+      },
+      {
+        "title": "Take over a project",
+        "description": "An existing codebase put back on solid ground.",
+        "points": [
+          "Code and security audit",
+          "Tests, CI/CD and deployments",
+          "Fixes, then new features"
+        ]
+      }
+    ],
+    "email": "Email me",
+    "whatsapp": "WhatsApp",
+    "subject": "New project"
+  },
   "gallery": [
     {
       "src": "/galerie/3.jpg",
@@ -870,6 +906,7 @@
       "about": "About",
       "experience": "Experience",
       "projects": "Projects",
+      "work": "Work with me",
       "gallery": "Gallery",
       "community": "Communities",
       "skills": "Skills",

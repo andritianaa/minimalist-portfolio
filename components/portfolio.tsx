@@ -179,6 +179,7 @@ export function Portfolio({ lang, content }: { lang: Lang; content: Content }) {
     { id: "about", label: ui.nav.about },
     { id: "experience", label: ui.nav.experience },
     { id: "projects", label: ui.nav.projects },
+    { id: "work", label: ui.nav.work },
     { id: "gallery", label: ui.nav.gallery },
     { id: "community", label: ui.nav.community },
     { id: "skills", label: ui.nav.skills },
@@ -628,6 +629,67 @@ export function Portfolio({ lang, content }: { lang: Lang; content: Content }) {
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="work"
+          ref={(el) => {
+            const index = sections.findIndex((s) => s.id === "work");
+            if (index !== -1) sectionsRef.current[index] = el;
+          }}
+          className="py-20 sm:py-32 opacity-0"
+        >
+          <div className="space-y-12 sm:space-y-16">
+            <div className="space-y-6">
+              <h2 className="text-3xl sm:text-4xl font-light">
+                {content.work.title}
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
+                {content.work.text}
+              </p>
+            </div>
+
+            <div className="grid gap-6 lg:grid-cols-3">
+              {content.work.offers.map((offer, index) => (
+                <div
+                  key={offer.title}
+                  {...reveal(index, 120)}
+                  className="p-6 border border-border rounded-lg hover:border-muted-foreground/50 transition-colors duration-500 space-y-4"
+                >
+                  <h3 className="text-lg sm:text-xl font-medium">
+                    {offer.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {offer.description}
+                  </p>
+                  <ul className="list-disc pl-4 space-y-1.5 text-sm text-muted-foreground leading-relaxed">
+                    {offer.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <a
+                  href={`mailto:${content.about.contact.email}?subject=${encodeURIComponent(content.work.subject)}`}
+                >
+                  {content.work.email}
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a
+                  href="https://wa.me/261386231963"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {content.work.whatsapp}
+                </a>
+              </Button>
             </div>
           </div>
         </section>
