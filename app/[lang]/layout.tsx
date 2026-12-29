@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${content.hero.firstName} ${content.hero.lastName} - ${content.hero.current.domain} | Portfolio`,
-    description: `${content.hero.tagline} ${content.hero.highlights.join(", ")}. ${content.ui.basedIn} ${content.hero.location}. ${content.hero.availability}.`,
+    description: `${content.hero.tagline} ${content.hero.highlights.join(", ")}. ${content.ui.basedIn} ${content.hero.location}.`,
     keywords: [
       ...content.hero.expertise,
       ...content.ui.keywords,
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: {
       title: `${content.hero.firstName} ${content.hero.lastName} - ${content.hero.current.domain}`,
-      description: `${content.hero.tagline} ${content.hero.highlights.join(", ")}. ${content.ui.basedIn} ${content.hero.location}. ${content.hero.availability}.`,
+      description: `${content.hero.tagline} ${content.hero.highlights.join(", ")}. ${content.ui.basedIn} ${content.hero.location}.`,
       url: `${SITE_URL}/${lang}`,
       siteName: `${content.hero.firstName} ${content.hero.lastName} Portfolio`,
       locale: lang === "fr" ? "fr_FR" : "en_US",
