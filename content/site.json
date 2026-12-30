@@ -285,8 +285,8 @@
         },
         {
           "year": "2019",
-          "title": "J'entre à l'ISPM",
-          "text": "Informatique et Télécommunication, option Multimédia, TIC et IA, à l'Institut Supérieur Polytechnique de Madagascar. En parallèle, vice-président d'All For Christ ISPM jusqu'en 2021.",
+          "title": "J'entre à l'Université",
+          "text": "Informatique, Multimédia, Technologie de l'Information et de la Communication et Intelligence Artificielle, à l'Institut Supérieur Polytechnique de Madagascar. En parallèle, vice-président d'All For Christ ISPM jusqu'en 2021.",
           "image": "",
           "alt": "",
           "wide": false,
@@ -294,7 +294,7 @@
         },
         {
           "year": "2022",
-          "title": "Premier poste, lead technique",
+          "title": "Premier poste",
           "text": "Teratany, un réseau social malgache. J'y apprends à tenir une équipe, une architecture et une production en même temps. En novembre, je prends aussi mes premiers clients.",
           "image": "",
           "alt": "",
@@ -388,7 +388,7 @@
         {
           "year": "2022",
           "title": "Licence, mention Bien",
-          "text": "Informatique et Télécommunication, option Multimédia, TIC et IA, à l'ISPM.",
+          "text": "Informatique, Multimédia, Technologie de l'Information et de la Communication et Intelligence Artificielle, à l'ISPM.",
           "image": "/galerie/3.jpg",
           "alt": "Sortie de promotion à l'ISPM, en toge avec des camarades",
           "wide": true,
@@ -1218,8 +1218,8 @@
         },
         {
           "year": "2019",
-          "title": "I start at ISPM",
-          "text": "Computer Science and Telecommunications, Multimedia, ICT and AI, at the Institut Supérieur Polytechnique de Madagascar. On the side, vice president of All For Christ ISPM until 2021.",
+          "title": "I start university",
+          "text": "Computer Science, Multimedia, Information and Communication Technology and Artificial Intelligence, at the Institut Supérieur Polytechnique de Madagascar. On the side, vice president of All For Christ ISPM until 2021.",
           "image": "",
           "alt": "",
           "wide": false,
@@ -1227,7 +1227,7 @@
         },
         {
           "year": "2022",
-          "title": "First job, tech lead",
+          "title": "First job",
           "text": "Teratany, a Malagasy social network. That is where I learn to hold a team, an architecture and a production environment at once. In November I also take on my first clients.",
           "image": "",
           "alt": "",
@@ -1321,7 +1321,7 @@
         {
           "year": "2022",
           "title": "Bachelor's degree, graded Good",
-          "text": "Computer Science and Telecommunications, Multimedia, ICT and AI, at ISPM.",
+          "text": "Computer Science, Multimedia, Information and Communication Technology and Artificial Intelligence, at ISPM.",
           "image": "/galerie/3.jpg",
           "alt": "Graduation at ISPM, in gowns with classmates",
           "wide": true,

@@ -54,9 +54,9 @@ export function Craft({ craft, calendar, lang }: { craft: Site["craft"]; calenda
   );
 }
 
-function JobDetail({ job, t, open }: { job: Job; t: Labels; open: boolean }) {
+function JobDetail({ job, t }: { job: Job; t: Labels }) {
   return (
-    <details className="job" open={open}>
+    <details className="job" open>
       <summary>
         <span className="job-role">{job.role}</span>
         <span>{job.company}</span>
@@ -109,7 +109,7 @@ export function Journey({ journey, calendar, lang, t }: JourneyProps) {
               <div className="year-body">
                 <h3 className="rise">{item.title}</h3>
                 <p className="rise">{withCounts(item.text, calendar, lang)}</p>
-                {item.jobs.map((job, i) => <JobDetail key={job.company} job={job as Job} t={t} open={i === 0} />)}
+                {item.jobs.map((job) => <JobDetail key={job.company} job={job as Job} t={t} />)}
               </div>
               {item.image ? (
                 <div className="year-photo rise">
