@@ -281,6 +281,8 @@
           "image": "",
           "alt": "",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": []
         },
         {
@@ -290,6 +292,8 @@
           "image": "",
           "alt": "",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": []
         },
         {
@@ -299,6 +303,8 @@
           "image": "",
           "alt": "",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": [
             {
               "role": "Lead Développeur Fullstack & DevOps",
@@ -392,6 +398,8 @@
           "image": "/galerie/3.jpg",
           "alt": "Sortie de promotion à l'ISPM, en toge avec des camarades",
           "wide": true,
+          "poster": "",
+          "posterAlt": "",
           "jobs": []
         },
         {
@@ -401,6 +409,8 @@
           "image": "/galerie/2.jpg",
           "alt": "Andritiana au micro pendant l'info session du GDSC ISPM",
           "wide": false,
+          "poster": "/galerie/cloud-devops-101.png",
+          "posterAlt": "Affiche de Cloud and DevOps 101, au club Google de la Co-operative University of Kenya, avec Andritiana Steve parmi les intervenants",
           "jobs": []
         },
         {
@@ -410,6 +420,8 @@
           "image": "/galerie/4.jpg",
           "alt": "Mon poste de travail",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": [
             {
               "role": "Lead Développeur Fullstack",
@@ -477,10 +489,12 @@
         {
           "year": "2026",
           "title": "Ingénieur, officiellement",
-          "text": "Je soutiens mon mémoire de Master, mention Bien. C'est aussi mon année la plus productive : {2026} contributions sur GitHub et trois produits mis en ligne : Voaaro pour les e-mails, Socketly pour le temps réel, et la plateforme de l'école Le Petit Nid.",
+          "text": "Je soutiens mon mémoire de Master, mention Bien. C'est aussi mon année la plus productive : {2026} contributions sur GitHub et six produits mis en ligne : Voaaro pour les e-mails, Socketly pour le temps réel, YouSayBlue pour l'anglais à l'oral, Halo pour Windows, Maka pour les téléchargements, et la plateforme de l'école Le Petit Nid.",
           "image": "/publications/7434115894135451648.jpg",
           "alt": "Soutenance du mémoire à l'ISPM",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": []
         }
       ]
@@ -1214,6 +1228,8 @@
           "image": "",
           "alt": "",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": []
         },
         {
@@ -1223,6 +1239,8 @@
           "image": "",
           "alt": "",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": []
         },
         {
@@ -1232,6 +1250,8 @@
           "image": "",
           "alt": "",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": [
             {
               "role": "Lead Full Stack Developer & DevOps",
@@ -1325,6 +1345,8 @@
           "image": "/galerie/3.jpg",
           "alt": "Graduation at ISPM, in gowns with classmates",
           "wide": true,
+          "poster": "",
+          "posterAlt": "",
           "jobs": []
         },
         {
@@ -1334,6 +1356,8 @@
           "image": "/galerie/2.jpg",
           "alt": "Andritiana speaking at the GDSC ISPM info session",
           "wide": false,
+          "poster": "/galerie/cloud-devops-101.png",
+          "posterAlt": "Poster for Cloud and DevOps 101, by the Google club of the Co-operative University of Kenya, with Andritiana Steve among the speakers",
           "jobs": []
         },
         {
@@ -1343,6 +1367,8 @@
           "image": "/galerie/4.jpg",
           "alt": "My setup",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": [
             {
               "role": "Lead Full Stack Developer",
@@ -1410,10 +1436,12 @@
         {
           "year": "2026",
           "title": "Officially an engineer",
-          "text": "I defend my Master's thesis, graded Good. It is also my most productive year: {2026} contributions on GitHub and three products put online: Voaaro for email, Socketly for real time, and the platform of Le Petit Nid school.",
+          "text": "I defend my Master's thesis, graded Good. It is also my most productive year: {2026} contributions on GitHub and six products put online: Voaaro for email, Socketly for real time, YouSayBlue for spoken English, Halo for Windows, Maka for downloads, and the platform of Le Petit Nid school.",
           "image": "/publications/7434115894135451648.jpg",
           "alt": "Thesis defence at ISPM",
           "wide": false,
+          "poster": "",
+          "posterAlt": "",
           "jobs": []
         }
       ]

@@ -109,6 +109,7 @@ export function Journey({ journey, calendar, lang, t }: JourneyProps) {
               <div className="year-body">
                 <h3 className="rise">{item.title}</h3>
                 <p className="rise">{withCounts(item.text, calendar, lang)}</p>
+                {item.poster ? <Image className="year-poster rise" src={asset(item.poster)} alt={item.posterAlt} width={374} height={358} /> : null}
                 {item.jobs.map((job) => <JobDetail key={job.company} job={job as Job} t={t} />)}
               </div>
               {item.image ? (

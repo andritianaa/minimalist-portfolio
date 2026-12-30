@@ -195,6 +195,7 @@ a.more-item:hover { background: var(--surface); }
 .year-wide .year-body > p { max-width: 62ch; }
 .year-photo { grid-column: 9 / -1; }
 .year-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 65%; border-radius: 16px; }
+.year-poster { width: 100%; max-width: 374px; height: auto; margin-top: 28px; border-radius: 16px; }
 .year-land .year-body { grid-column: 5 / 8; }
 .year-land .year-photo { grid-column: 8 / -1; }
 .year-land .year-photo img { aspect-ratio: 987 / 571; object-position: 50% 50%; }
