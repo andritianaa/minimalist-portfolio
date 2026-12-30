@@ -70,6 +70,22 @@
           "featured": true
         },
         {
+          "title": "Voaaro",
+          "line": "La messagerie pro sur votre domaine",
+          "description": "Messagerie professionnelle en SaaS ou auto-hébergée : boîtes mail sur son propre domaine, agenda, Drive, newsletters et API d'envoi. Abonnements par Stripe et Mobile Money.",
+          "image": "/projets/voaaro-fr.jpg",
+          "tech": [
+            "SaaS",
+            "Rust",
+            "React",
+            "React Native",
+            "Stripe",
+            "API d'envoi"
+          ],
+          "link": "https://voaaro.com",
+          "featured": true
+        },
+        {
           "title": "Pandorra.ai",
           "line": "Des influenceurs créés par l'IA",
           "description": "Plateforme de création d'influenceurs IA (visage, voix, vidéo et lip-sync cohérents). Orchestration backend multi-providers, files de traitement asynchrone, abonnements et facturation par crédits.",
@@ -170,22 +186,6 @@
             "Bilingue"
           ],
           "link": "https://cv.araylab.com",
-          "featured": false
-        },
-        {
-          "title": "Voaaro",
-          "line": "La messagerie pro sur votre domaine",
-          "description": "Messagerie professionnelle en SaaS ou auto-hébergée : boîtes mail sur son propre domaine, agenda, Drive, newsletters et API d'envoi. Abonnements par Stripe et Mobile Money.",
-          "image": "/projets/voaaro.jpg",
-          "tech": [
-            "SaaS",
-            "Rust",
-            "React",
-            "React Native",
-            "Stripe",
-            "API d'envoi"
-          ],
-          "link": "https://voaaro.com",
           "featured": false
         },
         {
@@ -469,7 +469,7 @@
         {
           "year": "2026",
           "title": "Ingénieur, officiellement",
-          "text": "Je soutiens mon mémoire de Master, mention Bien. C'est aussi mon année la plus productive : {2026} contributions sur GitHub, et Halo sort en version 1.0 en open source.",
+          "text": "Je soutiens mon mémoire de Master, mention Bien. C'est aussi mon année la plus productive : {2026} contributions sur GitHub et trois produits mis en ligne : Voaaro pour les e-mails, Socketly pour le temps réel, et la plateforme de l'école Le Petit Nid.",
           "image": "/publications/7434115894135451648.jpg",
           "alt": "Soutenance du mémoire à l'ISPM",
           "jobs": []
@@ -998,6 +998,22 @@
           "featured": true
         },
         {
+          "title": "Voaaro",
+          "line": "Business email on your own domain",
+          "description": "Business email as SaaS or self-hosted: mailboxes on your own domain, calendar, Drive, newsletters and sending API. Subscriptions through Stripe and Mobile Money.",
+          "image": "/projets/voaaro-en.jpg",
+          "tech": [
+            "SaaS",
+            "Rust",
+            "React",
+            "React Native",
+            "Stripe",
+            "Sending API"
+          ],
+          "link": "https://voaaro.com",
+          "featured": true
+        },
+        {
           "title": "Pandorra.ai",
           "line": "Influencers created by AI",
           "description": "Platform for creating AI influencers (consistent face, voice, video and lip-sync). Multi-provider backend orchestration, asynchronous processing queues, subscriptions and credit-based billing.",
@@ -1098,22 +1114,6 @@
             "Bilingual"
           ],
           "link": "https://cv.araylab.com",
-          "featured": false
-        },
-        {
-          "title": "Voaaro",
-          "line": "Business email on your own domain",
-          "description": "Business email as SaaS or self-hosted: mailboxes on your own domain, calendar, Drive, newsletters and sending API. Subscriptions through Stripe and Mobile Money.",
-          "image": "/projets/voaaro.jpg",
-          "tech": [
-            "SaaS",
-            "Rust",
-            "React",
-            "React Native",
-            "Stripe",
-            "Sending API"
-          ],
-          "link": "https://voaaro.com",
           "featured": false
         },
         {
@@ -1397,7 +1397,7 @@
         {
           "year": "2026",
           "title": "Officially an engineer",
-          "text": "I defend my Master's thesis, graded Good. It is also my most productive year: {2026} contributions on GitHub, and Halo ships version 1.0 as open source.",
+          "text": "I defend my Master's thesis, graded Good. It is also my most productive year: {2026} contributions on GitHub and three products put online: Voaaro for email, Socketly for real time, and the platform of Le Petit Nid school.",
           "image": "/publications/7434115894135451648.jpg",
           "alt": "Thesis defence at ISPM",
           "jobs": []
