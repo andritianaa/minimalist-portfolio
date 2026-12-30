@@ -1,7 +1,6 @@
 {
   "meta": {
-    "year": "2026",
-    "copyright": "© 2026 Andritiana Steve Rakotonimanana. All rights reserved.",
+    "copyright": "© {year} Andritiana Steve Rakotonimanana. All rights reserved.",
     "madeIn": "Made with passion in Madagascar"
   },
   "hero": {
@@ -211,8 +210,8 @@
   "projects": [
     {
       "title": "Le Petit Nid",
-      "description": "School management on web and mobile for administrators, teachers, parents and students: attendance, report cards, timetables and messaging. Role-based access, audit log, AI assistant and MCP server.",
-      "image": "/lpn.jpg",
+      "description": "The school's public website and its management platform on web and mobile, for administrators, teachers, parents and students: attendance, report cards, timetables and messaging. Role-based access, audit log, AI assistant and MCP server.",
+      "image": "/projets/lpn-en.jpg",
       "tech": [
         "Next.js",
         "React Native",
@@ -220,7 +219,7 @@
         "MCP",
         "Docker"
       ],
-      "link": "https://c.lpn.mg"
+      "link": "https://lpn.mg"
     },
     {
       "title": "Pandorra.ai",
@@ -238,7 +237,7 @@
     {
       "title": "Voaaro",
       "description": "Business email as SaaS or self-hosted: mailboxes on your own domain, calendar, Drive, newsletters and sending API. Subscriptions through Stripe and Mobile Money.",
-      "image": "/voaaro.jpg",
+      "image": "/projets/voaaro.jpg",
       "tech": [
         "SaaS",
         "Rust",
@@ -252,7 +251,7 @@
     {
       "title": "YouSayBlue",
       "description": "Web and mobile app for practising spoken English: you act out real dialogues out loud and the app shows the word that trips you up. Speech recognition and 7,500 dialogues.",
-      "image": "/yousayblue.jpg",
+      "image": "/projets/yousayblue.jpg",
       "tech": [
         "React Native",
         "Expo",
@@ -265,7 +264,7 @@
     {
       "title": "Selfhostsms",
       "description": "Self-hosted SMS gateway: send, receive, run campaigns and automations from your own Android phones, on your own server. Lifetime licence, no per-message cost; one school sent more than 16,000 SMS with it in a month.",
-      "image": "/selfhostsms.jpg",
+      "image": "/projets/selfhostsms.jpg",
       "tech": [
         "SaaS",
         "API",
@@ -275,9 +274,22 @@
       "link": "https://sms.araylab.com"
     },
     {
+      "title": "Socketly",
+      "description": "Realtime engine compatible with the Pusher protocol: keep your SDKs and your code, only the host and the keys change. Private, encrypted and presence channels, webhooks, dashboard and website in 7 languages.",
+      "image": "/projets/socketly.jpg",
+      "tech": [
+        "Go",
+        "WebSocket",
+        "NATS",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "link": "https://socketly.araylab.com"
+    },
+    {
       "title": "Tiakaly",
       "description": "Guide to the best places in Madagascar (300+ places tested, 210k+ followers): search by dish, place or mood, interactive map and favourites. Geolocated spots API with PostGIS and radius search.",
-      "image": "/tiakaly.png",
+      "image": "/projets/tiakaly.jpg",
       "tech": [
         "NestJS",
         "PostgreSQL",
@@ -301,7 +313,7 @@
     {
       "title": "Apply Now",
       "description": "Generates a resume and cover letter tailored to each job from a single career profile. Encrypted personal API key, 10 AI providers + local Ollama, PDF export, FR/EN interface.",
-      "image": "/applynow.jpg",
+      "image": "/projets/applynow-en.jpg",
       "tech": [
         "AI",
         "LLM",
@@ -314,7 +326,7 @@
     {
       "title": "Maka",
       "description": "Free download manager for Windows and Linux: multiple connections, resume after interruption, YouTube/TikTok/Instagram videos, torrents, scheduler and browser extension. No account, no tracking, 7 languages.",
-      "image": "/maka.webp",
+      "image": "/projets/maka-en.jpg",
       "tech": [
         "Desktop",
         "Windows",
@@ -338,7 +350,7 @@
     {
       "title": "Hevitro",
       "description": "Civic platform in production: ideas, reports, interactive map, news feed, voting, moderation and messaging. Modular backend with a KYC pipeline and role management, built to scale.",
-      "image": "/hevitro.png",
+      "image": "/projets/hevitro-en.jpg",
       "tech": [
         "NestJS",
         "PostgreSQL",
@@ -348,22 +360,9 @@
       "link": "https://hevitro.com"
     },
     {
-      "title": "Teratany",
-      "description": "Mobile and web social network: post feed, profiles, connections, messaging, built-in translation and content heat map. REST backend and multi-service Kubernetes deployment. Currently offline, redesign in progress.",
-      "image": "/teratany.png",
-      "tech": [
-        "NestJS",
-        "PostgreSQL",
-        "Kubernetes",
-        "Docker",
-        "Redis"
-      ],
-      "link": null
-    },
-    {
       "title": "Halo",
-      "description": "Smart notch and everyday tools for Windows 10 and 11, written in Rust with GPUI, Zed's GPU-accelerated UI framework. Dashboard, Ctrl+Space launcher, notes, clipboard and encrypted vault, all local and open source.",
-      "image": "/halo.jpg",
+      "description": "Notch and everyday tools for Windows 10 and 11: music, screenshots, clipboard, search, on-device translation, tasks, encrypted vault and notes. Written in Rust with GPUI, open source, no account, no tracking, 17 languages. Built on V-Notch and Quiet, two open source projects.",
+      "image": "/projets/halo-en.jpg",
       "tech": [
         "Rust",
         "GPUI",
@@ -371,7 +370,7 @@
         "Desktop",
         "Open source"
       ],
-      "link": "https://github.com/andritianaa/halo"
+      "link": "https://halo.araylab.com"
     },
     {
       "title": "Adnalyze",

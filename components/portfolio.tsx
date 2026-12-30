@@ -20,8 +20,20 @@ type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { ready: Promise<void> };
 };
 
-export function Portfolio({ lang, content }: { lang: Lang; content: Content }) {
+export function Portfolio({
+  lang,
+  content,
+  buildYear,
+}: {
+  lang: Lang;
+  content: Content;
+  buildYear: number;
+}) {
   const { ui } = content;
+  // La page est générée d'avance : l'année du serveur sert au premier rendu,
+  // celle du visiteur la remplace dès que la page s'anime.
+  const [year, setYear] = useState(buildYear);
+  useEffect(() => setYear(new Date().getFullYear()), []);
   const [activeSection, setActiveSection] = useState("");
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
@@ -285,7 +297,7 @@ export function Portfolio({ lang, content }: { lang: Lang; content: Content }) {
             <div className="lg:col-span-3 space-y-6 sm:space-y-8">
               <div className="space-y-3 sm:space-y-2">
                 <div className="text-sm text-muted-foreground font-mono tracking-wider">
-                  PORTFOLIO / {content.meta.year}
+                  PORTFOLIO / {year}
                 </div>
                 <h1 className="text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight">
                   {content.hero.firstName}
@@ -1050,7 +1062,7 @@ export function Portfolio({ lang, content }: { lang: Lang; content: Content }) {
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 sm:gap-8">
             <div className="space-y-2">
               <div className="text-sm text-muted-foreground">
-                {content.meta.copyright}
+                {content.meta.copyright.replace("{year}", String(year))}
               </div>
               <div className="text-xs text-muted-foreground">
                 {content.meta.madeIn}
