@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { LanguageMenu } from "@/components/language-menu";
 import { type Content, type Lang } from "@/lib/i18n";
 import { SHOW_OFFERS } from "@/lib/flags";
+import { toggleTheme } from "@/lib/theme";
 
 // Attributs d'un élément qui apparaît au défilement, décalé de son rang pour
 // que les éléments d'une même liste montent l'un après l'autre.
@@ -16,9 +17,6 @@ const reveal = (index = 0, step = 80) => ({
   style: { "--reveal-delay": `${Math.min(index, 6) * step}ms` } as CSSProperties,
 });
 
-type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => void) => { ready: Promise<void> };
-};
 
 export function Portfolio({
   lang,
@@ -37,7 +35,6 @@ export function Portfolio({
   const [activeSection, setActiveSection] = useState("");
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
   const sectionsRef = useRef<(HTMLElement | null)[]>([]);
-  const themeButtonRef = useRef<HTMLButtonElement>(null);
 
   // Entrée de chaque section et de ses éléments, une seule fois.
   useEffect(() => {
@@ -146,47 +143,6 @@ export function Portfolio({
     };
   }, []);
 
-  // Même geste que maka.araylab.com : le nouveau thème s'ouvre en cercle
-  // depuis le bouton, là où le navigateur connaît les View Transitions.
-  const toggleTheme = () => {
-    const root = document.documentElement;
-    const apply = () => {
-      const dark = root.classList.toggle("dark");
-      try {
-        localStorage.setItem("theme", dark ? "dark" : "light");
-      } catch {}
-    };
-    const doc = document as ViewTransitionDocument;
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const button = themeButtonRef.current;
-    if (!doc.startViewTransition || reduced || !button) return apply();
-
-    const b = button.getBoundingClientRect();
-    const x = b.left + b.width / 2;
-    const y = b.top + b.height / 2;
-    const r = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y),
-    );
-    doc.startViewTransition(apply).ready.then(() => {
-      root.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${r}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 650,
-          easing: "cubic-bezier(0.2, 0.7, 0.2, 1)",
-          pseudoElement: "::view-transition-new(root)",
-        },
-      );
-    });
-  };
-
   const sections = [
     { id: "intro", label: ui.nav.intro },
     { id: "about", label: ui.nav.about },
@@ -207,8 +163,7 @@ export function Portfolio({
       </div>
 
       <button
-        ref={themeButtonRef}
-        onClick={toggleTheme}
+        onClick={(event) => toggleTheme(event.currentTarget)}
         className="theme-toggle fixed top-8 right-8 z-20"
         aria-label={ui.themeLabel}
       >

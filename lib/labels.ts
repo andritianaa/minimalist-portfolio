@@ -11,8 +11,7 @@ const fr = {
   copyEmail: "Copier mon email",
   copied: "Email copié",
   theme: "Changer de thème",
-  language: "English",
-  languageHint: "Read this page in English",
+  language: "Changer de langue",
   open: "Ouvrir",
   opens: "s'ouvre dans un nouvel onglet",
   years: "Choisir une année",
@@ -24,6 +23,10 @@ const fr = {
   previous: "L'édition 2026 de ce site reste en ligne :",
   elsewhere: "Ailleurs",
   home: "Accueil",
+  statsOn: "Ce site mesure ses visites et reconnaît celles qui reviennent, pour lui seul.",
+  statsRefuse: "Refuser",
+  statsOff: "Vos visites ne sont pas mesurées.",
+  statsAccept: "Accepter",
 };
 
 export type Labels = typeof fr;
@@ -39,8 +42,7 @@ const en: Labels = {
   copyEmail: "Copy my email",
   copied: "Email copied",
   theme: "Toggle theme",
-  language: "Français",
-  languageHint: "Lire cette page en français",
+  language: "Change language",
   open: "Open",
   opens: "opens in a new tab",
   years: "Choose a year",
@@ -52,6 +54,10 @@ const en: Labels = {
   previous: "The 2026 edition of this site is still online:",
   elsewhere: "Elsewhere",
   home: "Home",
+  statsOn: "This site measures its visits and recognises returning ones, for its own use only.",
+  statsRefuse: "Opt out",
+  statsOff: "Your visits are not measured.",
+  statsAccept: "Opt in",
 };
 
 export const labels: Record<Lang, Labels> = { fr, en };

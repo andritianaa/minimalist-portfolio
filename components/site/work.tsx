@@ -30,7 +30,7 @@ export function Work({ work, t }: { work: Site["work"]; t: Labels }) {
   const featured = work.projects.filter((p) => p.featured);
   const others = work.projects.filter((p) => !p.featured);
   return (
-    <section className="block" id="projects">
+    <section className="block" id="projects" data-section="projects">
       <div className="lead-row">
         <h2 className="rise">{work.title}</h2>
         <p className="rise statement">{work.text}</p>
@@ -45,7 +45,7 @@ export function Work({ work, t }: { work: Site["work"]; t: Labels }) {
         </ol>
         <div className="work-list">
           {featured.map((p) => (
-            <article key={p.title} id={slug(p.title)} data-project className="project rise">
+            <article key={p.title} id={slug(p.title)} data-project data-look={p.title} className="project rise">
               <ProjectLink project={p} t={t} className="project-shot">
                 <Shot project={p} sizes="(min-width: 1000px) 66vw, 100vw" />
               </ProjectLink>

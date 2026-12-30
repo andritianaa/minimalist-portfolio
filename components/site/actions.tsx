@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { CheckIcon, CopyIcon, DownloadIcon, ThemeIcon, WhatsappIcon } from "@/components/site/icons";
+import { CheckIcon, CopyIcon, DownloadIcon, MoonIcon, SunIcon, WhatsappIcon } from "@/components/site/icons";
 import { asset } from "@/lib/api";
-import { LANG_COOKIE, type Lang } from "@/lib/i18n";
 import type { Labels } from "@/lib/labels";
 import type { Site } from "@/lib/site";
+import { toggleTheme } from "@/lib/theme";
 import { track } from "@/lib/track";
 
 export function CopyEmail({ email, t, plain }: { email: string; t: Labels; plain?: boolean }) {
@@ -53,36 +53,22 @@ export function Actions({ contact, t, place }: { contact: Site["contact"]; t: La
   );
 }
 
+// Deux états seulement, clair et sombre : le bouton montre celui où il mène.
 export function ThemeToggle({ t }: { t: Labels }) {
-  function toggle() {
-    const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
-    document.documentElement.classList.toggle("dark", next === "dark");
-    localStorage.setItem("theme", next);
-  }
   return (
-    <button type="button" className="icon-btn" onClick={toggle} aria-label={t.theme} title={t.theme}>
-      <ThemeIcon />
-    </button>
-  );
-}
-
-export function LanguageLink({ lang, t }: { lang: Lang; t: Labels }) {
-  const other = lang === "fr" ? "en" : "fr";
-  return (
-    <a
-      className="lang"
-      href={`/${other}`}
-      hrefLang={other}
-      lang={other}
-      title={t.languageHint}
-      aria-label={t.languageHint}
-      // Le choix est gardé un an : il passe avant la langue du navigateur.
-      onClick={() => {
-        document.cookie = `${LANG_COOKIE}=${other}; path=/; max-age=31536000; samesite=lax`;
+    <button
+      type="button"
+      className="icon-btn theme-btn"
+      onClick={(event) => {
+        const dark = document.documentElement.classList.contains("dark");
+        toggleTheme(event.currentTarget);
+        track("theme", dark ? "light" : "dark");
       }}
+      aria-label={t.theme}
+      title={t.theme}
     >
-      <span className="lang-long">{t.language}</span>
-      <span className="lang-short" aria-hidden="true">{other.toUpperCase()}</span>
-    </a>
+      <MoonIcon />
+      <SunIcon />
+    </button>
   );
 }

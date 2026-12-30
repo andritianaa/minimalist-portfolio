@@ -5,6 +5,7 @@ import { useMemo, useState, type PointerEvent } from "react";
 import { grouped, sum, totalOf, type Calendar } from "@/lib/counts";
 import type { Lang } from "@/lib/i18n";
 import type { Labels } from "@/lib/labels";
+import { track } from "@/lib/track";
 import { heights, ridgePath } from "@/lib/ridge";
 
 const WIDTH = 1000;
@@ -29,6 +30,11 @@ export function Landscape({ calendar, lang, t, caption }: Props) {
   const height = RISE + STEP * (years.length - 1);
   const read = year ?? years[years.length - 1];
   const days = calendar[read];
+
+  function choose(next: string | null) {
+    setYear(next);
+    if (next) track("year", next);
+  }
 
   function scrub(event: PointerEvent<SVGSVGElement>) {
     const box = event.currentTarget.getBoundingClientRect();
@@ -82,11 +88,11 @@ export function Landscape({ calendar, lang, t, caption }: Props) {
         </p>
         <p className="land-note">{caption}</p>
         <div className="land-years" role="group" aria-label={t.years}>
-          <button type="button" aria-pressed={year === null} onClick={() => setYear(null)}>
+          <button type="button" aria-pressed={year === null} onClick={() => choose(null)}>
             {t.all}
           </button>
           {years.map((y) => (
-            <button key={y} type="button" aria-pressed={year === y} onClick={() => setYear(y)}>
+            <button key={y} type="button" aria-pressed={year === y} onClick={() => choose(y)}>
               {y}
             </button>
           ))}

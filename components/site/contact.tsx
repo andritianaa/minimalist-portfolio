@@ -1,10 +1,11 @@
 import { Actions, CopyEmail } from "@/components/site/actions";
+import { Privacy } from "@/components/site/privacy";
 import type { Labels } from "@/lib/labels";
 import type { Site } from "@/lib/site";
 
 export function Contact({ site, t }: { site: Site; t: Labels }) {
   return (
-    <section className="contact panel" id="contact">
+    <section className="contact panel" id="contact" data-section="contact">
       <div className="lead-row">
         <h2 className="rise">{site.contact.title}</h2>
         <p className="rise statement">{site.contact.text}</p>
@@ -20,6 +21,7 @@ export function Contact({ site, t }: { site: Site; t: Labels }) {
             </li>
           ))}
         </ul>
+        <Privacy t={t} />
         <p className="foot-old">
           {t.previous}{" "}
           <a href="/2026">andritiana.vercel.app/2026</a>

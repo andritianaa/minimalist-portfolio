@@ -1,4 +1,5 @@
-import { LanguageLink, ThemeToggle } from "@/components/site/actions";
+import { ThemeToggle } from "@/components/site/actions";
+import { LanguageMenu } from "@/components/site/language-menu";
 import { asset } from "@/lib/api";
 import type { Lang } from "@/lib/i18n";
 import type { Labels } from "@/lib/labels";
@@ -16,7 +17,7 @@ export function Header({ site, lang, t }: { site: Site; lang: Lang; t: Labels })
         <a href="#contact">{t.contact}</a>
       </nav>
       <div className="top-tools">
-        <LanguageLink lang={lang} t={t} />
+        <LanguageMenu lang={lang} t={t} />
         <ThemeToggle t={t} />
         <a className="btn btn-small" href={asset(site.contact.cv)} download data-track="cv" data-target="menu">
           CV

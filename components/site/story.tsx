@@ -10,7 +10,7 @@ import type { Job, Site } from "@/lib/site";
 
 export function About({ about }: { about: Site["about"] }) {
   return (
-    <section className="block about">
+    <section className="block about" data-section="about">
       <div className="lead-row">
         <h2 className="rise">{about.title}</h2>
         <p className="rise statement">{about.text}</p>
@@ -31,7 +31,7 @@ export function Numbers({ numbers, calendar, lang }: { numbers: Site["numbers"];
   const [first, ...rest] = numbers.items;
   if (!first) return null;
   return (
-    <section className="numbers panel ember">
+    <section className="numbers panel ember" data-section="numbers">
       <h2 className="rise">{numbers.title}</h2>
       <p className="figure rise">
         <strong>{withCounts(first.value, calendar, lang)}</strong>
@@ -81,7 +81,7 @@ type JourneyProps = { journey: Site["journey"]; calendar: Calendar; lang: Lang; 
 export function Journey({ journey, calendar, lang, t }: JourneyProps) {
   const peak = Math.max(1, ...Object.values(calendar).flatMap((d) => heights(d)));
   return (
-    <section className="block" id="journey">
+    <section className="block" id="journey" data-section="journey">
       <h2 className="rise">{journey.title}</h2>
       <ol className="years">
         {journey.items.map((item) => {
@@ -121,7 +121,7 @@ export function Stack({ stack }: { stack: Site["stack"] }) {
   const withIcons = stack.groups.filter((g) => g.items.some((i) => i.icon));
   const plain = stack.groups.filter((g) => !g.items.some((i) => i.icon));
   return (
-    <section className="block stack">
+    <section className="block stack" data-section="stack">
       <h2 className="rise">{stack.title}</h2>
       {withIcons.map((g) => (
         <div key={g.title} className="tools rise">
@@ -157,7 +157,7 @@ export function Stack({ stack }: { stack: Site["stack"] }) {
 
 export function Community({ community }: { community: Site["community"] }) {
   return (
-    <section className="block community">
+    <section className="block community" data-section="community">
       <div className="community-photos">
         {community.photos.map((p) => (
           <Image key={p.image} className="rise" src={asset(p.image)} alt={p.alt} width={1308} height={876} sizes="(min-width: 1000px) 55vw, 100vw" />
@@ -181,7 +181,7 @@ export function Community({ community }: { community: Site["community"] }) {
 
 export function Posts({ posts, t }: { posts: Site["posts"]; t: Labels }) {
   return (
-    <section className="block posts">
+    <section className="block posts" data-section="posts">
       <h2 className="rise">{posts.title}</h2>
       <ul className="posts-row">
         {posts.items.map((p) => (
