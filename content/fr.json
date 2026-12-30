@@ -209,44 +209,17 @@
   },
   "projects": [
     {
-      "title": "Le Petit Nid",
-      "description": "Site public de l'école et gestion scolaire web et mobile pour l'administration, les enseignants, les parents et les élèves : présences, bulletins, emplois du temps et messagerie. Droits par rôle, journal d'audit, assistant IA et serveur MCP.",
-      "image": "/projets/lpn.jpg",
+      "title": "Halo",
+      "description": "Encoche et outils du quotidien pour Windows 10 et 11 : musique, captures, presse-papiers, recherche, traduction sur le PC, tâches, coffre chiffré et notes. Écrit en Rust avec GPUI, open source, sans compte ni suivi, en 17 langues. Construit à partir de V-Notch et Quiet, deux projets libres.",
+      "image": "/projets/halo.jpg",
       "tech": [
-        "Next.js",
-        "React Native",
-        "PostgreSQL",
-        "MCP",
-        "Docker"
-      ],
-      "link": "https://lpn.mg"
-    },
-    {
-      "title": "Pandorra.ai",
-      "description": "Plateforme de création d'influenceurs IA (visage, voix, vidéo et lip-sync cohérents). Orchestration backend multi-providers, files de traitement asynchrone, abonnements et facturation par crédits.",
-      "image": "/pandorra.png",
-      "tech": [
-        "NestJS",
-        "TypeScript",
-        "BullMQ",
-        "OpenAI",
-        "RunwayML"
-      ],
-      "link": "https://pandorra.ai"
-    },
-    {
-      "title": "Voaaro",
-      "description": "Messagerie professionnelle en SaaS ou auto-hébergée : boîtes mail sur son propre domaine, agenda, Drive, newsletters et API d'envoi. Abonnements par Stripe et Mobile Money.",
-      "image": "/projets/voaaro.jpg",
-      "tech": [
-        "SaaS",
         "Rust",
-        "React",
-        "React Native",
-        "Stripe",
-        "API d'envoi"
+        "GPUI",
+        "Windows",
+        "Desktop",
+        "Open source"
       ],
-      "link": "https://voaaro.com"
+      "link": "https://halo.araylab.com"
     },
     {
       "title": "YouSayBlue",
@@ -260,6 +233,44 @@
         "Reconnaissance vocale"
       ],
       "link": "https://yousayblue.com"
+    },
+    {
+      "title": "Pandorra.ai",
+      "description": "Plateforme de création d'influenceurs IA (visage, voix, vidéo et lip-sync cohérents). Orchestration backend multi-providers, files de traitement asynchrone, abonnements et facturation par crédits.",
+      "image": "/projets/pandorra.jpg",
+      "tech": [
+        "NestJS",
+        "TypeScript",
+        "BullMQ",
+        "OpenAI",
+        "RunwayML"
+      ],
+      "link": "https://pandorra.ai"
+    },
+    {
+      "title": "Hevitro",
+      "description": "Plateforme citoyenne en production : idées, signalements, carte interactive, fil d'actualité, vote, modération et messagerie. Backend modulaire avec pipeline KYC et gestion des rôles, pensé pour la montée en charge.",
+      "image": "/projets/hevitro.jpg",
+      "tech": [
+        "NestJS",
+        "PostgreSQL",
+        "TypeScript",
+        "Docker"
+      ],
+      "link": "https://hevitro.com"
+    },
+    {
+      "title": "Le Petit Nid",
+      "description": "Site public de l'école et gestion scolaire web et mobile pour l'administration, les enseignants, les parents et les élèves : présences, bulletins, emplois du temps et messagerie. Droits par rôle, journal d'audit, assistant IA et serveur MCP.",
+      "image": "/projets/lpn.jpg",
+      "tech": [
+        "Next.js",
+        "React Native",
+        "PostgreSQL",
+        "MCP",
+        "Docker"
+      ],
+      "link": "https://lpn.mg"
     },
     {
       "title": "Selfhostsms",
@@ -287,6 +298,46 @@
       "link": "https://socketly.araylab.com"
     },
     {
+      "title": "Maka",
+      "description": "Gestionnaire de téléchargements gratuit pour Windows et Linux : connexions multiples, reprise après coupure, vidéos YouTube/TikTok/Instagram, torrents, planificateur et extension navigateur. Sans compte ni tracking, 7 langues.",
+      "image": "/projets/maka.jpg",
+      "tech": [
+        "Desktop",
+        "Windows",
+        "Linux",
+        "Extension navigateur",
+        "BitTorrent"
+      ],
+      "link": "https://maka.araylab.com"
+    },
+    {
+      "title": "Apply Now",
+      "description": "Génère un CV et une lettre de motivation adaptés à chaque offre à partir d'un profil de carrière unique. Clé API personnelle chiffrée, 10 fournisseurs d'IA + Ollama en local, export PDF, interface FR/EN.",
+      "image": "/projets/applynow.jpg",
+      "tech": [
+        "IA",
+        "LLM",
+        "Export PDF",
+        "Chiffrement",
+        "Bilingue"
+      ],
+      "link": "https://cv.araylab.com"
+    },
+    {
+      "title": "Voaaro",
+      "description": "Messagerie professionnelle en SaaS ou auto-hébergée : boîtes mail sur son propre domaine, agenda, Drive, newsletters et API d'envoi. Abonnements par Stripe et Mobile Money.",
+      "image": "/projets/voaaro.jpg",
+      "tech": [
+        "SaaS",
+        "Rust",
+        "React",
+        "React Native",
+        "Stripe",
+        "API d'envoi"
+      ],
+      "link": "https://voaaro.com"
+    },
+    {
       "title": "Tiakaly",
       "description": "Guide des meilleures adresses de Madagascar (300+ lieux testés, 210k+ abonnés) : recherche par plat, lieu ou ambiance, carte interactive et favoris. API de spots géolocalisés avec PostGIS et recherche par rayon.",
       "image": "/projets/tiakaly.jpg",
@@ -311,30 +362,16 @@
       "link": "https://play.google.com/store/apps/details?id=com.flowsimplicity.app"
     },
     {
-      "title": "Apply Now",
-      "description": "Génère un CV et une lettre de motivation adaptés à chaque offre à partir d'un profil de carrière unique. Clé API personnelle chiffrée, 10 fournisseurs d'IA + Ollama en local, export PDF, interface FR/EN.",
-      "image": "/projets/applynow.jpg",
+      "title": "Mibala Temps Réel",
+      "description": "Système de scoring temps réel avec WebSockets : gestion des événements de jeu, statistiques joueurs, classement supporters via Redis pub/sub.",
+      "image": "/mibala.png",
       "tech": [
-        "IA",
-        "LLM",
-        "Export PDF",
-        "Chiffrement",
-        "Bilingue"
+        "Socket.io",
+        "Node.js",
+        "MongoDB",
+        "Redis"
       ],
-      "link": "https://cv.araylab.com"
-    },
-    {
-      "title": "Maka",
-      "description": "Gestionnaire de téléchargements gratuit pour Windows et Linux : connexions multiples, reprise après coupure, vidéos YouTube/TikTok/Instagram, torrents, planificateur et extension navigateur. Sans compte ni tracking, 7 langues.",
-      "image": "/projets/maka.jpg",
-      "tech": [
-        "Desktop",
-        "Windows",
-        "Linux",
-        "Extension navigateur",
-        "BitTorrent"
-      ],
-      "link": "https://maka.araylab.com"
+      "link": null
     },
     {
       "title": "Sowell",
@@ -348,31 +385,6 @@
       "link": "https://sowell.app"
     },
     {
-      "title": "Hevitro",
-      "description": "Plateforme citoyenne en production : idées, signalements, carte interactive, fil d'actualité, vote, modération et messagerie. Backend modulaire avec pipeline KYC et gestion des rôles, pensé pour la montée en charge.",
-      "image": "/projets/hevitro.jpg",
-      "tech": [
-        "NestJS",
-        "PostgreSQL",
-        "TypeScript",
-        "Docker"
-      ],
-      "link": "https://hevitro.com"
-    },
-    {
-      "title": "Halo",
-      "description": "Encoche et outils du quotidien pour Windows 10 et 11 : musique, captures, presse-papiers, recherche, traduction sur le PC, tâches, coffre chiffré et notes. Écrit en Rust avec GPUI, open source, sans compte ni suivi, en 17 langues. Construit à partir de V-Notch et Quiet, deux projets libres.",
-      "image": "/projets/halo.jpg",
-      "tech": [
-        "Rust",
-        "GPUI",
-        "Windows",
-        "Desktop",
-        "Open source"
-      ],
-      "link": "https://halo.araylab.com"
-    },
-    {
       "title": "Adnalyze",
       "description": "SaaS d'analyse des campagnes Meta Ads : compte publicitaire relié en un clic, objectif principal défini à l'inscription pour adapter l'analyse à l'intention publicitaire. Détection automatique (leadgen, retargeting, e-commerce), score de lisibilité du compte, signaux et recommandations personnalisées, comparaison sectorielle des KPI (CPC, CTR, ROAS, CPA).",
       "image": "/adnalyze.jpg",
@@ -384,18 +396,6 @@
         "Recommandations"
       ],
       "link": "#"
-    },
-    {
-      "title": "Mibala Temps Réel",
-      "description": "Système de scoring temps réel avec WebSockets : gestion des événements de jeu, statistiques joueurs, classement supporters via Redis pub/sub.",
-      "image": "/mibala.png",
-      "tech": [
-        "Socket.io",
-        "Node.js",
-        "MongoDB",
-        "Redis"
-      ],
-      "link": null
     }
   ],
   "work": {
