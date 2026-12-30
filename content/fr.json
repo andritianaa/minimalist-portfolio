@@ -274,7 +274,7 @@
     },
     {
       "title": "Selfhostsms",
-      "description": "Passerelle SMS auto-hébergée : envoi, réception, campagnes et automatisations depuis ses propres téléphones Android, sur son propre serveur. Licence à vie, sans coût par message ; un lycée y a envoyé plus de 16 000 SMS en un mois.",
+      "description": "Passerelle SMS auto-hébergée : envoi, réception, campagnes et automatisations depuis ses propres téléphones Android, sur son propre serveur. Licence à vie, sans coût par message ; un seul client y envoie plus de 16 000 SMS chaque mois.",
       "image": "/projets/selfhostsms.jpg",
       "tech": [
         "SaaS",

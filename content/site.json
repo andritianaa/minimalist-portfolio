@@ -115,7 +115,7 @@
         },
         {
           "title": "Le Petit Nid",
-          "line": "Toute une école dans une plateforme",
+          "line": "Toute une école de 2 000 élèves, 3 500+ parents et 100+ profs dans une seule plateforme",
           "description": "Site public de l'école et gestion scolaire web et mobile pour l'administration, les enseignants, les parents et les élèves : présences, bulletins, emplois du temps et messagerie. Droits par rôle, journal d'audit, assistant IA et serveur MCP.",
           "image": "/projets/lpn.jpg",
           "tech": [
@@ -131,7 +131,7 @@
         {
           "title": "Selfhostsms",
           "line": "Vos SMS partent de vos téléphones",
-          "description": "Passerelle SMS auto-hébergée : envoi, réception, campagnes et automatisations depuis ses propres téléphones Android, sur son propre serveur. Licence à vie, sans coût par message ; un lycée y a envoyé plus de 16 000 SMS en un mois.",
+          "description": "Passerelle SMS auto-hébergée : envoi, réception, campagnes et automatisations depuis ses propres téléphones Android, sur son propre serveur. Licence à vie, sans coût par message ; un seul client y envoie plus de 16 000 SMS chaque mois.",
           "image": "/projets/selfhostsms.jpg",
           "tech": [
             "SaaS",
@@ -1048,7 +1048,7 @@
         },
         {
           "title": "Le Petit Nid",
-          "line": "A whole school in one platform",
+          "line": "A whole school of 2,000 students, 3,500+ parents and 100+ teachers in a single platform",
           "description": "The school's public website and its management platform on web and mobile, for administrators, teachers, parents and students: attendance, report cards, timetables and messaging. Role-based access, audit log, AI assistant and MCP server.",
           "image": "/projets/lpn-en.jpg",
           "tech": [
@@ -1064,7 +1064,7 @@
         {
           "title": "Selfhostsms",
           "line": "Your texts leave from your own phones",
-          "description": "Self-hosted SMS gateway: send, receive, run campaigns and automations from your own Android phones, on your own server. Lifetime licence, no per-message cost; one school sent more than 16,000 SMS with it in a month.",
+          "description": "Self-hosted SMS gateway: send, receive, run campaigns and automations from your own Android phones, on your own server. Lifetime licence, no per-message cost; a single client sends more than 16,000 SMS with it every month.",
           "image": "/projets/selfhostsms.jpg",
           "tech": [
             "SaaS",

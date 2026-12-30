@@ -274,7 +274,7 @@
     },
     {
       "title": "Selfhostsms",
-      "description": "Self-hosted SMS gateway: send, receive, run campaigns and automations from your own Android phones, on your own server. Lifetime licence, no per-message cost; one school sent more than 16,000 SMS with it in a month.",
+      "description": "Self-hosted SMS gateway: send, receive, run campaigns and automations from your own Android phones, on your own server. Lifetime licence, no per-message cost; a single client sends more than 16,000 SMS with it every month.",
       "image": "/projets/selfhostsms.jpg",
       "tech": [
         "SaaS",
