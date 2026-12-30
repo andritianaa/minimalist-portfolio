@@ -204,6 +204,9 @@ a.more-item:hover { background: var(--surface); }
 .year-wide .year-body > p { max-width: 62ch; }
 .year-photo { grid-column: 9 / -1; }
 .year-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 65%; border-radius: 16px; }
+.year-land .year-body { grid-column: 5 / 8; }
+.year-land .year-photo { grid-column: 8 / -1; }
+.year-land .year-photo img { aspect-ratio: 987 / 571; object-position: 50% 50%; }
 .job { background: var(--surface); border-radius: 16px; }
 .job summary { list-style: none; cursor: pointer; padding: 18px 48px 18px 20px; display: grid; position: relative; border-radius: 16px; }
 .job summary::-webkit-details-marker { display: none; }
@@ -320,8 +323,8 @@ a:hover > .post-shot img { transform: scale(1.03); }
   .year-num { grid-column: 1 / -1; }
   .year-ridge { grid-column: 1 / -1; order: 1; margin: 0; max-width: none; }
   .year-photo { order: 2; }
-  .year-body, .year-wide .year-body { grid-column: 1 / -1; }
-  .year-photo { grid-column: 1 / -1; }
+  .year-body, .year-wide .year-body, .year-land .year-body { grid-column: 1 / -1; }
+  .year-photo, .year-land .year-photo { grid-column: 1 / -1; }
   .tools h3, .tools ul { grid-column: 1 / -1; }
   .ideas { grid-template-columns: 1fr 1fr; }
   .community { grid-template-columns: 1fr; }

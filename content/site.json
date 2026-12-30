@@ -301,11 +301,21 @@
       "title": "Mon parcours, année par année",
       "items": [
         {
-          "year": "2019",
-          "title": "J'entre à l'ISPM",
-          "text": "Licence en Informatique et Télécommunication, option Multimédia, TIC et IA, à l'Institut Supérieur Polytechnique de Madagascar, obtenue avec mention Bien. En parallèle, vice-président d'All For Christ ISPM jusqu'en 2021.",
+          "year": "2018",
+          "title": "Bac série D",
+          "text": "Je l'obtiens à l'école Le Petit Nid Soavimbahoaka. Huit ans plus tard, je construis son site public et sa plateforme de gestion.",
           "image": "",
           "alt": "",
+          "wide": false,
+          "jobs": []
+        },
+        {
+          "year": "2019",
+          "title": "J'entre à l'ISPM",
+          "text": "Informatique et Télécommunication, option Multimédia, TIC et IA, à l'Institut Supérieur Polytechnique de Madagascar. En parallèle, vice-président d'All For Christ ISPM jusqu'en 2021.",
+          "image": "",
+          "alt": "",
+          "wide": false,
           "jobs": []
         },
         {
@@ -314,6 +324,7 @@
           "text": "Teratany, un réseau social malgache. J'y apprends à tenir une équipe, une architecture et une production en même temps. En novembre, je prends aussi mes premiers clients.",
           "image": "",
           "alt": "",
+          "wide": false,
           "jobs": [
             {
               "role": "Lead Développeur Fullstack & DevOps",
@@ -401,11 +412,21 @@
           ]
         },
         {
+          "year": "2022",
+          "title": "Licence, mention Bien",
+          "text": "Licence en Informatique et Télécommunication, option Multimédia, TIC et IA, à l'ISPM. Je la termine en travaillant déjà comme lead technique.",
+          "image": "/galerie/promotion.jpg",
+          "alt": "Sortie de promotion à l'ISPM, en toge avec des camarades",
+          "wide": true,
+          "jobs": []
+        },
+        {
           "year": "2023",
           "title": "Je prends le micro",
           "text": "Lead du Google Developer Students Club de l'ISPM : ateliers, hackathon, Robots Battle, tournoi HackerRank. La même année, j'aide à organiser le DevFest à Axian University et j'interviens en ligne sur le DevOps pour un club au Kenya.",
           "image": "/galerie/2.jpg",
           "alt": "Andritiana au micro pendant l'info session du GDSC ISPM",
+          "wide": false,
           "jobs": []
         },
         {
@@ -414,6 +435,7 @@
           "text": "Full remote avec le Canada. Je choisis les stacks, je relis le code et je mets en production plusieurs produits à la fois.",
           "image": "/galerie/4.jpg",
           "alt": "Mon poste de travail",
+          "wide": false,
           "jobs": [
             {
               "role": "Lead Développeur Fullstack",
@@ -484,6 +506,7 @@
           "text": "Je soutiens mon mémoire de Master, mention Bien. C'est aussi mon année la plus productive : {2026} contributions sur GitHub et trois produits mis en ligne : Voaaro pour les e-mails, Socketly pour le temps réel, et la plateforme de l'école Le Petit Nid.",
           "image": "/publications/7434115894135451648.jpg",
           "alt": "Soutenance du mémoire à l'ISPM",
+          "wide": false,
           "jobs": []
         }
       ]
@@ -1241,11 +1264,21 @@
       "title": "My journey, year by year",
       "items": [
         {
-          "year": "2019",
-          "title": "I start at ISPM",
-          "text": "Bachelor's degree in Computer Science and Telecommunications, Multimedia, ICT and AI, at the Institut Supérieur Polytechnique de Madagascar, graded Good. On the side, vice president of All For Christ ISPM until 2021.",
+          "year": "2018",
+          "title": "High school diploma, Series D",
+          "text": "I earn my baccalauréat in the science track at Le Petit Nid Soavimbahoaka. Eight years later, I build that school's public website and its management platform.",
           "image": "",
           "alt": "",
+          "wide": false,
+          "jobs": []
+        },
+        {
+          "year": "2019",
+          "title": "I start at ISPM",
+          "text": "Computer Science and Telecommunications, Multimedia, ICT and AI, at the Institut Supérieur Polytechnique de Madagascar. On the side, vice president of All For Christ ISPM until 2021.",
+          "image": "",
+          "alt": "",
+          "wide": false,
           "jobs": []
         },
         {
@@ -1254,6 +1287,7 @@
           "text": "Teratany, a Malagasy social network. That is where I learn to hold a team, an architecture and a production environment at once. In November I also take on my first clients.",
           "image": "",
           "alt": "",
+          "wide": false,
           "jobs": [
             {
               "role": "Lead Full Stack Developer & DevOps",
@@ -1341,11 +1375,21 @@
           ]
         },
         {
+          "year": "2022",
+          "title": "Bachelor's degree, graded Good",
+          "text": "Bachelor's degree in Computer Science and Telecommunications, Multimedia, ICT and AI, at ISPM. I finish it while already working as a tech lead.",
+          "image": "/galerie/promotion.jpg",
+          "alt": "Graduation at ISPM, in gowns with classmates",
+          "wide": true,
+          "jobs": []
+        },
+        {
           "year": "2023",
           "title": "I pick up the microphone",
           "text": "Lead of the Google Developer Students Club at ISPM: workshops, a hackathon, Robots Battle, a HackerRank tournament. The same year I help organise DevFest at Axian University and speak online about DevOps for a club in Kenya.",
           "image": "/galerie/2.jpg",
           "alt": "Andritiana speaking at the GDSC ISPM info session",
+          "wide": false,
           "jobs": []
         },
         {
@@ -1354,6 +1398,7 @@
           "text": "Fully remote with Canada. I choose the stacks, review the code and ship several products at the same time.",
           "image": "/galerie/4.jpg",
           "alt": "My setup",
+          "wide": false,
           "jobs": [
             {
               "role": "Lead Full Stack Developer",
@@ -1424,6 +1469,7 @@
           "text": "I defend my Master's thesis, graded Good. It is also my most productive year: {2026} contributions on GitHub and three products put online: Voaaro for email, Socketly for real time, and the platform of Le Petit Nid school.",
           "image": "/publications/7434115894135451648.jpg",
           "alt": "Thesis defence at ISPM",
+          "wide": false,
           "jobs": []
         }
       ]

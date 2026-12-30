@@ -111,10 +111,12 @@ export function Journey({ journey, calendar, lang, t }: JourneyProps) {
     <section className="block" id="journey" data-section="journey">
       <h2 className="rise">{journey.title}</h2>
       <ol className="years">
-        {journey.items.map((item) => {
-          const days = calendar[item.year];
+        {journey.items.map((item, at) => {
+          // Deux étapes la même année : la crête ne se montre qu'une fois.
+          const days = journey.items[at - 1]?.year === item.year ? undefined : calendar[item.year];
+          const shape = item.image ? (item.wide ? "year year-land" : "year") : "year year-wide";
           return (
-            <li key={item.year + item.title} className={item.image ? "year" : "year year-wide"}>
+            <li key={item.year + item.title} className={shape}>
               <div className="year-head">
                 <p className="year-num">{item.year}</p>
                 {days ? (
@@ -133,7 +135,7 @@ export function Journey({ journey, calendar, lang, t }: JourneyProps) {
               </div>
               {item.image ? (
                 <div className="year-photo rise">
-                  <Image src={asset(item.image)} alt={item.alt} width={1000} height={1000} sizes="(min-width: 1000px) 30vw, 100vw" />
+                  <Image src={asset(item.image)} alt={item.alt} width={1000} height={item.wide ? 578 : 1000} sizes="(min-width: 1000px) 42vw, 100vw" />
                 </div>
               ) : null}
             </li>
