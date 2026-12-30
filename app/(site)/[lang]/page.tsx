@@ -4,7 +4,8 @@ import { Behaviour } from "@/components/site/behaviour";
 import { Contact } from "@/components/site/contact";
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
-import { About, Community, Journey, Numbers, Posts, Stack } from "@/components/site/story";
+import { PrintCv } from "@/components/site/print-cv";
+import { About, Community, Craft, Journey, Numbers, Posts, Stack } from "@/components/site/story";
 import { Work } from "@/components/site/work";
 import { isLang } from "@/lib/i18n";
 import { labels } from "@/lib/labels";
@@ -27,6 +28,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <About about={site.about} />
         <Work work={site.work} t={t} />
         <Numbers numbers={site.numbers} calendar={calendar} lang={lang} />
+        {site.craft ? <Craft craft={site.craft} calendar={calendar} lang={lang} /> : null}
         <Journey journey={site.journey} calendar={calendar} lang={lang} t={t} />
         <Stack stack={site.stack} />
         <Community community={site.community} />
@@ -34,6 +36,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <Contact site={site} t={t} />
       </main>
       <Behaviour />
+      <PrintCv cv={site.contact.cv} lang={lang} />
     </>
   );
 }

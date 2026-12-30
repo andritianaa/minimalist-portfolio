@@ -10,6 +10,7 @@
   --panel-ink: #fbf6f2;
   --panel-muted: #b9aca4;
   --mono: brightness(0);
+  --nav: 71px;
   --edge: clamp(16px, 2.2vw, 32px);
   --gap: clamp(112px, 15vw, 220px);
   --small: clamp(0.875rem, 0.86rem + 0.1vw, 0.9375rem);
@@ -178,6 +179,17 @@ a.more-item:hover { background: var(--surface); }
 .figures strong { display: block; font-weight: 500; font-size: var(--head); line-height: 1; letter-spacing: -0.05em; margin-bottom: 12px; }
 .figures span { display: block; max-width: 24ch; }
 
+/* L'IA et moi */
+.craft { margin-top: var(--gap); padding-top: clamp(28px, 4vw, 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+.craft .lead-row { padding: 0 clamp(20px, 2.6vw, 44px); }
+.craft-sides { display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
+.craft-side { display: flex; flex-direction: column; justify-content: flex-end; }
+.craft-side figcaption { padding: 0 clamp(20px, 2.6vw, 44px) 20px; }
+.craft-side strong { display: block; font-weight: 500; font-size: clamp(3.2rem, min(11vw, 20svh), 12rem); line-height: 0.85; letter-spacing: -0.065em; margin-left: -0.04em; font-variant-numeric: lining-nums; }
+.craft-side span { display: block; margin-top: 18px; font-size: var(--lead); line-height: 1.2; letter-spacing: -0.02em; }
+.craft-side svg { width: 100%; height: clamp(90px, 20svh, 220px); fill: #752d18; }
+.craft-side + .craft-side svg { fill: var(--accent); }
+
 /* Parcours */
 .years { margin-top: clamp(56px, 8vw, 120px); display: grid; gap: clamp(80px, 11vw, 168px); }
 .year { display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px 24px; align-items: start; }
@@ -254,6 +266,42 @@ a:hover > .post-shot img { transform: scale(1.03); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* Sur ordinateur, ces panneaux tiennent entiers sous la barre du haut, et la
+   page s'arrête doucement dessus. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  html { scroll-snap-type: y proximity; scroll-padding-top: var(--nav); }
+  .screen { min-height: calc(100svh - var(--nav) - 16px); scroll-margin-top: 0; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; }
+  .screen h2 { font-size: clamp(2.25rem, min(4.6vw, 8.6svh), 4.75rem); }
+  .hero-words { padding-top: min(3vw, 4.4svh); }
+  .hero h1 { font-size: min(var(--giant), 34svh); }
+  .hero-side { margin-top: min(3vw, 4.4svh); }
+  .hero .land { flex: 1 1 auto; display: flex; flex-direction: column; margin-top: min(24px, 2svh); }
+  .hero .land-view { flex: 1 1 84px; height: 84px; }
+  .numbers, .contact { padding-top: min(4vw, 6svh); padding-bottom: min(4vw, 5svh); }
+  .numbers .figure { margin: 0; }
+  .numbers .figure strong { font-size: min(25vw, 39svh); }
+  .numbers .figure span { margin-top: min(3vw, 3.4svh); }
+  .numbers .figures { margin: 0; }
+  .contact { margin-bottom: 16px; }
+  .contact .mail { margin: 0; }
+  .contact .mail-text { font-size: min(7.6vw, 19svh); }
+  .contact .foot { margin-top: 0; }
+  .contact .foot-note { margin-top: 0; }
+}
+@media (min-width: 1000px) and (max-height: 780px) {
+  .hero-lead { max-width: none; }
+  .hero-words { padding-top: 3svh; }
+  .hero-side { margin-top: 3svh; }
+  .hero-status { max-width: 34ch; }
+  .hero .btn, .contact .btn { padding: 12px 22px; }
+  .land-foot { padding-bottom: 16px; }
+  .numbers .figure strong { font-size: min(25vw, 32svh); }
+  .numbers .figures strong { font-size: min(4vw, 8svh); margin-bottom: 6px; }
+  .craft { padding-top: 5svh; gap: 20px; }
+  .craft-side strong { font-size: min(9vw, 16svh); }
+  .craft-side span { margin-top: 10px; }
+}
+
 @media (max-width: 999px) {
   .top { grid-template-columns: 1fr auto; }
   .top-links { display: none; }
@@ -294,4 +342,16 @@ a:hover > .post-shot img { transform: scale(1.03); }
   .post-title { font-size: var(--body); }
   .post-title .arrow { display: none; }
   .figure strong { font-size: 27vw; }
+  .craft-sides { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* Sur le papier : le CV, pas la page */
+.print-cv { display: none; }
+#cv-frame { position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  body > *, main, .top, .skip { display: none !important; }
+  .print-cv { display: block !important; }
+  .print-cv img { width: 210mm; height: 296.5mm; }
 }

@@ -5,7 +5,7 @@ import type { Site } from "@/lib/site";
 
 export function Contact({ site, t }: { site: Site; t: Labels }) {
   return (
-    <section className="contact panel" id="contact" data-section="contact">
+    <section className="contact panel screen" id="contact" data-section="contact">
       <div className="lead-row">
         <h2 className="rise">{site.contact.title}</h2>
         <p className="rise statement">{site.contact.text}</p>
@@ -24,7 +24,7 @@ export function Contact({ site, t }: { site: Site; t: Labels }) {
         <Privacy t={t} />
         <p className="foot-old">
           {t.previous}{" "}
-          <a href="/2026">andritiana.vercel.app/2026</a>
+          <a href="/2026" target="_blank" rel="noreferrer">andritiana.vercel.app/2026</a>
         </p>
       </footer>
     </section>

@@ -31,7 +31,7 @@ export function Numbers({ numbers, calendar, lang }: { numbers: Site["numbers"];
   const [first, ...rest] = numbers.items;
   if (!first) return null;
   return (
-    <section className="numbers panel ember" data-section="numbers">
+    <section className="numbers panel ember screen" data-section="numbers">
       <h2 className="rise">{numbers.title}</h2>
       <p className="figure rise">
         <strong>{withCounts(first.value, calendar, lang)}</strong>
@@ -43,6 +43,33 @@ export function Numbers({ numbers, calendar, lang }: { numbers: Site["numbers"];
             <strong>{withCounts(n.value, calendar, lang)}</strong>
             <span>{n.label}</span>
           </p>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// Avant et avec l'IA, à la même échelle : l'écart se voit au lieu de se dire.
+export function Craft({ craft, calendar, lang }: { craft: Site["craft"]; calendar: Calendar; lang: Lang }) {
+  const sides = [craft.before, craft.after].map((side) => ({ ...side, days: calendar[side.year] ?? [] }));
+  const peak = Math.max(1, ...sides.flatMap((s) => heights(s.days)));
+  return (
+    <section className="craft panel screen" data-section="craft">
+      <div className="lead-row">
+        <h2 className="rise">{craft.title}</h2>
+        <p className="rise statement">{craft.text}</p>
+      </div>
+      <div className="craft-sides">
+        {sides.map((s) => (
+          <figure key={s.year} className="craft-side">
+            <figcaption className="rise">
+              <strong>{grouped(sum(s.days), lang)}</strong>
+              <span>{s.label}</span>
+            </figcaption>
+            <svg viewBox="0 0 1000 160" preserveAspectRatio="none" aria-hidden="true">
+              <path d={ridgePath(heights(s.days), peak, 1000, 160)} />
+            </svg>
+          </figure>
         ))}
       </div>
     </section>

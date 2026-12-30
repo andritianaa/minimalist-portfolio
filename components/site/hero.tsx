@@ -9,7 +9,7 @@ type Props = { site: Site; calendar: Calendar; lang: Lang; t: Labels };
 
 export function Hero({ site, calendar, lang, t }: Props) {
   return (
-    <section className="hero panel" id="top">
+    <section className="hero panel screen" id="top">
       <div className="hero-words">
         <h1>{site.hero.name}</h1>
         <div className="hero-side">

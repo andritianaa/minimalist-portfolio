@@ -73,7 +73,7 @@
           "title": "Voaaro",
           "line": "La messagerie pro sur votre domaine",
           "description": "Messagerie professionnelle en SaaS ou auto-hébergée : boîtes mail sur son propre domaine, agenda, Drive, newsletters et API d'envoi. Abonnements par Stripe et Mobile Money.",
-          "image": "/projets/voaaro-fr.jpg",
+          "image": "/projets/voaaro-fr-2.jpg",
           "tech": [
             "SaaS",
             "Rust",
@@ -284,6 +284,18 @@
           "label": "langues dans Halo, écrit en Rust"
         }
       ]
+    },
+    "craft": {
+      "title": "J'ai appris à coder sans l'IA",
+      "text": "En 2022, j'écrivais chaque ligne à la main. C'est ce qui me permet aujourd'hui de lire ce que l'IA écrit, de le corriger et de le refuser. Je la maîtrise, et elle me sert à créer plus et à créer mieux.",
+      "before": {
+        "year": "2022",
+        "label": "contributions en 2022, sans IA"
+      },
+      "after": {
+        "year": "2026",
+        "label": "contributions en 2026, avec l'IA, et je relis tout"
+      }
     },
     "journey": {
       "title": "Mon parcours, année par année",
@@ -1001,7 +1013,7 @@
           "title": "Voaaro",
           "line": "Business email on your own domain",
           "description": "Business email as SaaS or self-hosted: mailboxes on your own domain, calendar, Drive, newsletters and sending API. Subscriptions through Stripe and Mobile Money.",
-          "image": "/projets/voaaro-en.jpg",
+          "image": "/projets/voaaro-en-2.jpg",
           "tech": [
             "SaaS",
             "Rust",
@@ -1212,6 +1224,18 @@
           "label": "languages in Halo, written in Rust"
         }
       ]
+    },
+    "craft": {
+      "title": "I learned to code without AI",
+      "text": "In 2022, I wrote every line by hand. That is why I can read what AI writes today, correct it and turn it down. I stay in control, and it helps me build more and build better.",
+      "before": {
+        "year": "2022",
+        "label": "contributions in 2022, without AI"
+      },
+      "after": {
+        "year": "2026",
+        "label": "contributions in 2026, with AI, and I review everything"
+      }
     },
     "journey": {
       "title": "My journey, year by year",
