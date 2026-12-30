@@ -373,7 +373,7 @@
                 {
                   "name": "Tiakaly",
                   "link": "https://tiakaly.com",
-                  "text": "Carte interactive de bonnes adresses liée à Instagram, abonnement par Mobile Money, montage vidéo."
+                  "text": "Carte interactive de bonnes adresses liée à Instagram, abonnement par Mobile Money."
                 },
                 {
                   "name": "FlowSimplicity",
@@ -414,8 +414,8 @@
         {
           "year": "2022",
           "title": "Licence, mention Bien",
-          "text": "Licence en Informatique et Télécommunication, option Multimédia, TIC et IA, à l'ISPM. Je la termine en travaillant déjà comme lead technique.",
-          "image": "/galerie/promotion.jpg",
+          "text": "Informatique et Télécommunication, option Multimédia, TIC et IA, à l'ISPM.",
+          "image": "/galerie/3.jpg",
           "alt": "Sortie de promotion à l'ISPM, en toge avec des camarades",
           "wide": true,
           "jobs": []
@@ -857,10 +857,6 @@
         {
           "image": "/galerie/1.jpg",
           "alt": "L'équipe du Google Developer Students Club de l'ISPM"
-        },
-        {
-          "image": "/galerie/3.jpg",
-          "alt": "Sortie de promotion"
         }
       ],
       "items": [
@@ -1336,7 +1332,7 @@
                 {
                   "name": "Tiakaly",
                   "link": "https://tiakaly.com",
-                  "text": "Interactive map of recommended places linked to Instagram, Mobile Money subscription, video editing."
+                  "text": "Interactive map of recommended places linked to Instagram, Mobile Money subscription."
                 },
                 {
                   "name": "FlowSimplicity",
@@ -1377,8 +1373,8 @@
         {
           "year": "2022",
           "title": "Bachelor's degree, graded Good",
-          "text": "Bachelor's degree in Computer Science and Telecommunications, Multimedia, ICT and AI, at ISPM. I finish it while already working as a tech lead.",
-          "image": "/galerie/promotion.jpg",
+          "text": "Computer Science and Telecommunications, Multimedia, ICT and AI, at ISPM.",
+          "image": "/galerie/3.jpg",
           "alt": "Graduation at ISPM, in gowns with classmates",
           "wide": true,
           "jobs": []
@@ -1820,10 +1816,6 @@
         {
           "image": "/galerie/1.jpg",
           "alt": "The Google Developer Students Club team at ISPM"
-        },
-        {
-          "image": "/galerie/3.jpg",
-          "alt": "Class graduation day"
         }
       ],
       "items": [
