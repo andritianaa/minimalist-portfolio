@@ -138,9 +138,9 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
 .land-years button[aria-pressed="true"] { background: #14100e; color: #fbf6f2; }
 
 /* Ce que je sais faire */
-.strengths { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(48px, 6vw, 88px) 24px; margin-top: clamp(64px, 8vw, 120px); }
+.strengths { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(48px, 6vw, 88px) 24px; }
 .strength { grid-column: span 4; padding-right: 8%; }
-.strength h3 { font-size: var(--mid); line-height: 1.05; letter-spacing: -0.035em; margin-bottom: 18px; }
+.strength h2 { font-size: var(--mid); line-height: 1.05; letter-spacing: -0.035em; margin-bottom: 18px; }
 
 /* Projets */
 .work { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: clamp(56px, 7vw, 104px); }

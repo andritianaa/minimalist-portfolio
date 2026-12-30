@@ -17,19 +17,19 @@
     },
     "about": {
       "title": "Une idée entre, un produit sort",
-      "text": "Full Stack & AI Engineer et lead technique depuis 2022.",
+      "text": "Full Stack & AI Engineer et lead technique depuis 2022. Je prends un produit au cadrage et je le mène jusqu'aux utilisateurs : architecture, web, mobile, paiement, déploiement.",
       "strengths": [
         {
           "title": "Je vais jusqu'à la production",
-          "text": "Déploiements sans interruption, supervision, sauvegardes, Google Play et App Store."
+          "text": "Déploiements sans interruption, supervision, sauvegardes, publication sur Google Play et l'App Store. Pour l'école Le Petit Nid, j'ai fait le site public et la plateforme utilisée chaque jour par l'administration, les enseignants, les parents et les élèves."
         },
         {
           "title": "Je mets l'IA au travail",
-          "text": "LLM, RAG, agents et serveurs MCP, branchés sur de vraies données."
+          "text": "LLM, RAG, agents et serveurs MCP branchés sur de vraies données, avec les droits de chacun. Pandorra.ai orchestre OpenAI, Fal.ai, ElevenLabs, RunwayML et Kling AI derrière un seul abonnement."
         },
         {
           "title": "Je protège les données sensibles",
-          "text": "Droits par rôle, journal d'audit, chiffrement."
+          "text": "Vérification d'identité sur Hevitro, données de mineurs au Petit Nid, paiements Stripe et Mobile Money : droits par rôle, journal d'audit, chiffrement."
         }
       ]
     },
@@ -999,19 +999,19 @@
     },
     "about": {
       "title": "An idea goes in, a product ships",
-      "text": "Full Stack & AI Engineer and tech lead since 2022.",
+      "text": "Full Stack & AI Engineer and tech lead since 2022. I take a product from scoping all the way to its users: architecture, web, mobile, payments, deployment.",
       "strengths": [
         {
           "title": "I go all the way to production",
-          "text": "Zero-downtime deployments, monitoring, backups, Google Play and the App Store."
+          "text": "Zero-downtime deployments, monitoring, backups, releases on Google Play and the App Store. For the school Le Petit Nid, I built both the public website and the platform its staff, teachers, parents and students use every day."
         },
         {
           "title": "I put AI to work",
-          "text": "LLMs, RAG, agents and MCP servers, connected to real data."
+          "text": "LLMs, RAG, agents and MCP servers connected to real data, within each person's rights. Pandorra.ai runs OpenAI, Fal.ai, ElevenLabs, RunwayML and Kling AI behind a single subscription."
         },
         {
           "title": "I protect sensitive data",
-          "text": "Role-based access, audit log, encryption."
+          "text": "Identity checks on Hevitro, minors' data at Le Petit Nid, Stripe and Mobile Money payments: role-based access, audit log, encryption."
         }
       ]
     },

@@ -15,10 +15,17 @@ export function About({ about }: { about: Site["about"] }) {
         <h2 className="rise">{about.title}</h2>
         <p className="rise statement">{about.text}</p>
       </div>
+    </section>
+  );
+}
+
+export function Strengths({ about, t }: { about: Site["about"]; t: Labels }) {
+  return (
+    <section className="block" data-section="strengths" aria-label={t.strengths}>
       <div className="strengths">
         {about.strengths.map((s) => (
           <div key={s.title} className="strength rise">
-            <h3>{s.title}</h3>
+            <h2>{s.title}</h2>
             <p>{s.text}</p>
           </div>
         ))}
