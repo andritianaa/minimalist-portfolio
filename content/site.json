@@ -35,7 +35,6 @@
     },
     "work": {
       "title": "Des produits que l'on peut ouvrir",
-      "text": "Chacun a son adresse : ouvrez, essayez, jugez.",
       "more": "Et aussi",
       "moreText": "Avec ceux-ci, plus de 30 applications web, SaaS et mobiles livrées de A à Z.",
       "projects": [
@@ -257,31 +256,6 @@
           ],
           "link": "",
           "featured": false
-        }
-      ]
-    },
-    "numbers": {
-      "title": "Ce que ça représente",
-      "items": [
-        {
-          "value": "{total}",
-          "label": "contributions sur GitHub depuis 2021"
-        },
-        {
-          "value": "30+",
-          "label": "applications web, SaaS et mobiles livrées"
-        },
-        {
-          "value": "16 000",
-          "label": "SMS envoyés en un mois par un lycée avec Selfhostsms"
-        },
-        {
-          "value": "7 500",
-          "label": "dialogues à jouer à voix haute dans YouSayBlue"
-        },
-        {
-          "value": "17",
-          "label": "langues dans Halo, écrit en Rust"
         }
       ]
     },
@@ -994,7 +968,6 @@
     },
     "work": {
       "title": "Products you can open",
-      "text": "Each one has its own address: open it, try it, judge for yourself.",
       "more": "More work",
       "moreText": "Counting these, 30+ web, SaaS and mobile applications delivered end to end.",
       "projects": [
@@ -1216,31 +1189,6 @@
           ],
           "link": "",
           "featured": false
-        }
-      ]
-    },
-    "numbers": {
-      "title": "What it adds up to",
-      "items": [
-        {
-          "value": "{total}",
-          "label": "contributions on GitHub since 2021"
-        },
-        {
-          "value": "30+",
-          "label": "web, SaaS and mobile applications delivered"
-        },
-        {
-          "value": "16,000",
-          "label": "texts sent in one month by a school with Selfhostsms"
-        },
-        {
-          "value": "7,500",
-          "label": "dialogues to act out loud in YouSayBlue"
-        },
-        {
-          "value": "17",
-          "label": "languages in Halo, written in Rust"
         }
       ]
     },

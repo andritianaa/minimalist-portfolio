@@ -31,10 +31,7 @@ export function Work({ work, t }: { work: Site["work"]; t: Labels }) {
   const others = work.projects.filter((p) => !p.featured);
   return (
     <section className="block" id="projects" data-section="projects">
-      <div className="lead-row">
-        <h2 className="rise">{work.title}</h2>
-        <p className="rise statement">{work.text}</p>
-      </div>
+      <h2 className="rise one-line">{work.title}</h2>
       <div className="work">
         <ol className="work-names">
           {featured.map((p, i) => (

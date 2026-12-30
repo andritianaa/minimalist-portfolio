@@ -27,28 +27,6 @@ export function About({ about }: { about: Site["about"] }) {
   );
 }
 
-export function Numbers({ numbers, calendar, lang }: { numbers: Site["numbers"]; calendar: Calendar; lang: Lang }) {
-  const [first, ...rest] = numbers.items;
-  if (!first) return null;
-  return (
-    <section className="numbers panel ember screen" data-section="numbers">
-      <h2 className="rise">{numbers.title}</h2>
-      <p className="figure rise">
-        <strong>{withCounts(first.value, calendar, lang)}</strong>
-        <span>{first.label}</span>
-      </p>
-      <div className="figures">
-        {rest.map((n) => (
-          <p key={n.label} className="rise">
-            <strong>{withCounts(n.value, calendar, lang)}</strong>
-            <span>{n.label}</span>
-          </p>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 // Avant et avec l'IA, à la même échelle : l'écart se voit au lieu de se dire.
 export function Craft({ craft, calendar, lang }: { craft: Site["craft"]; calendar: Calendar; lang: Lang }) {
   const sides = [craft.before, craft.after].map((side) => ({ ...side, days: calendar[side.year] ?? [] }));
