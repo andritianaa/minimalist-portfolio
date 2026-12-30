@@ -1,0 +1,1858 @@
+{
+  "fr": {
+    "hero": {
+      "name": "Andritiana Steve",
+      "role": "Full Stack & AI Engineer",
+      "lead": "Je construis des produits web, mobiles et IA, de l'idée à la production.",
+      "status": "Ouvert à des opportunités, depuis Antananarivo, Madagascar",
+      "landscape": "Ce relief, c'est mon code : une crête par année, un point par jour sur GitHub."
+    },
+    "contact": {
+      "email": "andritiana@voaaro.com",
+      "whatsapp": "https://wa.me/261386231963",
+      "phone": "+261 38 62 319 63",
+      "cv": "/CV-Andritiana-Steve-Rakotonimanana.pdf",
+      "title": "Parlons de votre équipe",
+      "text": "Un poste, un produit à construire, une question sur un projet : écrivez-moi en français ou en anglais."
+    },
+    "about": {
+      "title": "Une idée entre, un produit sort",
+      "text": "Full Stack & AI Engineer et lead technique depuis 2022. Je prends un produit au cadrage et je le mène jusqu'aux utilisateurs : architecture, web, mobile, paiement, déploiement.",
+      "strengths": [
+        {
+          "title": "Je vais jusqu'à la production",
+          "text": "Déploiements sans interruption, supervision, sauvegardes, publication sur Google Play et l'App Store. Pour l'école Le Petit Nid, j'ai fait le site public et la plateforme utilisée chaque jour par l'administration, les enseignants, les parents et les élèves."
+        },
+        {
+          "title": "Je mets l'IA au travail",
+          "text": "LLM, RAG, agents et serveurs MCP branchés sur de vraies données, avec les droits de chacun. Pandorra.ai orchestre OpenAI, Fal.ai, ElevenLabs, RunwayML et Kling AI derrière un seul abonnement."
+        },
+        {
+          "title": "Je protège les données sensibles",
+          "text": "Vérification d'identité sur Hevitro, données de mineurs au Petit Nid, paiements Stripe et Mobile Money : droits par rôle, journal d'audit, chiffrement."
+        }
+      ]
+    },
+    "work": {
+      "title": "Des produits que l'on peut ouvrir",
+      "text": "Chacun a son adresse : ouvrez, essayez, jugez.",
+      "more": "Et aussi",
+      "moreText": "Avec ceux-ci, plus de 30 applications web, SaaS et mobiles livrées de A à Z.",
+      "projects": [
+        {
+          "title": "Halo",
+          "line": "L'encoche qui manquait à Windows",
+          "description": "Encoche et outils du quotidien pour Windows 10 et 11 : musique, captures, presse-papiers, recherche, traduction sur le PC, tâches, coffre chiffré et notes. Écrit en Rust avec GPUI, open source, sans compte ni suivi, en 17 langues. Construit à partir de V-Notch et Quiet, deux projets libres.",
+          "image": "/projets/halo.jpg",
+          "tech": [
+            "Rust",
+            "GPUI",
+            "Windows",
+            "Desktop",
+            "Open source"
+          ],
+          "link": "https://halo.araylab.com",
+          "featured": true
+        },
+        {
+          "title": "YouSayBlue",
+          "line": "Parler anglais, à voix haute",
+          "description": "Application web et mobile pour pratiquer l'anglais à l'oral : on joue de vrais dialogues à voix haute et l'application montre le mot qui accroche. Reconnaissance vocale et 7 500 dialogues.",
+          "image": "/projets/yousayblue.jpg",
+          "tech": [
+            "React Native",
+            "Expo",
+            "Rust",
+            "PostgreSQL",
+            "Reconnaissance vocale"
+          ],
+          "link": "https://yousayblue.com",
+          "featured": true
+        },
+        {
+          "title": "Pandorra.ai",
+          "line": "Des influenceurs créés par l'IA",
+          "description": "Plateforme de création d'influenceurs IA (visage, voix, vidéo et lip-sync cohérents). Orchestration backend multi-providers, files de traitement asynchrone, abonnements et facturation par crédits.",
+          "image": "/projets/pandorra.jpg",
+          "tech": [
+            "NestJS",
+            "TypeScript",
+            "BullMQ",
+            "OpenAI",
+            "RunwayML"
+          ],
+          "link": "https://pandorra.ai",
+          "featured": true
+        },
+        {
+          "title": "Hevitro",
+          "line": "La plateforme citoyenne de Madagascar",
+          "description": "Plateforme citoyenne en production : idées, signalements, carte interactive, fil d'actualité, vote, modération et messagerie. Backend modulaire avec pipeline KYC et gestion des rôles, pensé pour la montée en charge.",
+          "image": "/projets/hevitro.jpg",
+          "tech": [
+            "NestJS",
+            "PostgreSQL",
+            "TypeScript",
+            "Docker"
+          ],
+          "link": "https://hevitro.com",
+          "featured": true
+        },
+        {
+          "title": "Le Petit Nid",
+          "line": "Toute une école dans une plateforme",
+          "description": "Site public de l'école et gestion scolaire web et mobile pour l'administration, les enseignants, les parents et les élèves : présences, bulletins, emplois du temps et messagerie. Droits par rôle, journal d'audit, assistant IA et serveur MCP.",
+          "image": "/projets/lpn.jpg",
+          "tech": [
+            "Next.js",
+            "React Native",
+            "PostgreSQL",
+            "MCP",
+            "Docker"
+          ],
+          "link": "https://lpn.mg",
+          "featured": true
+        },
+        {
+          "title": "Selfhostsms",
+          "line": "Vos SMS partent de vos téléphones",
+          "description": "Passerelle SMS auto-hébergée : envoi, réception, campagnes et automatisations depuis ses propres téléphones Android, sur son propre serveur. Licence à vie, sans coût par message ; un lycée y a envoyé plus de 16 000 SMS en un mois.",
+          "image": "/projets/selfhostsms.jpg",
+          "tech": [
+            "SaaS",
+            "API",
+            "Android",
+            "Paiement en ligne"
+          ],
+          "link": "https://sms.araylab.com",
+          "featured": true
+        },
+        {
+          "title": "Socketly",
+          "line": "Le temps réel compatible Pusher",
+          "description": "Moteur temps réel compatible avec le protocole Pusher : on garde ses SDK et son code, seuls l'hôte et les clés changent. Canaux privés, chiffrés et de présence, webhooks, tableau de bord et site en 7 langues.",
+          "image": "/projets/socketly.jpg",
+          "tech": [
+            "Go",
+            "WebSocket",
+            "NATS",
+            "PostgreSQL",
+            "Docker"
+          ],
+          "link": "https://socketly.araylab.com",
+          "featured": true
+        },
+        {
+          "title": "Maka",
+          "line": "Télécharger vite, reprendre toujours",
+          "description": "Gestionnaire de téléchargements gratuit pour Windows et Linux : connexions multiples, reprise après coupure, vidéos YouTube/TikTok/Instagram, torrents, planificateur et extension navigateur. Sans compte ni tracking, 7 langues.",
+          "image": "/projets/maka.jpg",
+          "tech": [
+            "Desktop",
+            "Windows",
+            "Linux",
+            "Extension navigateur",
+            "BitTorrent"
+          ],
+          "link": "https://maka.araylab.com",
+          "featured": true
+        },
+        {
+          "title": "Apply Now",
+          "line": "Un CV adapté à chaque offre",
+          "description": "Génère un CV et une lettre de motivation adaptés à chaque offre à partir d'un profil de carrière unique. Clé API personnelle chiffrée, 10 fournisseurs d'IA + Ollama en local, export PDF, interface FR/EN.",
+          "image": "/projets/applynow.jpg",
+          "tech": [
+            "IA",
+            "LLM",
+            "Export PDF",
+            "Chiffrement",
+            "Bilingue"
+          ],
+          "link": "https://cv.araylab.com",
+          "featured": false
+        },
+        {
+          "title": "Voaaro",
+          "line": "La messagerie pro sur votre domaine",
+          "description": "Messagerie professionnelle en SaaS ou auto-hébergée : boîtes mail sur son propre domaine, agenda, Drive, newsletters et API d'envoi. Abonnements par Stripe et Mobile Money.",
+          "image": "/projets/voaaro.jpg",
+          "tech": [
+            "SaaS",
+            "Rust",
+            "React",
+            "React Native",
+            "Stripe",
+            "API d'envoi"
+          ],
+          "link": "https://voaaro.com",
+          "featured": false
+        },
+        {
+          "title": "Tiakaly",
+          "line": "Les bonnes adresses de Madagascar",
+          "description": "Guide des meilleures adresses de Madagascar (300+ lieux testés, 210k+ abonnés) : recherche par plat, lieu ou ambiance, carte interactive et favoris. API de spots géolocalisés avec PostGIS et recherche par rayon.",
+          "image": "/projets/tiakaly.jpg",
+          "tech": [
+            "NestJS",
+            "PostgreSQL",
+            "PostGIS"
+          ],
+          "link": "https://tiakaly.com",
+          "featured": false
+        },
+        {
+          "title": "FlowSimplicity",
+          "line": "La maintenance de terrain, même hors ligne",
+          "description": "Application mobile de GMAO pour les interventions terrain : planification et suivi des missions, carnet d'entretien des équipements, gestion des stocks, suivi GPS, rapports PDF signés et mode hors-ligne. Publiée sur le Google Play Store.",
+          "image": "/flowsimplicity.jpg",
+          "tech": [
+            "Mobile",
+            "Android",
+            "Mode hors-ligne",
+            "GPS",
+            "Export PDF"
+          ],
+          "link": "https://play.google.com/store/apps/details?id=com.flowsimplicity.app",
+          "featured": false
+        },
+        {
+          "title": "Mibala Temps Réel",
+          "line": "Le score en direct",
+          "description": "Système de scoring temps réel avec WebSockets : gestion des événements de jeu, statistiques joueurs, classement supporters via Redis pub/sub.",
+          "image": "/mibala.png",
+          "tech": [
+            "Socket.io",
+            "Node.js",
+            "MongoDB",
+            "Redis"
+          ],
+          "link": "",
+          "featured": false
+        },
+        {
+          "title": "Sowell",
+          "line": "Des tests qui protègent l'essentiel",
+          "description": "Suite de tests automatisés E2E (Cypress, Playwright) garantissant la fiabilité des flux critiques d'une solution de gestion de patrimoine.",
+          "image": "/sowell.png",
+          "tech": [
+            "TypeScript",
+            "Cypress",
+            "Playwright"
+          ],
+          "link": "https://sowell.app",
+          "featured": false
+        },
+        {
+          "title": "Adnalyze",
+          "line": "Lire ses campagnes Meta Ads",
+          "description": "SaaS d'analyse des campagnes Meta Ads : compte publicitaire relié en un clic, objectif principal défini à l'inscription pour adapter l'analyse à l'intention publicitaire. Détection automatique (leadgen, retargeting, e-commerce), score de lisibilité du compte, signaux et recommandations personnalisées, comparaison sectorielle des KPI (CPC, CTR, ROAS, CPA).",
+          "image": "/adnalyze.jpg",
+          "tech": [
+            "SaaS",
+            "Meta Ads",
+            "Analytics",
+            "Dashboard",
+            "Recommandations"
+          ],
+          "link": "",
+          "featured": false
+        }
+      ]
+    },
+    "numbers": {
+      "title": "Ce que ça représente",
+      "items": [
+        {
+          "value": "{total}",
+          "label": "contributions sur GitHub depuis 2021"
+        },
+        {
+          "value": "30+",
+          "label": "applications web, SaaS et mobiles livrées"
+        },
+        {
+          "value": "16 000",
+          "label": "SMS envoyés en un mois par un lycée avec Selfhostsms"
+        },
+        {
+          "value": "7 500",
+          "label": "dialogues à jouer à voix haute dans YouSayBlue"
+        },
+        {
+          "value": "17",
+          "label": "langues dans Halo, écrit en Rust"
+        }
+      ]
+    },
+    "journey": {
+      "title": "Mon parcours, année par année",
+      "items": [
+        {
+          "year": "2019",
+          "title": "J'entre à l'ISPM",
+          "text": "Licence en Informatique et Télécommunication, option Multimédia, TIC et IA, à l'Institut Supérieur Polytechnique de Madagascar, obtenue avec mention Bien. En parallèle, vice-président d'All For Christ ISPM jusqu'en 2021.",
+          "image": "",
+          "alt": "",
+          "jobs": []
+        },
+        {
+          "year": "2022",
+          "title": "Premier poste, lead technique",
+          "text": "Teratany, un réseau social malgache. J'y apprends à tenir une équipe, une architecture et une production en même temps. En novembre, je prends aussi mes premiers clients.",
+          "image": "",
+          "alt": "",
+          "jobs": [
+            {
+              "role": "Lead Développeur Fullstack & DevOps",
+              "company": "Teratany, Antananarivo, Madagascar",
+              "period": "fév. 2022 – déc. 2024",
+              "points": [
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Lead technique du réseau social Teratany : publications, messagerie, traduction intégrée et carte des contenus."
+                },
+                {
+                  "name": "Hevitro",
+                  "link": "https://hevitro.com",
+                  "text": "Plateforme citoyenne avec vérification d'identité (KYC), votes, signalements, carte interactive et modération."
+                },
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Encadrement de l'équipe, architecture, code reviews, CI/CD et infrastructures Docker et Kubernetes."
+                }
+              ],
+              "tech": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Node.js",
+                "Express",
+                "PostgreSQL",
+                "MongoDB",
+                "Docker",
+                "Kubernetes",
+                "Socket.IO"
+              ]
+            },
+            {
+              "role": "Développeur Fullstack Freelance",
+              "company": "Clients locaux et internationaux",
+              "period": "nov. 2022 – août 2026",
+              "points": [
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "30+ applications web, SaaS et mobiles livrées de A à Z : cadrage, maquettes, développement, déploiement et maintenance."
+                },
+                {
+                  "name": "Tiakaly",
+                  "link": "https://tiakaly.com",
+                  "text": "Carte interactive de bonnes adresses liée à Instagram, abonnement par Mobile Money, montage vidéo."
+                },
+                {
+                  "name": "FlowSimplicity",
+                  "link": "https://play.google.com/store/apps/details?id=com.flowsimplicity.app",
+                  "text": "Application mobile de GMAO sur Google Play, avec suivi GPS, stocks, rapports PDF et mode hors-ligne."
+                },
+                {
+                  "name": "Apply Now",
+                  "link": "https://cv.araylab.com",
+                  "text": "CV et lettres de motivation générés par IA selon l'offre, dix fournisseurs d'IA au choix, export PDF."
+                },
+                {
+                  "name": "Maka",
+                  "link": "https://maka.araylab.com",
+                  "text": "Gestionnaire de téléchargements Windows et Linux, avec reprise après coupure et extension navigateur."
+                },
+                {
+                  "name": "Sowell",
+                  "link": "https://sowell.app",
+                  "text": "Interfaces d'un SaaS de gestion de patrimoine immobilier, tests End-to-End automatisés (Cypress)."
+                }
+              ],
+              "tech": [
+                "Next.js",
+                "React Native",
+                "TypeScript",
+                "Node.js",
+                "Go",
+                "PostgreSQL",
+                "MongoDB",
+                "Stripe",
+                "Mobile Money",
+                "Cypress"
+              ]
+            }
+          ]
+        },
+        {
+          "year": "2023",
+          "title": "Je prends le micro",
+          "text": "Lead du Google Developer Students Club de l'ISPM : ateliers, hackathon, Robots Battle, tournoi HackerRank. La même année, j'aide à organiser le DevFest à Axian University et j'interviens en ligne sur le DevOps pour un club au Kenya.",
+          "image": "/galerie/2.jpg",
+          "alt": "Andritiana au micro pendant l'info session du GDSC ISPM",
+          "jobs": []
+        },
+        {
+          "year": "2025",
+          "title": "Lead chez Deveryidea",
+          "text": "Full remote avec le Canada. Je choisis les stacks, je relis le code et je mets en production plusieurs produits à la fois.",
+          "image": "/galerie/4.jpg",
+          "alt": "Mon poste de travail",
+          "jobs": [
+            {
+              "role": "Lead Développeur Fullstack",
+              "company": "Deveryidea, Canada (Full remote)",
+              "period": "jan. 2025 – déc. 2026",
+              "points": [
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Architecture, choix des stacks, code reviews, CI/CD et mise en production de plusieurs produits, dont :"
+                },
+                {
+                  "name": "Le Petit Nid",
+                  "link": "https://lpn.mg",
+                  "text": "Site public de l'école, et gestion scolaire web et mobile : données sensibles de mineurs, droits par rôle, journal d'audit, IA et MCP."
+                },
+                {
+                  "name": "Pandorra.ai",
+                  "link": "https://pandorra.ai",
+                  "text": "SaaS de création de contenus par IA (OpenAI, Fal.ai, ElevenLabs, RunwayML, Kling AI), avec abonnements."
+                },
+                {
+                  "name": "Voaaro",
+                  "link": "https://voaaro.com",
+                  "text": "Messagerie pro en SaaS ou auto-hébergée, API d'envoi, abonnements Stripe, factures et remboursements."
+                },
+                {
+                  "name": "YouSayBlue",
+                  "link": "https://yousayblue.com",
+                  "text": "Application web et mobile d'anglais oral, reconnaissance vocale, 7 500 dialogues, API en Rust."
+                },
+                {
+                  "name": "Selfhostsms",
+                  "link": "https://sms.araylab.com",
+                  "text": "Passerelle SMS auto-hébergée sur Android, avec API, campagnes, automatisations et vente de licences."
+                },
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Déploiements sans interruption (Docker, GitHub Actions), supervision et sauvegardes."
+                },
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Publication sur Google Play et l'App Store ; paiements Stripe, Google Pay et Apple Pay."
+                }
+              ],
+              "tech": [
+                "Next.js",
+                "React",
+                "React Native",
+                "TypeScript",
+                "Bun",
+                "Node.js",
+                "Rust",
+                "Go",
+                "PostgreSQL",
+                "Redis",
+                "Docker",
+                "GitHub Actions"
+              ]
+            }
+          ]
+        },
+        {
+          "year": "2026",
+          "title": "Ingénieur, officiellement",
+          "text": "Je soutiens mon mémoire de Master, mention Bien. C'est aussi mon année la plus productive : {2026} contributions sur GitHub, et Halo sort en version 1.0 en open source.",
+          "image": "/publications/7434115894135451648.jpg",
+          "alt": "Soutenance du mémoire à l'ISPM",
+          "jobs": []
+        }
+      ]
+    },
+    "stack": {
+      "title": "Avec quoi je construis",
+      "groups": [
+        {
+          "title": "Développement",
+          "items": [
+            {
+              "name": "JavaScript",
+              "icon": "/icons/javascript.svg",
+              "mono": false
+            },
+            {
+              "name": "TypeScript",
+              "icon": "/icons/typescript.svg",
+              "mono": false
+            },
+            {
+              "name": "Python",
+              "icon": "/icons/python.svg",
+              "mono": false
+            },
+            {
+              "name": "Go",
+              "icon": "/icons/go.svg",
+              "mono": false
+            },
+            {
+              "name": "Rust",
+              "icon": "/icons/rust.svg",
+              "mono": true
+            },
+            {
+              "name": "React",
+              "icon": "/icons/react.svg",
+              "mono": false
+            },
+            {
+              "name": "Next.js",
+              "icon": "/icons/nextjs.svg",
+              "mono": true
+            },
+            {
+              "name": "React Native",
+              "icon": "/icons/react.svg",
+              "mono": false
+            },
+            {
+              "name": "Bun",
+              "icon": "/icons/bun.svg",
+              "mono": false
+            },
+            {
+              "name": "Node.js",
+              "icon": "/icons/nodejs.svg",
+              "mono": false
+            },
+            {
+              "name": "NestJS",
+              "icon": "/icons/nestjs.svg",
+              "mono": false
+            },
+            {
+              "name": "Express",
+              "icon": "/icons/express.svg",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "title": "IA",
+          "items": [
+            {
+              "name": "Claude Code",
+              "icon": "/icons/claude.svg",
+              "mono": false
+            },
+            {
+              "name": "Codex",
+              "icon": "/icons/codex.svg",
+              "mono": false
+            },
+            {
+              "name": "CodeRabbit",
+              "icon": "/icons/coderabbit.svg",
+              "mono": false
+            },
+            {
+              "name": "Cursor",
+              "icon": "/icons/cursor.svg",
+              "mono": true
+            },
+            {
+              "name": "Copilot",
+              "icon": "/icons/copilot.svg",
+              "mono": true
+            },
+            {
+              "name": "OpenRouter",
+              "icon": "/icons/openrouter.svg",
+              "mono": true
+            },
+            {
+              "name": "OpenAI",
+              "icon": "/icons/openai.svg",
+              "mono": true
+            },
+            {
+              "name": "ElevenLabs",
+              "icon": "/icons/elevenlabs.svg",
+              "mono": true
+            },
+            {
+              "name": "Fal.ai",
+              "icon": "/icons/fal.svg",
+              "mono": false
+            },
+            {
+              "name": "MCP",
+              "icon": "/icons/mcp.svg",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "title": "Infrastructure et données",
+          "items": [
+            {
+              "name": "Git",
+              "icon": "/icons/git.svg",
+              "mono": false
+            },
+            {
+              "name": "GitHub",
+              "icon": "/icons/github.svg",
+              "mono": true
+            },
+            {
+              "name": "Docker",
+              "icon": "/icons/docker.svg",
+              "mono": false
+            },
+            {
+              "name": "Kubernetes",
+              "icon": "/icons/kubernetes.svg",
+              "mono": false
+            },
+            {
+              "name": "GitHub Actions",
+              "icon": "/icons/githubactions.svg",
+              "mono": true
+            },
+            {
+              "name": "Linux",
+              "icon": "/icons/linux.svg",
+              "mono": false
+            },
+            {
+              "name": "Cloudflare",
+              "icon": "/icons/cloudflare.svg",
+              "mono": false
+            },
+            {
+              "name": "PostgreSQL",
+              "icon": "/icons/postgresql.svg",
+              "mono": false
+            },
+            {
+              "name": "MongoDB",
+              "icon": "/icons/mongodb.svg",
+              "mono": false
+            },
+            {
+              "name": "Redis",
+              "icon": "/icons/redis.svg",
+              "mono": false
+            }
+          ]
+        },
+        {
+          "title": "Paiements et stores",
+          "items": [
+            {
+              "name": "Stripe",
+              "icon": "/icons/stripe.svg",
+              "mono": true
+            },
+            {
+              "name": "Google Pay",
+              "icon": "/icons/googlepay.svg",
+              "mono": true
+            },
+            {
+              "name": "Apple Pay",
+              "icon": "/icons/applepay.svg",
+              "mono": true
+            },
+            {
+              "name": "Google Play",
+              "icon": "/icons/googleplay.svg",
+              "mono": true
+            },
+            {
+              "name": "App Store",
+              "icon": "/icons/appstore.svg",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "title": "Concepts IA",
+          "items": [
+            {
+              "name": "IA générative",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Intégration de LLMs",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "RAG",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Agentic AI & MCP",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Skills IA et serveurs MCP",
+              "icon": "",
+              "mono": false
+            }
+          ]
+        },
+        {
+          "title": "Sécurité",
+          "items": [
+            {
+              "name": "KYC",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Données personnelles",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Contrôle d'accès par rôle",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Journal d'audit",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "OAuth 2.1",
+              "icon": "",
+              "mono": false
+            }
+          ]
+        },
+        {
+          "title": "Méthodes",
+          "items": [
+            {
+              "name": "DDD",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "APIs REST",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "SQL",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Tests automatisés",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "CI/CD",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Cadrage de projet",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Agile",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Noms de domaine",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Gestion de serveurs email",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Code review",
+              "icon": "",
+              "mono": false
+            }
+          ]
+        }
+      ],
+      "languagesTitle": "Langues",
+      "languages": [
+        {
+          "name": "Malagasy",
+          "level": "langue maternelle"
+        },
+        {
+          "name": "Français",
+          "level": "courant"
+        },
+        {
+          "name": "Anglais",
+          "level": "conversationnel et technique"
+        }
+      ]
+    },
+    "community": {
+      "title": "Loin du clavier",
+      "photos": [
+        {
+          "image": "/galerie/1.jpg",
+          "alt": "L'équipe du Google Developer Students Club de l'ISPM"
+        },
+        {
+          "image": "/galerie/3.jpg",
+          "alt": "Sortie de promotion"
+        }
+      ],
+      "items": [
+        {
+          "period": "2023 – Présent",
+          "role": "Membre",
+          "name": "Google Developer Group Antananarivo",
+          "text": "Engagé au sein du GDG Antananarivo, contribution aux activités de la communauté et veille technologique."
+        },
+        {
+          "period": "2023 – 2024",
+          "role": "Leader",
+          "name": "Google Developer Students Club ISPM",
+          "text": "Leader du GDSC à l'ISPM. Organisation de plusieurs ateliers et compétitions (Weekly December, Hackathon, Robots Battle, tournoi HackerRank)."
+        },
+        {
+          "period": "2023",
+          "role": "Organisateur",
+          "name": "DevFest 2023 - Coding The Future",
+          "text": "Organisation du DevFest 2023 à Axian University avec coordination de la couverture photographique."
+        },
+        {
+          "period": "2023",
+          "role": "Responsable Communication",
+          "name": "ITEAM ISPM",
+          "text": "Responsable de la communication de l'association des étudiants en Informatique de l'ISPM."
+        },
+        {
+          "period": "2019 – 2021",
+          "role": "Vice-président",
+          "name": "All For Christ ISPM",
+          "text": "Vice-président de l'Association Chrétienne de l'ISPM. Organisation des événements et activités de la chorale."
+        }
+      ]
+    },
+    "posts": {
+      "title": "Ce que j'écris sur LinkedIn",
+      "items": [
+        {
+          "title": "Officiellement Ingénieur en Informatique et Télécommunications !",
+          "excerpt": "C’est avec une immense émotion et une grande fierté que j’ai soutenu mon projet de fin d’études à l’ISPM.",
+          "date": "Mars 2026",
+          "link": "https://www.linkedin.com/feed/update/urn:li:share:7434115894135451648",
+          "image": "/publications/7434115894135451648.jpg"
+        },
+        {
+          "title": "7 jours, 7 types de bases de données : Jour 7",
+          "excerpt": "Comment ChatGPT fait-il pour retrouver une information précise dans un PDF de 500 pages en une seconde ? Comment Google Photos sait-il retrouver \"chat sur un canapé\" sans que vous ayez tagué la photo ?",
+          "date": "Jan 2026",
+          "link": "https://www.linkedin.com/feed/update/urn:li:activity:7420437538059952129",
+          "image": "/publications/7420437538059952129.jpg"
+        },
+        {
+          "title": "Le 1er janvier, il y a trois types de développeurs...",
+          "excerpt": "Ceux qui profitent de leur grasse matinée, ceux qui réalisent soudainement qu'ils doivent mettre à jour manuellement la date de copyright sur tous leurs projets et ceux qui oublient.",
+          "date": "Jan 2026",
+          "link": "https://www.linkedin.com/feed/update/urn:li:activity:7417816887679627265",
+          "image": "/publications/7417816887679627265.jpg"
+        },
+        {
+          "title": "Je crois que je viens d'ouvrir le livre le plus « dangereux » de ma bibliothèque.",
+          "excerpt": "Je tombe sur cette mise en garde dès la première page.",
+          "date": "Fev 2026",
+          "link": "https://www.linkedin.com/feed/update/urn:li:share:7432762218603024386",
+          "image": "/publications/7432762218603024386.jpg"
+        },
+        {
+          "title": "Et si la voix du peuple trouvait enfin un écho ?",
+          "excerpt": "Ces dernières semaines, en suivant l’actualité à Madagascar, j’ai vu défiler des centaines de publications sur Facebook. Des citoyens partagent leurs idées, leurs frustrations, leurs espoirs.",
+          "date": "Oct 2025",
+          "link": "https://www.linkedin.com/feed/update/urn:li:activity:7386314531519635457",
+          "image": "/publications/7386314531519635457.jpg"
+        },
+        {
+          "title": "Je construis ma propre boilerplate fullstack.",
+          "excerpt": "Depuis quelque temps, je travaille sur un projet que j'aurais voulu avoir depuis longtemps : une boilerplate complète, pensée pour scaler, réutiliser et contrôler chaque partie de mes apps.",
+          "date": "Oct 2025",
+          "link": "https://www.linkedin.com/feed/update/urn:li:activity:7382364377145909248",
+          "image": "/publications/7382364377145909248.jpg"
+        }
+      ]
+    },
+    "socials": [
+      {
+        "name": "GitHub",
+        "url": "https://github.com/andritianaa"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/andritianaa/"
+      },
+      {
+        "name": "ComeUp",
+        "url": "https://comeup.com/fr/@andritiana-steve"
+      }
+    ],
+    "seo": {
+      "title": "Andritiana Steve, Full Stack & AI Engineer à Madagascar",
+      "description": "Je construis des produits web, mobiles et IA, de l'idée à la production. Projets, parcours et CV."
+    }
+  },
+  "en": {
+    "hero": {
+      "name": "Andritiana Steve",
+      "role": "Full Stack & AI Engineer",
+      "lead": "I build web, mobile and AI products, from idea to production.",
+      "status": "Open to opportunities, from Antananarivo, Madagascar",
+      "landscape": "This landscape is my code: one ridge per year, one point per day on GitHub."
+    },
+    "contact": {
+      "email": "andritiana@voaaro.com",
+      "whatsapp": "https://wa.me/261386231963",
+      "phone": "+261 38 62 319 63",
+      "cv": "/CV-Andritiana-Steve-Rakotonimanana-EN.pdf",
+      "title": "Let's talk about your team",
+      "text": "A role, a product to build, a question about a project: write to me in English or French."
+    },
+    "about": {
+      "title": "An idea goes in, a product ships",
+      "text": "Full Stack & AI Engineer and tech lead since 2022. I take a product from scoping all the way to its users: architecture, web, mobile, payments, deployment.",
+      "strengths": [
+        {
+          "title": "I go all the way to production",
+          "text": "Zero-downtime deployments, monitoring, backups, releases on Google Play and the App Store. For the school Le Petit Nid, I built both the public website and the platform its staff, teachers, parents and students use every day."
+        },
+        {
+          "title": "I put AI to work",
+          "text": "LLMs, RAG, agents and MCP servers connected to real data, within each person's rights. Pandorra.ai runs OpenAI, Fal.ai, ElevenLabs, RunwayML and Kling AI behind a single subscription."
+        },
+        {
+          "title": "I protect sensitive data",
+          "text": "Identity checks on Hevitro, minors' data at Le Petit Nid, Stripe and Mobile Money payments: role-based access, audit log, encryption."
+        }
+      ]
+    },
+    "work": {
+      "title": "Products you can open",
+      "text": "Each one has its own address: open it, try it, judge for yourself.",
+      "more": "More work",
+      "moreText": "Counting these, 30+ web, SaaS and mobile applications delivered end to end.",
+      "projects": [
+        {
+          "title": "Halo",
+          "line": "The notch Windows was missing",
+          "description": "Notch and everyday tools for Windows 10 and 11: music, screenshots, clipboard, search, on-device translation, tasks, encrypted vault and notes. Written in Rust with GPUI, open source, no account, no tracking, 17 languages. Built on V-Notch and Quiet, two open source projects.",
+          "image": "/projets/halo-en.jpg",
+          "tech": [
+            "Rust",
+            "GPUI",
+            "Windows",
+            "Desktop",
+            "Open source"
+          ],
+          "link": "https://halo.araylab.com",
+          "featured": true
+        },
+        {
+          "title": "YouSayBlue",
+          "line": "Speak English, out loud",
+          "description": "Web and mobile app for practising spoken English: you act out real dialogues out loud and the app shows the word that trips you up. Speech recognition and 7,500 dialogues.",
+          "image": "/projets/yousayblue.jpg",
+          "tech": [
+            "React Native",
+            "Expo",
+            "Rust",
+            "PostgreSQL",
+            "Speech recognition"
+          ],
+          "link": "https://yousayblue.com",
+          "featured": true
+        },
+        {
+          "title": "Pandorra.ai",
+          "line": "Influencers created by AI",
+          "description": "Platform for creating AI influencers (consistent face, voice, video and lip-sync). Multi-provider backend orchestration, asynchronous processing queues, subscriptions and credit-based billing.",
+          "image": "/projets/pandorra.jpg",
+          "tech": [
+            "NestJS",
+            "TypeScript",
+            "BullMQ",
+            "OpenAI",
+            "RunwayML"
+          ],
+          "link": "https://pandorra.ai",
+          "featured": true
+        },
+        {
+          "title": "Hevitro",
+          "line": "Madagascar's civic platform",
+          "description": "Civic platform in production: ideas, reports, interactive map, news feed, voting, moderation and messaging. Modular backend with a KYC pipeline and role management, built to scale.",
+          "image": "/projets/hevitro-en.jpg",
+          "tech": [
+            "NestJS",
+            "PostgreSQL",
+            "TypeScript",
+            "Docker"
+          ],
+          "link": "https://hevitro.com",
+          "featured": true
+        },
+        {
+          "title": "Le Petit Nid",
+          "line": "A whole school in one platform",
+          "description": "The school's public website and its management platform on web and mobile, for administrators, teachers, parents and students: attendance, report cards, timetables and messaging. Role-based access, audit log, AI assistant and MCP server.",
+          "image": "/projets/lpn-en.jpg",
+          "tech": [
+            "Next.js",
+            "React Native",
+            "PostgreSQL",
+            "MCP",
+            "Docker"
+          ],
+          "link": "https://lpn.mg",
+          "featured": true
+        },
+        {
+          "title": "Selfhostsms",
+          "line": "Your texts leave from your own phones",
+          "description": "Self-hosted SMS gateway: send, receive, run campaigns and automations from your own Android phones, on your own server. Lifetime licence, no per-message cost; one school sent more than 16,000 SMS with it in a month.",
+          "image": "/projets/selfhostsms.jpg",
+          "tech": [
+            "SaaS",
+            "API",
+            "Android",
+            "Online payment"
+          ],
+          "link": "https://sms.araylab.com",
+          "featured": true
+        },
+        {
+          "title": "Socketly",
+          "line": "Realtime that speaks Pusher",
+          "description": "Realtime engine compatible with the Pusher protocol: keep your SDKs and your code, only the host and the keys change. Private, encrypted and presence channels, webhooks, dashboard and website in 7 languages.",
+          "image": "/projets/socketly.jpg",
+          "tech": [
+            "Go",
+            "WebSocket",
+            "NATS",
+            "PostgreSQL",
+            "Docker"
+          ],
+          "link": "https://socketly.araylab.com",
+          "featured": true
+        },
+        {
+          "title": "Maka",
+          "line": "Download fast, always resume",
+          "description": "Free download manager for Windows and Linux: multiple connections, resume after interruption, YouTube/TikTok/Instagram videos, torrents, scheduler and browser extension. No account, no tracking, 7 languages.",
+          "image": "/projets/maka-en.jpg",
+          "tech": [
+            "Desktop",
+            "Windows",
+            "Linux",
+            "Browser extension",
+            "BitTorrent"
+          ],
+          "link": "https://maka.araylab.com",
+          "featured": true
+        },
+        {
+          "title": "Apply Now",
+          "line": "A resume for every job",
+          "description": "Generates a resume and cover letter tailored to each job from a single career profile. Encrypted personal API key, 10 AI providers + local Ollama, PDF export, FR/EN interface.",
+          "image": "/projets/applynow-en.jpg",
+          "tech": [
+            "AI",
+            "LLM",
+            "PDF export",
+            "Encryption",
+            "Bilingual"
+          ],
+          "link": "https://cv.araylab.com",
+          "featured": false
+        },
+        {
+          "title": "Voaaro",
+          "line": "Business email on your own domain",
+          "description": "Business email as SaaS or self-hosted: mailboxes on your own domain, calendar, Drive, newsletters and sending API. Subscriptions through Stripe and Mobile Money.",
+          "image": "/projets/voaaro.jpg",
+          "tech": [
+            "SaaS",
+            "Rust",
+            "React",
+            "React Native",
+            "Stripe",
+            "Sending API"
+          ],
+          "link": "https://voaaro.com",
+          "featured": false
+        },
+        {
+          "title": "Tiakaly",
+          "line": "The best places in Madagascar",
+          "description": "Guide to the best places in Madagascar (300+ places tested, 210k+ followers): search by dish, place or mood, interactive map and favourites. Geolocated spots API with PostGIS and radius search.",
+          "image": "/projets/tiakaly.jpg",
+          "tech": [
+            "NestJS",
+            "PostgreSQL",
+            "PostGIS"
+          ],
+          "link": "https://tiakaly.com",
+          "featured": false
+        },
+        {
+          "title": "FlowSimplicity",
+          "line": "Field maintenance, even offline",
+          "description": "Mobile maintenance management (CMMS) app for field work: job planning and tracking, equipment maintenance log, inventory, GPS tracking, signed PDF reports and offline mode. Published on the Google Play Store.",
+          "image": "/flowsimplicity.jpg",
+          "tech": [
+            "Mobile",
+            "Android",
+            "Offline mode",
+            "GPS",
+            "PDF export"
+          ],
+          "link": "https://play.google.com/store/apps/details?id=com.flowsimplicity.app",
+          "featured": false
+        },
+        {
+          "title": "Mibala Real Time",
+          "line": "Live scoring",
+          "description": "Real-time scoring system with WebSockets: game event handling, player statistics, supporter ranking through Redis pub/sub.",
+          "image": "/mibala.png",
+          "tech": [
+            "Socket.io",
+            "Node.js",
+            "MongoDB",
+            "Redis"
+          ],
+          "link": "",
+          "featured": false
+        },
+        {
+          "title": "Sowell",
+          "line": "Tests that protect what matters",
+          "description": "Automated E2E test suite (Cypress, Playwright) keeping the critical flows of an asset management solution reliable.",
+          "image": "/sowell.png",
+          "tech": [
+            "TypeScript",
+            "Cypress",
+            "Playwright"
+          ],
+          "link": "https://sowell.app",
+          "featured": false
+        },
+        {
+          "title": "Adnalyze",
+          "line": "Meta Ads campaigns made readable",
+          "description": "SaaS that analyses Meta Ads campaigns: ad account connected in one click, main goal set at sign-up to match the analysis to the advertiser's intent. Automatic detection (leadgen, retargeting, e-commerce), account readability score, personalised signals and recommendations, KPI comparison by industry (CPC, CTR, ROAS, CPA).",
+          "image": "/adnalyze.jpg",
+          "tech": [
+            "SaaS",
+            "Meta Ads",
+            "Analytics",
+            "Dashboard",
+            "Recommendations"
+          ],
+          "link": "",
+          "featured": false
+        }
+      ]
+    },
+    "numbers": {
+      "title": "What it adds up to",
+      "items": [
+        {
+          "value": "{total}",
+          "label": "contributions on GitHub since 2021"
+        },
+        {
+          "value": "30+",
+          "label": "web, SaaS and mobile applications delivered"
+        },
+        {
+          "value": "16,000",
+          "label": "texts sent in one month by a school with Selfhostsms"
+        },
+        {
+          "value": "7,500",
+          "label": "dialogues to act out loud in YouSayBlue"
+        },
+        {
+          "value": "17",
+          "label": "languages in Halo, written in Rust"
+        }
+      ]
+    },
+    "journey": {
+      "title": "My journey, year by year",
+      "items": [
+        {
+          "year": "2019",
+          "title": "I start at ISPM",
+          "text": "Bachelor's degree in Computer Science and Telecommunications, Multimedia, ICT and AI, at the Institut Supérieur Polytechnique de Madagascar, graded Good. On the side, vice president of All For Christ ISPM until 2021.",
+          "image": "",
+          "alt": "",
+          "jobs": []
+        },
+        {
+          "year": "2022",
+          "title": "First job, tech lead",
+          "text": "Teratany, a Malagasy social network. That is where I learn to hold a team, an architecture and a production environment at once. In November I also take on my first clients.",
+          "image": "",
+          "alt": "",
+          "jobs": [
+            {
+              "role": "Lead Full Stack Developer & DevOps",
+              "company": "Teratany, Antananarivo, Madagascar",
+              "period": "Feb. 2022 – Dec. 2024",
+              "points": [
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Tech lead of the Teratany social network: posts, messaging, built-in translation and content map."
+                },
+                {
+                  "name": "Hevitro",
+                  "link": "https://hevitro.com",
+                  "text": "Civic platform with identity verification (KYC), votes, reports, interactive map and moderation."
+                },
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Team leadership, architecture, code reviews, CI/CD, Docker and Kubernetes infrastructure."
+                }
+              ],
+              "tech": [
+                "Next.js",
+                "React",
+                "TypeScript",
+                "Node.js",
+                "Express",
+                "PostgreSQL",
+                "MongoDB",
+                "Docker",
+                "Kubernetes",
+                "Socket.IO"
+              ]
+            },
+            {
+              "role": "Freelance Full Stack Developer",
+              "company": "Local and international clients",
+              "period": "Nov. 2022 – Aug. 2026",
+              "points": [
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "30+ web, SaaS and mobile applications delivered end to end: scoping, design, development, deployment, maintenance."
+                },
+                {
+                  "name": "Tiakaly",
+                  "link": "https://tiakaly.com",
+                  "text": "Interactive map of recommended places linked to Instagram, Mobile Money subscription, video editing."
+                },
+                {
+                  "name": "FlowSimplicity",
+                  "link": "https://play.google.com/store/apps/details?id=com.flowsimplicity.app",
+                  "text": "Field service app on Google Play, with GPS tracking, inventory, PDF reports and offline mode."
+                },
+                {
+                  "name": "Apply Now",
+                  "link": "https://cv.araylab.com",
+                  "text": "AI-generated resumes and cover letters tailored to each job, ten AI providers, PDF export."
+                },
+                {
+                  "name": "Maka",
+                  "link": "https://maka.araylab.com",
+                  "text": "Download manager for Windows and Linux, with resume after interruption and browser extension."
+                },
+                {
+                  "name": "Sowell",
+                  "link": "https://sowell.app",
+                  "text": "Interfaces for a real estate asset management SaaS, automated end-to-end tests (Cypress)."
+                }
+              ],
+              "tech": [
+                "Next.js",
+                "React Native",
+                "TypeScript",
+                "Node.js",
+                "Go",
+                "PostgreSQL",
+                "MongoDB",
+                "Stripe",
+                "Mobile Money",
+                "Cypress"
+              ]
+            }
+          ]
+        },
+        {
+          "year": "2023",
+          "title": "I pick up the microphone",
+          "text": "Lead of the Google Developer Students Club at ISPM: workshops, a hackathon, Robots Battle, a HackerRank tournament. The same year I help organise DevFest at Axian University and speak online about DevOps for a club in Kenya.",
+          "image": "/galerie/2.jpg",
+          "alt": "Andritiana speaking at the GDSC ISPM info session",
+          "jobs": []
+        },
+        {
+          "year": "2025",
+          "title": "Lead at Deveryidea",
+          "text": "Fully remote with Canada. I choose the stacks, review the code and ship several products at the same time.",
+          "image": "/galerie/4.jpg",
+          "alt": "My setup",
+          "jobs": [
+            {
+              "role": "Lead Full Stack Developer",
+              "company": "Deveryidea, Canada (Fully remote)",
+              "period": "Jan. 2025 – Dec. 2026",
+              "points": [
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Architecture, tech stack choices, code reviews, CI/CD and production releases for several products, including:"
+                },
+                {
+                  "name": "Le Petit Nid",
+                  "link": "https://lpn.mg",
+                  "text": "The school's public website, and school management on web and mobile: sensitive data on minors, role-based access, audit log, AI and MCP."
+                },
+                {
+                  "name": "Pandorra.ai",
+                  "link": "https://pandorra.ai",
+                  "text": "SaaS for AI content creation (OpenAI, Fal.ai, ElevenLabs, RunwayML, Kling AI), with subscriptions."
+                },
+                {
+                  "name": "Voaaro",
+                  "link": "https://voaaro.com",
+                  "text": "Business email as SaaS or self-hosted, sending API, Stripe subscriptions, invoices and refunds."
+                },
+                {
+                  "name": "YouSayBlue",
+                  "link": "https://yousayblue.com",
+                  "text": "Web and mobile app for spoken English, speech recognition, 7,500 dialogues, Rust API."
+                },
+                {
+                  "name": "Selfhostsms",
+                  "link": "https://sms.araylab.com",
+                  "text": "Self-hosted SMS gateway on Android, with API, campaigns, automations and licence sales."
+                },
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Zero-downtime deployments (Docker, GitHub Actions), monitoring and backups."
+                },
+                {
+                  "name": "",
+                  "link": "",
+                  "text": "Publishing on Google Play and the App Store; Stripe, Google Pay and Apple Pay payments."
+                }
+              ],
+              "tech": [
+                "Next.js",
+                "React",
+                "React Native",
+                "TypeScript",
+                "Bun",
+                "Node.js",
+                "Rust",
+                "Go",
+                "PostgreSQL",
+                "Redis",
+                "Docker",
+                "GitHub Actions"
+              ]
+            }
+          ]
+        },
+        {
+          "year": "2026",
+          "title": "Officially an engineer",
+          "text": "I defend my Master's thesis, graded Good. It is also my most productive year: {2026} contributions on GitHub, and Halo ships version 1.0 as open source.",
+          "image": "/publications/7434115894135451648.jpg",
+          "alt": "Thesis defence at ISPM",
+          "jobs": []
+        }
+      ]
+    },
+    "stack": {
+      "title": "What I build with",
+      "groups": [
+        {
+          "title": "Development",
+          "items": [
+            {
+              "name": "JavaScript",
+              "icon": "/icons/javascript.svg",
+              "mono": false
+            },
+            {
+              "name": "TypeScript",
+              "icon": "/icons/typescript.svg",
+              "mono": false
+            },
+            {
+              "name": "Python",
+              "icon": "/icons/python.svg",
+              "mono": false
+            },
+            {
+              "name": "Go",
+              "icon": "/icons/go.svg",
+              "mono": false
+            },
+            {
+              "name": "Rust",
+              "icon": "/icons/rust.svg",
+              "mono": true
+            },
+            {
+              "name": "React",
+              "icon": "/icons/react.svg",
+              "mono": false
+            },
+            {
+              "name": "Next.js",
+              "icon": "/icons/nextjs.svg",
+              "mono": true
+            },
+            {
+              "name": "React Native",
+              "icon": "/icons/react.svg",
+              "mono": false
+            },
+            {
+              "name": "Bun",
+              "icon": "/icons/bun.svg",
+              "mono": false
+            },
+            {
+              "name": "Node.js",
+              "icon": "/icons/nodejs.svg",
+              "mono": false
+            },
+            {
+              "name": "NestJS",
+              "icon": "/icons/nestjs.svg",
+              "mono": false
+            },
+            {
+              "name": "Express",
+              "icon": "/icons/express.svg",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "title": "AI",
+          "items": [
+            {
+              "name": "Claude Code",
+              "icon": "/icons/claude.svg",
+              "mono": false
+            },
+            {
+              "name": "Codex",
+              "icon": "/icons/codex.svg",
+              "mono": false
+            },
+            {
+              "name": "CodeRabbit",
+              "icon": "/icons/coderabbit.svg",
+              "mono": false
+            },
+            {
+              "name": "Cursor",
+              "icon": "/icons/cursor.svg",
+              "mono": true
+            },
+            {
+              "name": "Copilot",
+              "icon": "/icons/copilot.svg",
+              "mono": true
+            },
+            {
+              "name": "OpenRouter",
+              "icon": "/icons/openrouter.svg",
+              "mono": true
+            },
+            {
+              "name": "OpenAI",
+              "icon": "/icons/openai.svg",
+              "mono": true
+            },
+            {
+              "name": "ElevenLabs",
+              "icon": "/icons/elevenlabs.svg",
+              "mono": true
+            },
+            {
+              "name": "Fal.ai",
+              "icon": "/icons/fal.svg",
+              "mono": false
+            },
+            {
+              "name": "MCP",
+              "icon": "/icons/mcp.svg",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "title": "Infrastructure and data",
+          "items": [
+            {
+              "name": "Git",
+              "icon": "/icons/git.svg",
+              "mono": false
+            },
+            {
+              "name": "GitHub",
+              "icon": "/icons/github.svg",
+              "mono": true
+            },
+            {
+              "name": "Docker",
+              "icon": "/icons/docker.svg",
+              "mono": false
+            },
+            {
+              "name": "Kubernetes",
+              "icon": "/icons/kubernetes.svg",
+              "mono": false
+            },
+            {
+              "name": "GitHub Actions",
+              "icon": "/icons/githubactions.svg",
+              "mono": true
+            },
+            {
+              "name": "Linux",
+              "icon": "/icons/linux.svg",
+              "mono": false
+            },
+            {
+              "name": "Cloudflare",
+              "icon": "/icons/cloudflare.svg",
+              "mono": false
+            },
+            {
+              "name": "PostgreSQL",
+              "icon": "/icons/postgresql.svg",
+              "mono": false
+            },
+            {
+              "name": "MongoDB",
+              "icon": "/icons/mongodb.svg",
+              "mono": false
+            },
+            {
+              "name": "Redis",
+              "icon": "/icons/redis.svg",
+              "mono": false
+            }
+          ]
+        },
+        {
+          "title": "Payments and stores",
+          "items": [
+            {
+              "name": "Stripe",
+              "icon": "/icons/stripe.svg",
+              "mono": true
+            },
+            {
+              "name": "Google Pay",
+              "icon": "/icons/googlepay.svg",
+              "mono": true
+            },
+            {
+              "name": "Apple Pay",
+              "icon": "/icons/applepay.svg",
+              "mono": true
+            },
+            {
+              "name": "Google Play",
+              "icon": "/icons/googleplay.svg",
+              "mono": true
+            },
+            {
+              "name": "App Store",
+              "icon": "/icons/appstore.svg",
+              "mono": true
+            }
+          ]
+        },
+        {
+          "title": "AI concepts",
+          "items": [
+            {
+              "name": "Generative AI",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "LLM integration",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "RAG",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Agentic AI & MCP",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "AI skills and MCP servers",
+              "icon": "",
+              "mono": false
+            }
+          ]
+        },
+        {
+          "title": "Security",
+          "items": [
+            {
+              "name": "KYC",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Data privacy",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Role-based access control",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Audit logs",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "OAuth 2.1",
+              "icon": "",
+              "mono": false
+            }
+          ]
+        },
+        {
+          "title": "Practices",
+          "items": [
+            {
+              "name": "DDD",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "REST APIs",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "SQL",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Automated testing",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "CI/CD",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Project scoping",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Agile",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Domain names",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Email servers",
+              "icon": "",
+              "mono": false
+            },
+            {
+              "name": "Code review",
+              "icon": "",
+              "mono": false
+            }
+          ]
+        }
+      ],
+      "languagesTitle": "Languages",
+      "languages": [
+        {
+          "name": "Malagasy",
+          "level": "native"
+        },
+        {
+          "name": "French",
+          "level": "fluent"
+        },
+        {
+          "name": "English",
+          "level": "conversational and technical"
+        }
+      ]
+    },
+    "community": {
+      "title": "Away from the keyboard",
+      "photos": [
+        {
+          "image": "/galerie/1.jpg",
+          "alt": "The Google Developer Students Club team at ISPM"
+        },
+        {
+          "image": "/galerie/3.jpg",
+          "alt": "Class graduation day"
+        }
+      ],
+      "items": [
+        {
+          "period": "2023 – Present",
+          "role": "Member",
+          "name": "Google Developer Group Antananarivo",
+          "text": "Active in GDG Antananarivo: contributing to community events and keeping up with new technologies."
+        },
+        {
+          "period": "2023 – 2024",
+          "role": "Lead",
+          "name": "Google Developer Students Club ISPM",
+          "text": "Lead of the GDSC at ISPM. Organised several workshops and competitions (Weekly December, Hackathon, Robots Battle, HackerRank tournament)."
+        },
+        {
+          "period": "2023",
+          "role": "Organiser",
+          "name": "DevFest 2023 - Coding The Future",
+          "text": "Helped organise DevFest 2023 at Axian University and coordinated its photo coverage."
+        },
+        {
+          "period": "2023",
+          "role": "Communications Manager",
+          "name": "ITEAM ISPM",
+          "text": "In charge of communications for the ISPM Computer Science student association."
+        },
+        {
+          "period": "2019 – 2021",
+          "role": "Vice President",
+          "name": "All For Christ ISPM",
+          "text": "Vice President of the ISPM Christian Association. Organised events and choir activities."
+        }
+      ]
+    },
+    "posts": {
+      "title": "What I write on LinkedIn",
+      "items": [
+        {
+          "title": "I am officially a Computer Science and Telecommunications Engineer!",
+          "excerpt": "It was with great emotion and pride that I defended my final-year project at ISPM.",
+          "date": "Mar 2026",
+          "link": "https://www.linkedin.com/feed/update/urn:li:share:7434115894135451648",
+          "image": "/publications/7434115894135451648.jpg"
+        },
+        {
+          "title": "7 days, 7 types of databases: Day 7",
+          "excerpt": "How does ChatGPT find a specific piece of information in a 500-page PDF in one second? How does Google Photos find \"cat on a sofa\" without you ever tagging the photo?",
+          "date": "Jan 2026",
+          "link": "https://www.linkedin.com/feed/update/urn:li:activity:7420437538059952129",
+          "image": "/publications/7420437538059952129.jpg"
+        },
+        {
+          "title": "On January 1st, there are three types of developers...",
+          "excerpt": "Those enjoying a lie-in, those who suddenly realise they have to update the copyright date by hand on all their projects, and those who forget.",
+          "date": "Jan 2026",
+          "link": "https://www.linkedin.com/feed/update/urn:li:activity:7417816887679627265",
+          "image": "/publications/7417816887679627265.jpg"
+        },
+        {
+          "title": "I think I just opened the most \"dangerous\" book in my library.",
+          "excerpt": "I came across this warning on the very first page.",
+          "date": "Feb 2026",
+          "link": "https://www.linkedin.com/feed/update/urn:li:share:7432762218603024386",
+          "image": "/publications/7432762218603024386.jpg"
+        },
+        {
+          "title": "What if the voice of the people were finally heard?",
+          "excerpt": "Over the past few weeks, following the news in Madagascar, I have seen hundreds of posts go by on Facebook. Citizens sharing their ideas, their frustrations, their hopes.",
+          "date": "Oct 2025",
+          "link": "https://www.linkedin.com/feed/update/urn:li:activity:7386314531519635457",
+          "image": "/publications/7386314531519635457.jpg"
+        },
+        {
+          "title": "I am building my own full stack boilerplate.",
+          "excerpt": "For some time now, I have been working on a project I wish I had had long ago: a complete boilerplate, designed to scale, reuse and control every part of my apps.",
+          "date": "Oct 2025",
+          "link": "https://www.linkedin.com/feed/update/urn:li:activity:7382364377145909248",
+          "image": "/publications/7382364377145909248.jpg"
+        }
+      ]
+    },
+    "socials": [
+      {
+        "name": "GitHub",
+        "url": "https://github.com/andritianaa"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/andritianaa/"
+      },
+      {
+        "name": "ComeUp",
+        "url": "https://comeup.com/fr/@andritiana-steve"
+      }
+    ],
+    "seo": {
+      "title": "Andritiana Steve, Full Stack & AI Engineer in Madagascar",
+      "description": "I build web, mobile and AI products, from idea to production. Projects, journey and resume."
+    }
+  }
+}

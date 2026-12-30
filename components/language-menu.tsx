@@ -40,8 +40,8 @@ const OPTIONS: { lang: Lang; label: string }[] = [
 // Le choix est gardé un an : il passe avant la langue du navigateur.
 function chooseLang(next: Lang) {
   document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-  if (window.location.pathname === "/") window.location.reload();
-  else window.location.assign("/");
+  if (window.location.pathname === "/2026") window.location.reload();
+  else window.location.assign("/2026");
 }
 
 export function LanguageMenu({ lang, label }: { lang: Lang; label: string }) {

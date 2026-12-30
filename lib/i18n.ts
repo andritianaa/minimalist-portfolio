@@ -8,7 +8,7 @@ export type Lang = "fr" | "en";
 export const LANGS: Lang[] = ["en", "fr"];
 export const DEFAULT_LANG: Lang = "en";
 export const LANG_COOKIE = "lang";
-export const SITE_URL = "https://andritiana.araylab.com";
+export const SITE_URL = "https://andritiana.vercel.app";
 
 const contents: Record<Lang, Content> = { fr, en };
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "../globals.css";
+import "../../globals.css";
 import { notFound } from "next/navigation";
 
 import { getContent, isLang, LANGS, SITE_URL } from "@/lib/i18n";
@@ -36,15 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       address: false,
       telephone: false,
     },
-    metadataBase: new URL(SITE_URL), // Remplacer par votre domaine
+    metadataBase: new URL(SITE_URL),
     alternates: {
-      canonical: `/${lang}`,
-      languages: { fr: "/fr", en: "/en", "x-default": "/" },
+      canonical: `/2026/${lang}`,
+      languages: { fr: "/2026/fr", en: "/2026/en", "x-default": "/2026" },
     },
     openGraph: {
       title: `${content.hero.firstName} ${content.hero.lastName} - ${content.hero.current.domain}`,
       description: `${content.hero.tagline} ${content.hero.highlights.join(", ")}. ${content.ui.basedIn} ${content.hero.location}.`,
-      url: `${SITE_URL}/${lang}`,
+      url: `${SITE_URL}/2026/${lang}`,
       siteName: `${content.hero.firstName} ${content.hero.lastName} Portfolio`,
       locale: lang === "fr" ? "fr_FR" : "en_US",
       type: "website",
@@ -63,20 +63,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: `${content.hero.tagline} ${content.hero.highlights.join(", ")}.`,
       images: [ogImage],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    verification: {
-      google: "votre-code-google-search-console", // Ajouter votre code
-    },
+    // L'édition 2026 reste consultable, mais les moteurs montrent la nouvelle.
+    robots: { index: false, follow: true },
   };
 }
 

@@ -17,6 +17,8 @@ const nextConfig = {
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
+      // Images ajoutées depuis l'administration.
+      { protocol: 'https', hostname: 'andritiana.araylab.com', pathname: '/media/**' },
       {
         protocol: 'https',
         hostname: 'cdn.simpleicons.org',
@@ -133,43 +135,6 @@ const nextConfig = {
         ],
       },
     ];
-  },
-
-  // Webpack personnalisé pour optimiser le bundle
-  webpack: (config, { dev, isServer }) => {
-    // Optimisation de la taille du bundle
-    if (!dev && !isServer) {
-      config.optimization = {
-        ...config.optimization,
-        moduleIds: 'deterministic',
-        runtimeChunk: 'single',
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            default: false,
-            vendors: false,
-            // Vendor chunk
-            vendor: {
-              name: 'vendor',
-              chunks: 'all',
-              test: /node_modules/,
-              priority: 20
-            },
-            // Common chunk
-            common: {
-              name: 'common',
-              minChunks: 2,
-              chunks: 'all',
-              priority: 10,
-              reuseExistingChunk: true,
-              enforce: true
-            }
-          }
-        }
-      };
-    }
-
-    return config;
   },
 
   // Experimental features pour améliorer les performances

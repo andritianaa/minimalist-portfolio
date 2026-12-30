@@ -17,17 +17,18 @@ function browserLang(header: string | null): Lang {
   return first?.lang === "fr" ? "fr" : "en";
 }
 
-// « / » garde son adresse et affiche la bonne langue. Le choix fait avec le
-// bouton (cookie) l'emporte toujours sur le navigateur.
+// « / » et « /2026 » (l'édition précédente) gardent leur adresse et affichent
+// la bonne langue. Le choix du visiteur (cookie) l'emporte sur le navigateur.
 export function middleware(request: NextRequest) {
   const chosen = request.cookies.get("lang")?.value;
   const lang =
     chosen === "fr" || chosen === "en"
       ? chosen
       : browserLang(request.headers.get("accept-language"));
-  return NextResponse.rewrite(new URL(`/${lang}`, request.url), {
+  const base = request.nextUrl.pathname === "/" ? "" : "/2026";
+  return NextResponse.rewrite(new URL(`${base}/${lang}`, request.url), {
     headers: { Vary: "Accept-Language, Cookie" },
   });
 }
 
-export const config = { matcher: "/" };
+export const config = { matcher: ["/", "/2026"] };
