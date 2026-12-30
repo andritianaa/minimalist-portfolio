@@ -21,11 +21,13 @@ export function Contact({ site, t }: { site: Site; t: Labels }) {
             </li>
           ))}
         </ul>
-        <Privacy t={t} />
-        <p className="foot-old">
-          {t.previous}{" "}
-          <a href="/2026" target="_blank" rel="noreferrer">andritiana.vercel.app/2026</a>
-        </p>
+        <div className="foot-last">
+          <p className="foot-old">
+            {t.previous}{" "}
+            <a href="/2026" target="_blank" rel="noreferrer">andritiana.vercel.app/2026</a>
+          </p>
+          <Privacy t={t} />
+        </div>
       </footer>
     </section>
   );
