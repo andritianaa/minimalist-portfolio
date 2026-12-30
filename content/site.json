@@ -531,13 +531,18 @@
               "mono": true
             },
             {
+              "name": "Kotlin",
+              "icon": "/icons/kotlin.svg",
+              "mono": false
+            },
+            {
               "name": "React",
               "icon": "/icons/react.svg",
               "mono": false
             },
             {
               "name": "Next.js",
-              "icon": "/icons/nextjs.svg",
+              "icon": "/icons/nextjs-rond.svg",
               "mono": true
             },
             {
@@ -581,19 +586,19 @@
               "mono": false
             },
             {
-              "name": "CodeRabbit",
-              "icon": "/icons/coderabbit.svg",
+              "name": "OpenCode",
+              "icon": "/icons/opencode.svg",
+              "mono": true
+            },
+            {
+              "name": "DeepSeek",
+              "icon": "/icons/deepseek.svg",
               "mono": false
             },
             {
-              "name": "Cursor",
-              "icon": "/icons/cursor.svg",
-              "mono": true
-            },
-            {
-              "name": "Copilot",
-              "icon": "/icons/copilot.svg",
-              "mono": true
+              "name": "Kimi",
+              "icon": "/icons/kimi.svg",
+              "mono": false
             },
             {
               "name": "OpenRouter",
@@ -656,8 +661,23 @@
               "mono": false
             },
             {
+              "name": "tmux",
+              "icon": "/icons/tmux.svg",
+              "mono": false
+            },
+            {
               "name": "Cloudflare",
               "icon": "/icons/cloudflare.svg",
+              "mono": false
+            },
+            {
+              "name": "Vercel",
+              "icon": "/icons/vercel.svg",
+              "mono": true
+            },
+            {
+              "name": "Nginx",
+              "icon": "/icons/nginx.svg",
               "mono": false
             },
             {
@@ -674,6 +694,21 @@
               "name": "Redis",
               "icon": "/icons/redis.svg",
               "mono": false
+            },
+            {
+              "name": "ClickHouse",
+              "icon": "/icons/clickhouse.svg",
+              "mono": true
+            },
+            {
+              "name": "Qdrant",
+              "icon": "/icons/qdrant.svg",
+              "mono": false
+            },
+            {
+              "name": "Pusher",
+              "icon": "/icons/pusher.svg",
+              "mono": true
             }
           ]
         },
@@ -682,28 +717,28 @@
           "items": [
             {
               "name": "Stripe",
-              "icon": "/icons/stripe.svg",
-              "mono": true
+              "icon": "/icons/stripe-couleur.svg",
+              "mono": false
             },
             {
               "name": "Google Pay",
-              "icon": "/icons/googlepay.svg",
-              "mono": true
+              "icon": "/icons/googlepay-couleur.svg",
+              "mono": false
             },
             {
               "name": "Apple Pay",
-              "icon": "/icons/applepay.svg",
+              "icon": "/icons/applepay-marque.svg",
               "mono": true
             },
             {
               "name": "Google Play",
-              "icon": "/icons/googleplay.svg",
-              "mono": true
+              "icon": "/icons/googleplay-couleur.svg",
+              "mono": false
             },
             {
               "name": "App Store",
-              "icon": "/icons/appstore.svg",
-              "mono": true
+              "icon": "/icons/appstore-couleur.svg",
+              "mono": false
             }
           ]
         },
@@ -1478,13 +1513,18 @@
               "mono": true
             },
             {
+              "name": "Kotlin",
+              "icon": "/icons/kotlin.svg",
+              "mono": false
+            },
+            {
               "name": "React",
               "icon": "/icons/react.svg",
               "mono": false
             },
             {
               "name": "Next.js",
-              "icon": "/icons/nextjs.svg",
+              "icon": "/icons/nextjs-rond.svg",
               "mono": true
             },
             {
@@ -1528,19 +1568,19 @@
               "mono": false
             },
             {
-              "name": "CodeRabbit",
-              "icon": "/icons/coderabbit.svg",
+              "name": "OpenCode",
+              "icon": "/icons/opencode.svg",
+              "mono": true
+            },
+            {
+              "name": "DeepSeek",
+              "icon": "/icons/deepseek.svg",
               "mono": false
             },
             {
-              "name": "Cursor",
-              "icon": "/icons/cursor.svg",
-              "mono": true
-            },
-            {
-              "name": "Copilot",
-              "icon": "/icons/copilot.svg",
-              "mono": true
+              "name": "Kimi",
+              "icon": "/icons/kimi.svg",
+              "mono": false
             },
             {
               "name": "OpenRouter",
@@ -1603,8 +1643,23 @@
               "mono": false
             },
             {
+              "name": "tmux",
+              "icon": "/icons/tmux.svg",
+              "mono": false
+            },
+            {
               "name": "Cloudflare",
               "icon": "/icons/cloudflare.svg",
+              "mono": false
+            },
+            {
+              "name": "Vercel",
+              "icon": "/icons/vercel.svg",
+              "mono": true
+            },
+            {
+              "name": "Nginx",
+              "icon": "/icons/nginx.svg",
               "mono": false
             },
             {
@@ -1621,6 +1676,21 @@
               "name": "Redis",
               "icon": "/icons/redis.svg",
               "mono": false
+            },
+            {
+              "name": "ClickHouse",
+              "icon": "/icons/clickhouse.svg",
+              "mono": true
+            },
+            {
+              "name": "Qdrant",
+              "icon": "/icons/qdrant.svg",
+              "mono": false
+            },
+            {
+              "name": "Pusher",
+              "icon": "/icons/pusher.svg",
+              "mono": true
             }
           ]
         },
@@ -1629,28 +1699,28 @@
           "items": [
             {
               "name": "Stripe",
-              "icon": "/icons/stripe.svg",
-              "mono": true
+              "icon": "/icons/stripe-couleur.svg",
+              "mono": false
             },
             {
               "name": "Google Pay",
-              "icon": "/icons/googlepay.svg",
-              "mono": true
+              "icon": "/icons/googlepay-couleur.svg",
+              "mono": false
             },
             {
               "name": "Apple Pay",
-              "icon": "/icons/applepay.svg",
+              "icon": "/icons/applepay-marque.svg",
               "mono": true
             },
             {
               "name": "Google Play",
-              "icon": "/icons/googleplay.svg",
-              "mono": true
+              "icon": "/icons/googleplay-couleur.svg",
+              "mono": false
             },
             {
               "name": "App Store",
-              "icon": "/icons/appstore.svg",
-              "mono": true
+              "icon": "/icons/appstore-couleur.svg",
+              "mono": false
             }
           ]
         },
