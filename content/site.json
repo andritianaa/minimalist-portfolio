@@ -709,6 +709,16 @@
               "name": "Pusher",
               "icon": "/icons/pusher.svg",
               "mono": true
+            },
+            {
+              "name": "Socketly",
+              "icon": "/icons/socketly.svg",
+              "mono": false
+            },
+            {
+              "name": "Voaaro API",
+              "icon": "/icons/voaaro.svg",
+              "mono": false
             }
           ]
         },
@@ -1691,6 +1701,16 @@
               "name": "Pusher",
               "icon": "/icons/pusher.svg",
               "mono": true
+            },
+            {
+              "name": "Socketly",
+              "icon": "/icons/socketly.svg",
+              "mono": false
+            },
+            {
+              "name": "Voaaro API",
+              "icon": "/icons/voaaro.svg",
+              "mono": false
             }
           ]
         },
