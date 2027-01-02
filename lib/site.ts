@@ -17,6 +17,7 @@ const building =
   process.env.NODE_ENV === "development";
 
 async function read<T>(path: string, seconds: number, fallback: T): Promise<T> {
+  if (!API_URL) return fallback;
   try {
     const res = await fetch(API_URL + path, {
       next: { revalidate: seconds },

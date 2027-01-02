@@ -4,6 +4,8 @@ const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 });
 
+const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Optimisation des images
@@ -18,7 +20,7 @@ const nextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       // Images ajoutées depuis l'administration.
-      { protocol: 'https', hostname: 'andritiana.araylab.com', pathname: '/media/**' },
+      ...(apiUrl ? [new URL('/media/**', apiUrl)] : []),
       {
         protocol: 'https',
         hostname: 'cdn.simpleicons.org',
