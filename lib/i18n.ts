@@ -8,7 +8,13 @@ export type Lang = "fr" | "en";
 export const LANGS: Lang[] = ["en", "fr"];
 export const DEFAULT_LANG: Lang = "en";
 export const LANG_COOKIE = "lang";
-export const SITE_URL = "https://andritiana.vercel.app";
+
+// L'adresse publique : celle du réglage, sinon celle que Vercel donne au projet.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (vercelHost ? `https://${vercelHost}` : "http://localhost:3000")
+).replace(/\/+$/, "");
 
 const contents: Record<Lang, Content> = { fr, en };
 

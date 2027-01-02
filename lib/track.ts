@@ -44,7 +44,7 @@ function visitorId(): string {
 }
 
 export function track(kind: string, target = ""): void {
-  if (location.hostname === "localhost" || !measured()) return;
+  if (!API_URL || location.hostname === "localhost" || !measured()) return;
   const body = JSON.stringify({
     kind,
     target,

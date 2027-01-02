@@ -1,5 +1,7 @@
 import { Actions, CopyEmail } from "@/components/site/actions";
 import { Privacy } from "@/components/site/privacy";
+import { API_URL } from "@/lib/api";
+import { SITE_URL } from "@/lib/i18n";
 import type { Labels } from "@/lib/labels";
 import type { Site } from "@/lib/site";
 
@@ -24,9 +26,9 @@ export function Contact({ site, t }: { site: Site; t: Labels }) {
         <div className="foot-last">
           <p className="foot-old">
             {t.previous}{" "}
-            <a href="/2026" target="_blank" rel="noreferrer">andritiana.vercel.app/2026</a>
+            <a href="/2026" target="_blank" rel="noreferrer">{new URL(SITE_URL).host}/2026</a>
           </p>
-          <Privacy t={t} />
+          {API_URL ? <Privacy t={t} /> : null}
         </div>
       </footer>
     </section>
