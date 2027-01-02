@@ -1,0 +1,42 @@
+# The API listens on this machine only. Online, put an HTTPS proxy in front of
+# it that sets X-Real-IP: sign-in attempts are limited by that address.
+name: portfolio
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_DB: portfolio
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://portfolio:${DB_PASSWORD:?}@db:5432/portfolio
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      GITHUB_USERNAME: ${GITHUB_USERNAME:-}
+      TIME_ZONE: ${TIME_ZONE:-UTC}
+    volumes:
+      - media:/data/media
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  db:
+  media:
