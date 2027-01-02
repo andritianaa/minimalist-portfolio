@@ -30,6 +30,10 @@ I learned to code before AI wrote any of it. I use it every day now, and I revie
 | [Socketly](https://socketly.araylab.com) | A realtime engine that speaks the Pusher protocol |
 | [Maka](https://maka.araylab.com) | A free download manager for Windows and Linux |
 
+## Want one like this?
+
+I turned it into a product: **[prtfl](https://github.com/andritianaa/prtfl)**, open source and free to host yourself, or ready to use at [prtfl.araylab.com](https://prtfl.araylab.com). You choose a style and change everything from the back office.
+
 ## What this portfolio does
 
 **The site**
