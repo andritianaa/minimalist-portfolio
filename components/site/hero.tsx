@@ -1,9 +1,8 @@
 import { Actions } from "@/components/site/actions";
 import { Landscape } from "@/components/site/landscape";
 import type { Calendar } from "@/lib/counts";
-import type { Lang } from "@/lib/i18n";
-import type { Labels } from "@/lib/labels";
-import type { Site } from "@/lib/site";
+import type { Lang } from "@/lib/languages";
+import type { Labels, Site } from "@/lib/site";
 
 type Props = { site: Site; calendar: Calendar; lang: Lang; t: Labels };
 
@@ -19,7 +18,9 @@ export function Hero({ site, calendar, lang, t }: Props) {
           <p className="hero-status">{site.hero.status}</p>
         </div>
       </div>
-      <Landscape calendar={calendar} lang={lang} t={t} caption={site.hero.landscape} />
+      {site.display.sections.landscape && Object.keys(calendar).length ? (
+        <Landscape calendar={calendar} lang={lang} t={t} caption={site.hero.landscape} />
+      ) : null}
     </section>
   );
 }

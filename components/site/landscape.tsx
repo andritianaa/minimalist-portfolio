@@ -3,10 +3,10 @@
 import { useMemo, useState, type PointerEvent } from "react";
 
 import { grouped, sum, totalOf, type Calendar } from "@/lib/counts";
-import type { Lang } from "@/lib/i18n";
-import type { Labels } from "@/lib/labels";
+import type { Lang } from "@/lib/languages";
 import { track } from "@/lib/track";
 import { heights, ridgePath } from "@/lib/ridge";
+import type { Labels } from "@/lib/site";
 
 const WIDTH = 1000;
 const RISE = 230;
@@ -47,7 +47,7 @@ export function Landscape({ calendar, lang, t, caption }: Props) {
   const when =
     day !== null
       ? new Date(Date.UTC(Number(read), 0, day + 1)).toLocaleDateString(
-          lang === "fr" ? "fr-FR" : "en-GB",
+          lang === "en" ? "en-GB" : `${lang}-u-nu-latn`,
           { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
         )
       : null;
@@ -87,9 +87,9 @@ export function Landscape({ calendar, lang, t, caption }: Props) {
           {when ? `${t.contributions} ${t.contributionsOn} ${when}` : t.contributions}
         </p>
         <p className="land-note">{caption}</p>
-        <div className="land-years" role="group" aria-label={t.years}>
+        <div className="land-years" role="group" aria-label={t.pickYear}>
           <button type="button" aria-pressed={year === null} onClick={() => choose(null)}>
-            {t.all}
+            {t.allYears.replace("{first}", years[0] ?? "")}
           </button>
           {years.map((y) => (
             <button key={y} type="button" aria-pressed={year === y} onClick={() => choose(y)}>

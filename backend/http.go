@@ -29,6 +29,7 @@ func (s *server) routes() http.Handler {
 
 	// Public
 	mux.HandleFunc("GET /v1/content", s.public(s.getContent))
+	mux.HandleFunc("GET /v1/languages", s.public(s.getLanguages))
 	mux.HandleFunc("GET /v1/github", s.public(s.getGithub))
 	mux.HandleFunc("POST /v1/collect", s.public(s.collect))
 	mux.HandleFunc("OPTIONS /v1/collect", s.public(func(w http.ResponseWriter, r *http.Request) {

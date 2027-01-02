@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
+	"strings"
 	"testing"
 )
 
@@ -66,5 +68,50 @@ func TestVisitorID(t *testing.T) {
 		if visitorID.MatchString(bad) {
 			t.Fatal("accepted", bad)
 		}
+	}
+}
+
+func TestComplete(t *testing.T) {
+	var model, value any
+	_ = json.Unmarshal([]byte(`{"a":{"b":"new","c":"new"},"list":[{"x":"1"}],"d":"new"}`), &model)
+	_ = json.Unmarshal([]byte(`{"a":{"b":"mine"},"list":[],"extra":"kept"}`), &value)
+	if !complete(model, value) || complete(model, value) {
+		t.Fatal("completed once, and only once")
+	}
+	got, _ := json.Marshal(value)
+	if string(got) != `{"a":{"b":"mine","c":"new"},"d":"new","extra":"kept","list":[]}` {
+		t.Fatal(string(got))
+	}
+}
+
+func TestValues(t *testing.T) {
+	if err := checkValues(seedContent); err != nil {
+		t.Fatal(err)
+	}
+	for path, bad := range map[string]any{"theme.accent": "red", "settings.githubUsername": "a/b", "settings.githubSince": "99", "settings.timeZone": "Mars/Base",
+		"display.defaultLanguage": "de", "display.themes": "pink", "display.languages": []string{"en", "xx"}} {
+		var site map[string]map[string]any
+		_ = json.Unmarshal(seedContent, &site)
+		part, field, _ := strings.Cut(path, ".")
+		site[part][field] = bad
+		data, _ := json.Marshal(site)
+		if checkValues(data) == nil {
+			t.Fatal("accepted", path, bad)
+		}
+	}
+}
+
+func TestLanguages(t *testing.T) {
+	var site map[string]any
+	_ = json.Unmarshal(seedContent, &site)
+	site["de"] = blank(site["en"])
+	site["display"].(map[string]any)["languages"] = []string{"en", "de"}
+	data, _ := json.Marshal(site)
+	if err := errors.Join(checkShape(data), checkValues(data)); err != nil {
+		t.Fatal(err)
+	}
+	site["display"].(map[string]any)["languages"] = []string{"en", "ja"}
+	if data, _ = json.Marshal(site); checkShape(data) == nil {
+		t.Fatal("a language without texts was accepted")
 	}
 }

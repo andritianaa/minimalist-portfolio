@@ -6,8 +6,9 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { Button } from "@/components/ui/button";
 import { LanguageMenu } from "@/components/language-menu";
-import { type Content, type Lang } from "@/lib/i18n";
-import { SHOW_OFFERS } from "@/lib/flags";
+import { asset } from "@/lib/api";
+import type { Lang2026 } from "@/lib/languages";
+import type { Edition2026 } from "@/lib/site";
 import { toggleTheme } from "@/lib/theme";
 
 // Attributs d'un élément qui apparaît au défilement, décalé de son rang pour
@@ -23,8 +24,8 @@ export function Portfolio({
   content,
   buildYear,
 }: {
-  lang: Lang;
-  content: Content;
+  lang: Lang2026;
+  content: Edition2026;
   buildYear: number;
 }) {
   const { ui } = content;
@@ -148,7 +149,7 @@ export function Portfolio({
     { id: "about", label: ui.nav.about },
     { id: "experience", label: ui.nav.experience },
     { id: "projects", label: ui.nav.projects },
-    ...(SHOW_OFFERS ? [{ id: "work", label: ui.nav.work }] : []),
+    ...(content.work.shown ? [{ id: "work", label: ui.nav.work }] : []),
     { id: "gallery", label: ui.nav.gallery },
     { id: "community", label: ui.nav.community },
     { id: "skills", label: ui.nav.skills },
@@ -284,7 +285,7 @@ export function Portfolio({
                 </p>
 
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 text-sm text-muted-foreground">
-                  {SHOW_OFFERS && (
+                  {content.work.shown && (
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
                       {content.hero.availability}
@@ -329,7 +330,7 @@ export function Portfolio({
                 </div>
               </div>
               <Link
-                href={content.hero.cvPath}
+                href={asset(content.hero.cv)}
                 download
                 className="cursor-pointer"
               >
@@ -460,7 +461,7 @@ export function Portfolio({
             </div>
 
             <div className="space-y-8 sm:space-y-12">
-              {content.experience.jobs.map((job, index) => (
+              {content.experience.positions.map((job, index) => (
                 <div
                   key={index}
                   {...reveal(index)}
@@ -485,9 +486,9 @@ export function Portfolio({
                       )}
                     </div>
                     <ul className="list-disc pl-4 space-y-1.5 text-muted-foreground leading-relaxed max-w-xl">
-                      {job.items.map((item) => (
+                      {job.tasks.map((item) => (
                         <li key={item.text}>
-                          {"link" in item && item.link && (
+                          {item.link && (
                             <>
                               <Link
                                 href={item.link}
@@ -542,7 +543,7 @@ export function Portfolio({
                 >
                   <div className="aspect-video bg-muted relative overflow-hidden">
                     <Image
-                      src={project.image}
+                      src={asset(project.image)}
                       alt={project.title}
                       className="absolute inset-0 object-cover"
                       width={1200}
@@ -603,7 +604,7 @@ export function Portfolio({
           </div>
         </section>
 
-        {SHOW_OFFERS && (
+        {content.work.shown && (
           <section
             id="work"
             ref={(el) => {
@@ -636,7 +637,7 @@ export function Portfolio({
                       {offer.description}
                     </p>
                     <ul className="list-disc pl-4 space-y-1.5 text-sm text-muted-foreground leading-relaxed">
-                      {offer.points.map((point) => (
+                      {offer.details.map((point) => (
                         <li key={point}>{point}</li>
                       ))}
                     </ul>
@@ -654,7 +655,7 @@ export function Portfolio({
                 </Button>
                 <Button asChild size="lg" variant="outline">
                   <a
-                    href="https://wa.me/261386231963"
+                    href={content.work.whatsappLink}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -692,7 +693,7 @@ export function Portfolio({
                           className="group relative overflow-hidden rounded-lg border border-border hover:border-muted-foreground/50 transition-all duration-500"
                         >
                           <Image
-                            src={photo.src}
+                            src={asset(photo.image)}
                             alt={photo.alt}
                             width={1200}
                             height={800}
@@ -717,7 +718,7 @@ export function Portfolio({
                           className="group relative overflow-hidden rounded-lg border border-border hover:border-muted-foreground/50 transition-all duration-500"
                         >
                           <Image
-                            src={photo.src}
+                            src={asset(photo.image)}
                             alt={photo.alt}
                             width={1200}
                             height={800}
@@ -799,7 +800,7 @@ export function Portfolio({
                 logo (architecture, qualités) en étiquettes, à part. */}
             <div className="grid gap-6 lg:grid-cols-2">
               {content.skills
-                .filter((category) => category.skills.some((s) => s.iconUrl))
+                .filter((category) => category.skills.some((s) => s.icon))
                 .map((category, categoryIndex) => (
                   <div
                     key={category.title}
@@ -821,9 +822,9 @@ export function Portfolio({
                           className="group flex items-center gap-3 rounded-md px-2 py-2 hover:bg-muted/60 transition-colors duration-300"
                         >
                           <span className="grid place-items-center w-9 h-9 shrink-0 rounded-md bg-muted/50 group-hover:bg-background transition-colors duration-300">
-                            {skill.iconUrl && (
+                            {skill.icon && (
                               <Image
-                                src={skill.iconUrl}
+                                src={asset(skill.icon)}
                                 alt=""
                                 className={`w-5 h-5 object-contain group-hover:scale-110 transition-transform duration-300 ${
                                   "mono" in skill && skill.mono ? "icon-mono" : ""
@@ -847,7 +848,7 @@ export function Portfolio({
 
             <div className="grid gap-10 lg:grid-cols-2">
               {content.skills
-                .filter((category) => !category.skills.some((s) => s.iconUrl))
+                .filter((category) => !category.skills.some((s) => s.icon))
                 .map((category, categoryIndex) => (
                   <div
                     key={category.title}
@@ -896,7 +897,7 @@ export function Portfolio({
                 >
                   <div className="aspect-video bg-muted relative overflow-hidden">
                     <Image
-                      src={post.image}
+                      src={asset(post.image)}
                       alt=""
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"

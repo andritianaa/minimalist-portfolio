@@ -1,10 +1,8 @@
 import { notFound } from "next/navigation";
 
 import { Portfolio } from "@/components/portfolio";
-import { getContent, isLang } from "@/lib/i18n";
-
-// Régénérée une fois par jour, pour que l'année du pied de page reste juste.
-export const revalidate = 86400;
+import { isLang2026 } from "@/lib/languages";
+import { getEdition2026 } from "@/lib/site";
 
 export default async function Page({
   params,
@@ -12,11 +10,11 @@ export default async function Page({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  if (!isLang(lang)) notFound();
+  if (!isLang2026(lang)) notFound();
   return (
     <Portfolio
       lang={lang}
-      content={getContent(lang)}
+      content={await getEdition2026(lang)}
       buildYear={new Date().getFullYear()}
     />
   );

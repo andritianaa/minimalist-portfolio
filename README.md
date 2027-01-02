@@ -35,7 +35,7 @@ I learned to code before AI wrote any of it. I use it every day now, and I revie
 **The site**
 
 - A landscape drawn from my GitHub contributions: one ridge per year, one point per day, and each day can be read
-- English and French, chosen from the visitor's browser, with a menu to switch
+- English and French, chosen from the visitor's browser, with a menu to switch; sixteen more languages are one click away, right to left included
 - Light and dark themes that follow the visitor's device
 - My projects, my journey year by year, my tools, my talks and my posts
 - Ctrl+P prints my CV instead of the page
@@ -44,10 +44,12 @@ I learned to code before AI wrote any of it. I use it every day now, and I revie
 
 **The back office**
 
-- Every text, project and picture can be edited without touching the code
+- Everything on the site is in the database: texts, projects, pictures, labels, settings, and the 2026 edition
+- Colours for the light and dark themes, with a live preview and a warning when a text would be hard to read
+- Languages, default language, themes and visible sections, each chosen in one page
 - Drafts, one-click publishing, and a history of versions to go back to
 - A library for images and CVs
-- Visits, countries, devices, origins, and which projects people open
+- Visits in charts: new and returning visitors, how far they read, when they come, from where, and which projects they open
 - A page per visitor, with each visit and each action, and a list to sort and filter
 
 **Privacy**
@@ -55,6 +57,24 @@ I learned to code before AI wrote any of it. I use it every day now, and I revie
 - No tracking cookie and no stored IP address: only a random number, which visitors can refuse in the footer
 - Nothing is measured for browsers that ask not to be tracked
 - Visitors who do not come back are erased after 13 months
+
+### The site
+
+| Light | Dark |
+| --- | --- |
+| ![The opening of the site in light mode](docs/images/site-light.jpg) | ![The same page in dark mode](docs/images/site-dark.jpg) |
+| ![The projects, in full screen](docs/images/site-projects.jpg) | ![The journey, year by year](docs/images/site-journey.jpg) |
+
+### The back office
+
+The visits shown here are made up.
+
+![Visits over thirty days, in charts](docs/images/admin-visits.jpg)
+
+| | |
+| --- | --- |
+| ![The list of projects](docs/images/admin-projects.jpg) | ![A project being edited in two languages](docs/images/admin-project.jpg) |
+| ![Languages, themes and visible sections](docs/images/admin-display.jpg) | ![Colours with their preview](docs/images/admin-colours.jpg) |
 
 ## How it is built
 
@@ -64,6 +84,8 @@ I learned to code before AI wrote any of it. I use it every day now, and I revie
 | API and back office, in [`backend/`](backend) | Go, PostgreSQL, Docker, and plain JavaScript with no framework |
 
 The site keeps its last known page when the API is down, so it never goes dark.
+
+How it is deployed, step by step: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Let's talk
 

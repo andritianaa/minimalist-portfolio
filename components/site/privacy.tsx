@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-import type { Labels } from "@/lib/labels";
 import { measured, setMeasured } from "@/lib/track";
+import type { Labels } from "@/lib/site";
 
 const EVENT = "stats-choice";
 const subscribe = (update: () => void) => {

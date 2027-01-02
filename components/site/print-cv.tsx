@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 
 import { asset } from "@/lib/api";
-import type { Lang } from "@/lib/i18n";
 import { track } from "@/lib/track";
 
 /** Ouvre la fenêtre d'impression sur le vrai PDF, à défaut le PDF dans un onglet. */
@@ -34,7 +33,7 @@ async function printPdf(url: string, tab: () => void): Promise<void> {
 // Imprimer la page n'a pas d'intérêt : Ctrl+P imprime le CV. Le menu du
 // navigateur ne se laisse pas intercepter, alors la version papier de la page
 // est, elle aussi, le CV.
-export function PrintCv({ cv, lang }: { cv: string; lang: Lang }) {
+export function PrintCv({ cv, picture }: { cv: string; picture: string }) {
   const url = asset(cv);
   const [sheet, setSheet] = useState(false);
 
@@ -62,7 +61,7 @@ export function PrintCv({ cv, lang }: { cv: string; lang: Lang }) {
   return (
     <div className="print-cv">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {sheet ? <img src={`/cv-print-${lang}.webp`} alt="CV" /> : null}
+      {sheet && picture ? <img src={asset(picture)} alt="CV" /> : null}
     </div>
   );
 }

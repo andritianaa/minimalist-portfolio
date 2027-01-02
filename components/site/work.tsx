@@ -2,8 +2,7 @@ import Image from "next/image";
 
 import { ArrowIcon } from "@/components/site/icons";
 import { asset } from "@/lib/api";
-import type { Labels } from "@/lib/labels";
-import type { Project, Site } from "@/lib/site";
+import type { Labels, Project, Site } from "@/lib/site";
 
 const slug = (title: string) =>
   title.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-");

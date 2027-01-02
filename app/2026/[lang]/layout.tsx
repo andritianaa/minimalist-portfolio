@@ -3,7 +3,10 @@ import { Inter } from "next/font/google";
 import "../../globals.css";
 import { notFound } from "next/navigation";
 
-import { getContent, isLang, LANGS, SITE_URL } from "@/lib/i18n";
+import { asset } from "@/lib/api";
+import { isLang2026, LANGS_2026 } from "@/lib/languages";
+import { SITE_URL } from "@/lib/site-url";
+import { getEdition2026 } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,13 +16,13 @@ const inter = Inter({
 type Props = { params: Promise<{ lang: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
+export const generateStaticParams = () => LANGS_2026.map((lang) => ({ lang }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
-  if (!isLang(lang)) notFound();
-  const content = getContent(lang);
-  const ogImage = lang === "fr" ? "/og-image.png" : "/og-image-en.png";
+  if (!isLang2026(lang)) notFound();
+  const content = await getEdition2026(lang);
+  const ogImage = asset(content.meta.shareImage);
 
   return {
     title: `${content.hero.firstName} ${content.hero.lastName} - ${content.hero.current.domain} | Portfolio`,
@@ -50,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: ogImage, // Créer une image 1200x630px
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: `${content.hero.firstName} ${content.hero.lastName} - ${content.hero.current.domain}`,
@@ -73,7 +76,7 @@ export default async function RootLayout({
   params,
 }: Props & { children: React.ReactNode }) {
   const { lang } = await params;
-  if (!isLang(lang)) notFound();
+  if (!isLang2026(lang)) notFound();
 
   return (
     <html lang={lang} suppressHydrationWarning>

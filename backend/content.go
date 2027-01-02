@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"slices"
 	"strconv"
 	"time"
 
@@ -37,7 +38,99 @@ func (s *server) seed(ctx context.Context) error {
 			return err
 		}
 	}
+	if err := upgrade(ctx, tx); err != nil {
+		return err
+	}
 	return tx.Commit(ctx)
+}
+
+// complete adds to value the fields its model gained since, and says whether
+// it did. What is already written never changes.
+func complete(model, value any) bool {
+	m, ok := model.(map[string]any)
+	v, same := value.(map[string]any)
+	if !ok || !same {
+		return false
+	}
+	added := false
+	for k, sub := range m {
+		if got, ok := v[k]; !ok {
+			v[k] = sub
+			added = true
+		} else if complete(sub, got) {
+			added = true
+		}
+	}
+	return added
+}
+
+// blank keeps the shape of a value and empties its texts: the site shows those
+// of the default language instead.
+func blank(value any) any {
+	switch v := value.(type) {
+	case map[string]any:
+		out := map[string]any{}
+		for k, sub := range v {
+			out[k] = blank(sub)
+		}
+		return out
+	case []any:
+		return []any{}
+	case string:
+		return ""
+	}
+	return value
+}
+
+// upgrade completes the draft and every version, so that content written before
+// a new field existed can still be saved, published and restored.
+func upgrade(ctx context.Context, tx pgx.Tx) error {
+	var model any
+	if err := json.Unmarshal(seedContent, &model); err != nil {
+		return err
+	}
+	for _, q := range [][2]string{
+		{`select id::bigint, data from content_draft for update`, `update content_draft set data = $2, revision = revision + 1 where id = $1`},
+		{`select id, data from content_version for update`, `update content_version set data = $2 where id = $1`},
+	} {
+		rows, err := tx.Query(ctx, q[0])
+		if err != nil {
+			return err
+		}
+		type row struct {
+			ID   int64
+			Data []byte
+		}
+		list, err := pgx.CollectRows(rows, pgx.RowToStructByPos[row])
+		if err != nil {
+			return err
+		}
+		for _, r := range list {
+			var value any
+			if err := json.Unmarshal(r.Data, &value); err != nil {
+				return err
+			}
+			added := complete(model, value)
+			if site, ok := value.(map[string]any); ok {
+				for _, l := range languages {
+					if texts, ok := site[l]; ok && complete(blank(model.(map[string]any)["en"]), texts) {
+						added = true
+					}
+				}
+			}
+			if !added {
+				continue
+			}
+			data, err := json.Marshal(value)
+			if err != nil {
+				return err
+			}
+			if _, err := tx.Exec(ctx, q[1], r.ID, data); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 func (s *server) getContent(w http.ResponseWriter, r *http.Request) {
@@ -49,13 +142,30 @@ func (s *server) getContent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Cache-Control", "public, max-age=30")
-	tag := fmt.Sprintf(`"%d"`, id)
+	// A version can be completed by upgrade: its length is part of the tag.
+	tag := fmt.Sprintf(`"%d-%d"`, id, len(data))
 	w.Header().Set("ETag", tag)
 	if r.Header.Get("If-None-Match") == tag {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
 	reply(w, map[string]any{"version": id, "content": data})
+}
+
+// getLanguages lets the site choose a language before it loads any content.
+func (s *server) getLanguages(w http.ResponseWriter, r *http.Request) {
+	var data []byte
+	if err := s.db.QueryRow(r.Context(), `select data->'display' from content_version order by id desc limit 1`).Scan(&data); err != nil {
+		broken(w, err)
+		return
+	}
+	var d display
+	if err := json.Unmarshal(data, &d); err != nil {
+		broken(w, err)
+		return
+	}
+	w.Header().Set("Cache-Control", "public, max-age=30")
+	reply(w, map[string]any{"languages": d.Languages, "defaultLanguage": d.DefaultLanguage})
 }
 
 func (s *server) getDraft(w http.ResponseWriter, r *http.Request) {
@@ -123,7 +233,29 @@ func checkShape(data []byte) error {
 	if err := json.Unmarshal(data, &value); err != nil {
 		return errors.New("contenu illisible")
 	}
-	return sameShape(model, value, "contenu")
+	if err := sameShape(model, value, "contenu"); err != nil {
+		return err
+	}
+	reference, site := model.(map[string]any), value.(map[string]any)
+	for key, texts := range site {
+		if _, known := reference[key]; known {
+			continue
+		}
+		if !slices.Contains(languages, key) {
+			return fmt.Errorf("%s est inconnu", key)
+		}
+		if err := sameShape(reference["en"], texts, key); err != nil {
+			return err
+		}
+	}
+	if d, ok := site["display"].(map[string]any); ok {
+		for _, l := range d["languages"].([]any) {
+			if _, ok := site[l.(string)]; !ok {
+				return fmt.Errorf("les textes manquent pour la langue %s", l)
+			}
+		}
+	}
+	return nil
 }
 
 func (s *server) putDraft(w http.ResponseWriter, r *http.Request) {
@@ -163,10 +295,18 @@ func (s *server) publish(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusUnprocessableEntity, "Contenu incomplet : "+err.Error())
 		return
 	}
+	if err := checkValues(draft); err != nil {
+		fail(w, http.StatusUnprocessableEntity, "À corriger avant de publier : "+err.Error()+".")
+		return
+	}
 	var id int64
 	if err := s.db.QueryRow(r.Context(), `insert into content_version (data) values ($1) returning id`, draft).Scan(&id); err != nil {
 		broken(w, err)
 		return
+	}
+	select {
+	case s.wake <- struct{}{}:
+	default:
 	}
 	reply(w, map[string]int64{"version": id})
 }

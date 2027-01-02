@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 
-import { LANGS, SITE_URL } from "@/lib/i18n";
+import { getLanguages } from "@/lib/site";
+import { SITE_URL } from "@/lib/site-url";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(LANGS.map((l) => [l, `${SITE_URL}/${l}`]));
-  return LANGS.map((l) => ({
-    url: `${SITE_URL}/${l}`,
-    changeFrequency: "weekly",
-    alternates: { languages },
-  }));
+export const revalidate = 60;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const all = await getLanguages();
+  const languages = Object.fromEntries(all.map((l) => [l, `${SITE_URL}/${l}`]));
+  return all.map((l) => ({ url: `${SITE_URL}/${l}`, changeFrequency: "weekly", alternates: { languages } }));
 }

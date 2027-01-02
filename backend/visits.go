@@ -52,7 +52,7 @@ func (s *server) collect(w http.ResponseWriter, r *http.Request) {
 	if json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&in) != nil || !kinds[in.Kind] {
 		return
 	}
-	now := time.Now().In(s.zone)
+	now := time.Now().In(s.zone.Load())
 	key, err := s.visitorKey(r, in.Visitor, now.Format(time.DateOnly))
 	if err != nil {
 		slog.Error("visitor", "error", err)
@@ -192,10 +192,22 @@ func describe(ua string) (device, browser, system string) {
 	return device, browser, system
 }
 
-type dayCount struct {
-	Day      string `json:"day"`
-	Visitors int    `json:"visitors"`
-	Views    int    `json:"views"`
+// bucket is one bar of the chart: a day, or a week.
+type bucket struct {
+	Day       string `json:"day"`
+	Visitors  int    `json:"visitors"`
+	Returning int    `json:"returning"`
+	Visits    int    `json:"visits"`
+	CV        int    `json:"cv"`
+	Whatsapp  int    `json:"whatsapp"`
+	Email     int    `json:"email"`
+	Project   int    `json:"project"`
+}
+
+type hour struct {
+	Weekday int `json:"weekday"`
+	Hour    int `json:"hour"`
+	Count   int `json:"count"`
 }
 
 type share struct {
@@ -223,19 +235,34 @@ func (s *server) stats(w http.ResponseWriter, r *http.Request) {
 		days = 30
 	}
 	ctx := r.Context()
-	today := time.Now().In(s.zone)
+	today := time.Now().In(s.zone.Load())
 	from := today.AddDate(0, 0, 1-days).Format(time.DateOnly)
 	before := today.AddDate(0, 0, 1-2*days).Format(time.DateOnly)
 	to := today.Format(time.DateOnly)
 
-	rows, err := s.db.Query(ctx, `select to_char(d, 'YYYY-MM-DD'), count(distinct e.visitor_id)::int, count(e.id)::int
-		from generate_series($1::date, $2::date, interval '1 day') d
-		left join event e on e.day = d::date and e.kind = 'view' group by d order by d`, from, to)
+	// A year of bars reads better by week.
+	unit := "day"
+	if days > 90 {
+		unit = "week"
+	}
+	rows, err := s.db.Query(ctx, `with v as (
+			select date_trunc($3, day::timestamp) b, count(distinct visitor_id)::int visitors,
+				count(distinct visitor_id) filter (where number > 1)::int back, count(*)::int visits
+			from visit where day between $1 and $2 group by 1
+		), e as (
+			select date_trunc($3, day::timestamp) b, count(*) filter (where kind = 'cv')::int cv, count(*) filter (where kind = 'whatsapp')::int whatsapp,
+				count(*) filter (where kind = 'email')::int email, count(*) filter (where kind = 'project')::int project
+			from event where day between $1 and $2 group by 1
+		)
+		select to_char(d, 'YYYY-MM-DD'), coalesce(visitors, 0), coalesce(back, 0), coalesce(visits, 0),
+			coalesce(cv, 0), coalesce(whatsapp, 0), coalesce(email, 0), coalesce(project, 0)
+		from generate_series(date_trunc($3, $1::date::timestamp), $2::date::timestamp, ('1 ' || $3)::interval) d
+		left join v on v.b = d left join e on e.b = d order by d`, from, to, unit)
 	if err != nil {
 		broken(w, err)
 		return
 	}
-	series, err := pgx.CollectRows(rows, pgx.RowToStructByPos[dayCount])
+	series, err := pgx.CollectRows(rows, pgx.RowToStructByPos[bucket])
 	if err != nil {
 		broken(w, err)
 		return
@@ -244,7 +271,9 @@ func (s *server) stats(w http.ResponseWriter, r *http.Request) {
 		rows, err := s.db.Query(ctx, `select kind, count(*)::int from event where day >= $1 and day < $2 group by kind
 			union all select 'visitors', count(distinct visitor_id)::int from visit where day >= $1 and day < $2
 			union all select 'visits', count(*)::int from visit where day >= $1 and day < $2
-			union all select 'returning', count(distinct visitor_id)::int from visit where number > 1 and day >= $1 and day < $2`, a, b)
+			union all select 'returning', count(distinct visitor_id)::int from visit where number > 1 and day >= $1 and day < $2
+			union all select 'seconds', coalesce(percentile_cont(0.5) within group (order by extract(epoch from last_at - started_at)), 0)::int
+				from visit where last_at > started_at and day >= $1 and day < $2`, a, b)
 		if err != nil {
 			return nil, err
 		}
@@ -274,7 +303,18 @@ func (s *server) stats(w http.ResponseWriter, r *http.Request) {
 		"browsers":  `select browser, count(distinct visitor_id)::int from visit where day >= $1 group by 1 order by 2 desc, 1 limit 8`,
 		"languages": `select lang, count(distinct visitor_id)::int from visit where day >= $1 group by 1 order by 2 desc, 1`,
 		"projects":  `select target, count(*)::int from event where kind = 'project' and day >= $1 group by 1 order by 2 desc, 1 limit 20`,
-		"socials":   `select target, count(*)::int from event where kind in ('social', 'post') and day >= $1 group by 1 order by 2 desc, 1 limit 10`,
+		"looks":     `select target, count(*)::int from event where kind = 'look' and day >= $1 group by 1 order by 2 desc, 1`,
+		"sections":  `select target, count(distinct visit_id)::int from event where kind = 'section' and day >= $1 group by 1`,
+		// How many visits went as far as each step, whatever came before.
+		"steps": `select step, count(distinct visit_id)::int from (
+			select visit_id, case when kind in ('section', 'look', 'project') then 'read' end step from event where day >= $1
+			union all select visit_id, 'look' from event where day >= $1 and (kind in ('look', 'project'))
+			union all select visit_id, 'open' from event where day >= $1 and kind = 'project'
+			union all select visit_id, 'contact' from event where day >= $1 and kind in ('cv', 'whatsapp', 'email')) x
+			where step is not null group by 1`,
+		"durations": `select case when s < 10 then '10' when s < 30 then '30' when s < 60 then '60' when s < 180 then '180' when s < 600 then '600' else 'more' end, count(*)::int
+			from (select extract(epoch from last_at - started_at) s from visit where day >= $1 and last_at > started_at) x group by 1`,
+		"socials": `select target, count(*)::int from event where kind in ('social', 'post') and day >= $1 group by 1 order by 2 desc, 1 limit 10`,
 	} {
 		rows, err := s.db.Query(ctx, q, from)
 		if err != nil {
@@ -288,6 +328,19 @@ func (s *server) stats(w http.ResponseWriter, r *http.Request) {
 		}
 		top[name] = append([]share{}, list...)
 	}
+	// Monday is 1. Hours are those of the time zone set in the back office.
+	zone := s.zone.Load().String()
+	rows, err = s.db.Query(ctx, `select extract(isodow from at)::int, extract(hour from at)::int, count(*)::int
+		from (select started_at at time zone $2 at from visit where day >= $1) x group by 1, 2`, from, zone)
+	if err != nil {
+		broken(w, err)
+		return
+	}
+	hours, err := pgx.CollectRows(rows, pgx.RowToStructByPos[hour])
+	if err != nil {
+		broken(w, err)
+		return
+	}
 	rows, err = s.db.Query(ctx, `select v.id, v.name, t.number, e.at, e.kind, e.target, t.lang, t.referrer, t.country, t.device, t.browser
 		from event e join visit t on t.id = e.visit_id join visitor v on v.id = e.visitor_id
 		where e.day >= $1 and e.kind not in ('section', 'look') order by e.id desc limit 40`, from)
@@ -300,5 +353,5 @@ func (s *server) stats(w http.ResponseWriter, r *http.Request) {
 		broken(w, err)
 		return
 	}
-	reply(w, map[string]any{"days": days, "series": series, "totals": now, "previous": previous, "top": top, "recent": append([]recent{}, last...)})
+	reply(w, map[string]any{"days": days, "unit": unit, "zone": zone, "hours": append([]hour{}, hours...), "series": series, "totals": now, "previous": previous, "top": top, "recent": append([]recent{}, last...)})
 }

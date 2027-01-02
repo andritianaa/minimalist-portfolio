@@ -76,3 +76,9 @@ create table if not exists github_day (
   day date primary key,
   count int not null
 );
+-- Whose calendar github_day holds, and from which year.
+create table if not exists github_account (
+  id int primary key default 1 check (id = 1),
+  username text not null,
+  since int not null
+);

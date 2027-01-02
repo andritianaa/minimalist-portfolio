@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -11,10 +12,9 @@ import (
 	"strconv"
 	"strings"
 	"time"
-)
 
-// How far back the calendar is read the first time.
-const pastYears = 5
+	"github.com/jackc/pgx/v5"
+)
 
 var (
 	cell = regexp.MustCompile(`data-date="(\d{4}-\d{2}-\d{2})" id="(contribution-day-component-\d+-\d+)"`)
@@ -38,51 +38,84 @@ func parseCalendar(page string) map[string]int {
 	return out
 }
 
-func (s *server) readYear(ctx context.Context, year int) error {
+func readYear(ctx context.Context, user string, year int) (map[string]int, error) {
 	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet,
-		fmt.Sprintf("https://github.com/users/%s/contributions?from=%d-01-01&to=%d-12-31", url.PathEscape(s.github), year, year), nil)
+		fmt.Sprintf("https://github.com/users/%s/contributions?from=%d-01-01&to=%d-12-31", url.PathEscape(user), year, year), nil)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	res, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	defer res.Body.Close()
 	body, err := io.ReadAll(io.LimitReader(res.Body, 4<<20))
 	if err != nil {
-		return err
+		return nil, err
 	}
 	days := parseCalendar(string(body))
 	// A changed page must never erase what is known.
 	if res.StatusCode != http.StatusOK || len(days) < 300 {
-		return fmt.Errorf("calendar %d: status %d, %d days", year, res.StatusCode, len(days))
+		return nil, fmt.Errorf("calendar of %s, %d: status %d, %d days", user, year, res.StatusCode, len(days))
 	}
-	dates, counts := make([]string, 0, len(days)), make([]int, 0, len(days))
-	for d, n := range days {
-		dates, counts = append(dates, d), append(counts, n)
-	}
-	_, err = s.db.Exec(ctx, `insert into github_day (day, count) select d::date, n from unnest($1::text[], $2::int[]) t(d, n)
-		on conflict (day) do update set count = excluded.count`, dates, counts)
-	return err
+	return days, nil
 }
 
-// daily refreshes the calendar every six hours and drops old salts.
-func (s *server) daily(ctx context.Context) {
-	for first := true; ; first = false {
-		now := time.Now().In(s.zone)
-		from := now.AddDate(0, 0, -7).Year()
-		var known int
-		_ = s.db.QueryRow(ctx, `select count(*) from github_day`).Scan(&known)
-		if first && known == 0 {
-			from = now.Year() - pastYears
+// readGithub refreshes the last days, or every year when the account or the
+// first year changed in the back office. Everything is read before anything is
+// written: a wrong account leaves the calendar as it was.
+func (s *server) readGithub(ctx context.Context) error {
+	c, err := s.readSettings(ctx)
+	if err != nil {
+		return err
+	}
+	now := time.Now().In(s.zone.Load())
+	since := c.since(now)
+	var user string
+	var from int
+	err = s.db.QueryRow(ctx, `select username, since from github_account`).Scan(&user, &from)
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return err
+	}
+	known := err == nil
+	first := now.AddDate(0, 0, -7).Year()
+	if !known || user != c.GithubUsername || from != since {
+		first = since
+	}
+	dates, counts := []string{}, []int{}
+	for y := first; c.GithubUsername != "" && y <= now.Year(); y++ {
+		days, err := readYear(ctx, c.GithubUsername, y)
+		if err != nil {
+			return err
 		}
-		for y := from; s.github != "" && y <= now.Year(); y++ {
-			if err := s.readYear(ctx, y); err != nil {
-				slog.Warn("github", "error", err)
+		for d, n := range days {
+			dates, counts = append(dates, d), append(counts, n)
+		}
+	}
+	return pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		if known && user != c.GithubUsername {
+			if _, err := tx.Exec(ctx, `delete from github_day`); err != nil {
+				return err
 			}
+		}
+		if _, err := tx.Exec(ctx, `insert into github_day (day, count) select d::date, n from unnest($1::text[], $2::int[]) t(d, n)
+			on conflict (day) do update set count = excluded.count`, dates, counts); err != nil {
+			return err
+		}
+		_, err := tx.Exec(ctx, `insert into github_account (id, username, since) values (1, $1, $2)
+			on conflict (id) do update set username = $1, since = $2`, c.GithubUsername, since)
+		return err
+	})
+}
+
+// daily refreshes the calendar every six hours, or after a publication, and
+// drops what has expired.
+func (s *server) daily(ctx context.Context) {
+	for {
+		if err := s.readGithub(ctx); err != nil {
+			slog.Warn("github", "error", err)
 		}
 		if _, err := s.db.Exec(ctx, `delete from visit_salt where day < current_date - 1`); err != nil {
 			slog.Warn("salts", "error", err)
@@ -96,6 +129,7 @@ func (s *server) daily(ctx context.Context) {
 		select {
 		case <-ctx.Done():
 			return
+		case <-s.wake:
 		case <-time.After(6 * time.Hour):
 		}
 	}
@@ -104,7 +138,8 @@ func (s *server) daily(ctx context.Context) {
 // getGithub answers {"2026": [0, 3, …]}: one count per day from 1 January.
 func (s *server) getGithub(w http.ResponseWriter, r *http.Request) {
 	rows, err := s.db.Query(r.Context(), `select extract(year from day)::int, array_agg(count order by day)
-		from github_day where day <= current_date group by 1`)
+		from github_day where day <= current_date
+		and extract(year from day) >= coalesce((select since from github_account), 0) group by 1`)
 	if err != nil {
 		broken(w, err)
 		return

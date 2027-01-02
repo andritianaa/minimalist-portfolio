@@ -3,10 +3,9 @@ import Image from "next/image";
 import { ArrowIcon } from "@/components/site/icons";
 import { asset } from "@/lib/api";
 import { grouped, sum, withCounts, type Calendar } from "@/lib/counts";
-import type { Lang } from "@/lib/i18n";
-import type { Labels } from "@/lib/labels";
+import type { Lang } from "@/lib/languages";
 import { heights, ridgePath } from "@/lib/ridge";
-import type { Job, Site } from "@/lib/site";
+import type { Job, Labels, Site } from "@/lib/site";
 
 export function About({ about }: { about: Site["about"] }) {
   return (
@@ -21,7 +20,7 @@ export function About({ about }: { about: Site["about"] }) {
 
 export function Strengths({ about, t }: { about: Site["about"]; t: Labels }) {
   return (
-    <section className="block" data-section="strengths" aria-label={t.strengths}>
+    <section className="block" data-section="strengths" aria-label={t.strengthsLabel}>
       <div className="strengths">
         {about.strengths.map((s) => (
           <div key={s.title} className="strength rise">
@@ -70,7 +69,7 @@ function JobDetail({ job, t }: { job: Job; t: Labels }) {
         <span className="job-period">{job.period}</span>
       </summary>
       <div className="job-body">
-        <ul aria-label={t.details}>
+        <ul aria-label={t.jobDetails}>
           {job.points.map((p) => (
             <li key={p.text}>
               {p.link ? (

@@ -8,21 +8,21 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Flag } from "@/components/flag";
-import { isLang, LANG_COOKIE, type Lang } from "@/lib/i18n";
+import { isLang2026, LANG_COOKIE, type Lang2026 } from "@/lib/languages";
 
-const OPTIONS: { lang: Lang; label: string }[] = [
+const OPTIONS: { lang: Lang2026; label: string }[] = [
   { lang: "en", label: "English" },
   { lang: "fr", label: "Français" },
 ];
 
 // Le choix est gardé un an : il passe avant la langue du navigateur.
-function chooseLang(next: Lang) {
+function chooseLang(next: Lang2026) {
   document.cookie = `${LANG_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
   if (window.location.pathname === "/2026") window.location.reload();
   else window.location.assign("/2026");
 }
 
-export function LanguageMenu({ lang, label }: { lang: Lang; label: string }) {
+export function LanguageMenu({ lang, label }: { lang: Lang2026; label: string }) {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger className="lang-trigger" aria-label={label}>
@@ -44,7 +44,7 @@ export function LanguageMenu({ lang, label }: { lang: Lang; label: string }) {
         <DropdownMenuRadioGroup
           value={lang}
           onValueChange={(value) => {
-            if (isLang(value) && value !== lang) chooseLang(value);
+            if (isLang2026(value) && value !== lang) chooseLang(value);
           }}
         >
           {OPTIONS.map((option) => (

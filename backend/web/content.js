@@ -1,8 +1,11 @@
 import { h, pageHead, toast } from "./dom.js";
-import { LANGS, leaf, view, words } from "./fields.js";
+import { langs, leaf, view, words } from "./fields.js";
+import { display } from "./display.js";
 import { icon } from "./icons.js";
+import { LANGUAGES, frenchName } from "./languages.js";
 import { preview } from "./media.js";
-import { AT_END, MODELS, NAMES, SECTIONS, WORDS, ordered, subtitleOf, titleOf } from "./sections.js";
+import { palette } from "./palette.js";
+import { AT_END, MODELS, NAMES, SECTIONS, SINGLE, isText, ordered, subtitleOf, titleOf } from "./sections.js";
 import { changed, load, store } from "./store.js";
 
 const LISTS = new Set(["work", "journey", "stack", "community", "posts"]);
@@ -14,14 +17,14 @@ const blank = (v) => Array.isArray(v) ? [] : v && typeof v === "object"
 // Un texte écrit dans une langue et vide dans l'autre se signale sur la ligne.
 function missing(a, b) {
   if (typeof a === "string") return !a !== !b;
-  if (Array.isArray(a)) return a.some((x, i) => missing(x, b[i]));
-  return Boolean(a && typeof a === "object") && Object.keys(a).some((k) => !WORDS.has(k) && missing(a[k], b[k]));
+  if (Array.isArray(a)) return a.some((x, i) => missing(x, b?.[i]));
+  return Boolean(a && typeof a === "object") && Object.keys(a).some((k) => !isText(k, a[k]) && missing(a[k], b?.[k]));
 }
 
 const square = (name, label, props) => h("button", { type: "button", class: "square", "aria-label": label, title: label, ...props }, icon(name));
 
-// Les deux langues gardent toujours le même nombre d'éléments, dans le même
-// ordre : chaque geste sur une liste s'applique aux deux.
+// Toutes les langues gardent toujours le même nombre d'éléments, dans le même
+// ordre : chaque geste sur une liste s'applique à toutes.
 function list(key, holders, name = NAMES[key]) {
   const lists = holders.map((o) => o[key]);
   const model = MODELS[key] ?? (lists[0][0] ? structuredClone(lists[0][0]) : { name: "", url: "" });
@@ -47,14 +50,14 @@ function list(key, holders, name = NAMES[key]) {
 
   const row = (item, i) => {
     const pair = lists.map((l) => l[i]);
-    const lang = view.lang === "en" ? 1 : 0;
+    const lang = Math.max(0, langs.codes.indexOf(view.lang === "both" ? store.data.display.defaultLanguage : view.lang));
     const title = h("b", {}), subtitle = h("small", {}), marks = h("span", { class: "chips" });
     const name = () => {
       title.textContent = titleOf(pair[lang]);
       subtitle.textContent = subtitleOf(pair[lang]);
       marks.replaceChildren(...[
         item.featured ? h("span", { class: "chip on" }, "En avant") : null,
-        missing(...pair) ? h("span", { class: "chip warn" }, "Traduction à compléter") : null].filter(Boolean));
+        langs.codes.some((code, n) => langs.shown.includes(code) && missing(pair[lang], pair[n])) ? h("span", { class: "chip warn" }, "Traduction à compléter") : null].filter(Boolean));
     };
     name();
     const body = h("div", { class: "body" });
@@ -138,31 +141,47 @@ function blocks(holders) {
   let group = null;
   for (const key of ordered(holders[0])) {
     const value = holders[0][key];
-    if (Array.isArray(value) && !WORDS.has(key)) { group = null; out.push(list(key, holders)); continue; }
-    if (value && typeof value === "object" && !WORDS.has(key)) {
+    if (Array.isArray(value) && !isText(key, value)) { group = null; out.push(list(key, holders)); continue; }
+    if (value && typeof value === "object" && !isText(key, value)) {
       group = null;
       out.push(h("section", { class: "part" }, h("h2", {}, NAMES[key] ?? key), blocks(holders.map((o) => o[key]))));
       continue;
     }
     if (!group) out.push(group = h("div", { class: "fields" }));
-    group.append(WORDS.has(key) ? words(key, holders) : leaf(key, holders));
+    group.append(isText(key, value) ? words(key, holders) : leaf(key, holders));
   }
   return out;
 }
 
 export async function content({ reload, sub }) {
-  await load();
   const key = SECTIONS[sub] ? sub : "work";
+  if (key === "display") return display({ reload });
+  await load();
   const [title, , text] = SECTIONS[key];
-  const both = LANGS.map(([lang]) => store.data[lang]);
-  const body = Array.isArray(both[0][key]) ? [list(key, both, title)] : blocks(both.map((b) => b[key]));
+  const { data } = store, old = data.edition2026;
+  if (key === "edition2026") Object.assign(langs, { codes: ["en", "fr"], shown: ["en", "fr"] });
+  else Object.assign(langs, { codes: LANGUAGES.map(([code]) => code).filter((code) => data[code]), shown: data.display.languages });
+  const holders = key === "edition2026" ? langs.codes.map((code) => old[code]) : SINGLE.has(key) ? [data[key]] : langs.codes.map((code) => data[code][key]);
+  const body = Array.isArray(holders[0]) ? [list(key, langs.codes.map((code) => data[code]), title)] : blocks(holders);
+  const sample = key === "theme" ? palette(data.theme, reload) : null;
+  if (sample) body.unshift(sample.box);
   // La liste est ce qu'on vient changer : elle passe avant les titres de la partie.
   if (LISTS.has(key)) {
     body.sort((a, b) => b.matches("section") - a.matches("section"));
     const i = body.findIndex((x) => x.matches(".fields"));
     if (i > 0) body[i] = h("section", { class: "part" }, h("h2", {}, "Textes de la partie"), body[i]);
   }
-  const choose = h("div", { class: "seg", role: "group", "aria-label": "Langue à l'écran" }, [["both", "Les deux"], ["fr", "Français"], ["en", "Anglais"]].map(([value, label]) =>
-    h("button", { type: "button", "aria-pressed": String(view.lang === value), onclick: () => { view.lang = value; reload(); } }, label)));
-  return [pageHead(title, text, choose), h("div", { class: "editor" }, body)];
+  return [pageHead(title, text, SINGLE.has(key) || langs.shown.length < 2 ? null : chooser(reload)), h("div", { class: "editor", oninput: sample?.draw }, body)];
+}
+
+function chooser(reload) {
+  const options = [["both", langs.shown.length > 2 ? "Toutes" : "Les deux"], ...langs.shown.map((code) => [code, frenchName(code)])];
+  const pick = (value) => { view.lang = value; reload(); };
+  if (options.length > 4) {
+    const select = h("select", { class: "inline", "aria-label": "Langue à l'écran", onchange: () => pick(select.value) }, options.map(([value, label]) => h("option", { value }, label)));
+    select.value = view.lang;
+    return select;
+  }
+  return h("div", { class: "seg", role: "group", "aria-label": "Langue à l'écran" }, options.map(([value, label]) =>
+    h("button", { type: "button", "aria-pressed": String(view.lang === value), onclick: () => pick(value) }, label)));
 }

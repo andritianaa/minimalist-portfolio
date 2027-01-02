@@ -27,8 +27,7 @@ services:
     environment:
       DATABASE_URL: postgres://portfolio:${DB_PASSWORD:?}@db:5432/portfolio
       SITE_URL: ${SITE_URL:-http://localhost:3000}
-      GITHUB_USERNAME: ${GITHUB_USERNAME:-}
-      TIME_ZONE: ${TIME_ZONE:-UTC}
+      EXTRA_ORIGIN: ${EXTRA_ORIGIN:-}
     volumes:
       - media:/data/media
     ports:

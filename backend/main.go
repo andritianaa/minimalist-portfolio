@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/signal"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"time"
 
@@ -21,14 +22,14 @@ var schema string
 
 type server struct {
 	db       *pgxpool.Pool
-	github   string // account whose contributions are read, none when empty
 	site     string // public address of the portfolio
 	mediaDir string
 	secure   bool // cookies over HTTPS only
 	origins  map[string]bool
 	logins   *limiter
 	collects *limiter
-	zone     *time.Location
+	zone     atomic.Pointer[time.Location] // when a day starts, set in the back office
+	wake     chan struct{}                 // a publication may have changed the settings
 }
 
 func env(key, fallback string) string {
@@ -56,10 +57,6 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
-	zone, err := time.LoadLocation(env("TIME_ZONE", "UTC"))
-	if err != nil {
-		return err
-	}
 	db, err := pgxpool.New(ctx, os.Getenv("DATABASE_URL"))
 	if err != nil {
 		return err
@@ -80,13 +77,14 @@ func run() error {
 
 	site := strings.TrimRight(env("SITE_URL", "http://localhost:3000"), "/")
 	s := &server{
-		db: db, site: site, zone: zone, github: os.Getenv("GITHUB_USERNAME"),
+		db: db, site: site, wake: make(chan struct{}, 1),
 		mediaDir: env("MEDIA_DIR", "/data/media"),
 		secure:   env("COOKIE_SECURE", "true") == "true",
 		origins:  map[string]bool{site: true},
 		logins:   newLimiter(5, 15*time.Minute),
 		collects: newLimiter(120, time.Minute),
 	}
+	s.zone.Store(time.UTC)
 	if extra := os.Getenv("EXTRA_ORIGIN"); extra != "" {
 		s.origins[extra] = true
 	}
@@ -99,10 +97,13 @@ func run() error {
 	if err := s.seed(ctx); err != nil {
 		return err
 	}
+	if _, err := s.readSettings(ctx); err != nil {
+		return err
+	}
 	go s.daily(ctx)
 
 	srv := &http.Server{
-		Addr: ":8080", Handler: s.routes(),
+		Addr: env("LISTEN", ":8080"), Handler: s.routes(),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       60 * time.Second,
 		WriteTimeout:      60 * time.Second,

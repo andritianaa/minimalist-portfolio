@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { CheckIcon, CopyIcon, DownloadIcon, MoonIcon, SunIcon, WhatsappIcon } from "@/components/site/icons";
 import { asset } from "@/lib/api";
-import type { Labels } from "@/lib/labels";
-import type { Site } from "@/lib/site";
+import type { Labels, Site } from "@/lib/site";
 import { toggleTheme } from "@/lib/theme";
 import { track } from "@/lib/track";
 
@@ -46,7 +45,7 @@ export function Actions({ contact, t, place }: { contact: Site["contact"]; t: La
         <span className="btn-in"><DownloadIcon />{t.downloadCv}</span>
       </a>
       <a className="btn btn-quiet" href={contact.whatsapp} target="_blank" rel="noreferrer" data-track="whatsapp" data-target={place}>
-        <span className="btn-in"><WhatsappIcon />{t.whatsapp}</span>
+        <span className="btn-in"><WhatsappIcon />{t.whatsappButton}</span>
       </a>
       {place === "hero" ? <CopyEmail email={contact.email} t={t} /> : null}
     </div>
@@ -64,8 +63,8 @@ export function ThemeToggle({ t }: { t: Labels }) {
         toggleTheme(event.currentTarget);
         track("theme", dark ? "light" : "dark");
       }}
-      aria-label={t.theme}
-      title={t.theme}
+      aria-label={t.themeButton}
+      title={t.themeButton}
     >
       <MoonIcon />
       <SunIcon />

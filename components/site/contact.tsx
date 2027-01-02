@@ -1,11 +1,12 @@
 import { Actions, CopyEmail } from "@/components/site/actions";
 import { Privacy } from "@/components/site/privacy";
 import { API_URL } from "@/lib/api";
-import { SITE_URL } from "@/lib/i18n";
-import type { Labels } from "@/lib/labels";
-import type { Site } from "@/lib/site";
+import { SITE_URL } from "@/lib/site-url";
+import type { Labels, Site } from "@/lib/site";
 
 export function Contact({ site, t }: { site: Site; t: Labels }) {
+  const { previousUrl } = site.settings;
+  const previous = previousUrl && URL.canParse(previousUrl, SITE_URL) ? new URL(previousUrl, SITE_URL) : null;
   return (
     <section className="contact panel screen" id="contact" data-section="contact">
       <div className="lead-row">
@@ -24,10 +25,12 @@ export function Contact({ site, t }: { site: Site; t: Labels }) {
           ))}
         </ul>
         <div className="foot-last">
-          <p className="foot-old">
-            {t.previous}{" "}
-            <a href="/2026" target="_blank" rel="noreferrer">{new URL(SITE_URL).host}/2026</a>
-          </p>
+          {previous ? (
+            <p className="foot-old">
+              {t.previousEdition}{" "}
+              <a href={previous.href} target="_blank" rel="noreferrer">{(previous.host + previous.pathname).replace(/\/$/, "")}</a>
+            </p>
+          ) : null}
           {API_URL ? <Privacy t={t} /> : null}
         </div>
       </footer>
