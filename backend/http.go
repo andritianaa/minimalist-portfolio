@@ -58,6 +58,11 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("POST /admin/api/publish", s.action(s.private(s.publish)))
 	mux.HandleFunc("GET /admin/api/versions", s.private(s.versions))
 	mux.HandleFunc("POST /admin/api/versions/{id}/restore", s.action(s.private(s.restore)))
+	mux.HandleFunc("GET /admin/api/resumes", s.private(s.listResumes))
+	mux.HandleFunc("POST /admin/api/resumes", s.action(s.private(s.addResume)))
+	mux.HandleFunc("GET /admin/api/resumes/{id}", s.private(s.getResume))
+	mux.HandleFunc("PUT /admin/api/resumes/{id}", s.action(s.private(s.putResume)))
+	mux.HandleFunc("DELETE /admin/api/resumes/{id}", s.action(s.private(s.deleteResume)))
 	mux.HandleFunc("GET /admin/api/media", s.private(s.listMedia))
 	mux.HandleFunc("POST /admin/api/media", s.action(s.private(s.uploadMedia)))
 	mux.HandleFunc("DELETE /admin/api/media/{id}", s.action(s.private(s.deleteMedia)))
@@ -78,8 +83,12 @@ func (s *server) headers(next http.Handler) http.Handler {
 		h.Set("Strict-Transport-Security", "max-age=31536000")
 		if strings.HasPrefix(r.URL.Path, "/admin") {
 			h.Set("Cache-Control", "no-store")
+			// The files of the resume engine carry their hash in their name.
+			if strings.HasPrefix(r.URL.Path, "/admin/engine/") && r.URL.Path != "/admin/engine/index.js" {
+				h.Set("Cache-Control", "private, max-age=31536000, immutable")
+			}
 			h.Set("X-Frame-Options", "DENY")
-			h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data: "+s.site+"; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
+			h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' https: data: blob: "+s.site+"; font-src 'self'; connect-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
 		}
 		next.ServeHTTP(w, r)
 	})

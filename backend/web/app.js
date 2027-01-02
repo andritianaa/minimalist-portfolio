@@ -1,8 +1,11 @@
 import { api, h, toast } from "./dom.js";
+import { closeBuilder } from "./cv/builder.js";
+import { resumes } from "./cv/list.js";
 import { account } from "./account.js";
 import { content } from "./content.js";
 import { icon } from "./icons.js";
 import { media, readFrom } from "./media.js";
+import { search } from "./search.js";
 import { SECTIONS } from "./sections.js";
 import { stats } from "./stats.js";
 import { forget, history, listen, load, paint, publish, save, store } from "./store.js";
@@ -13,12 +16,14 @@ const SCREENS = {
   visites: ["Visites", stats],
   visiteurs: ["Visiteurs", visitors],
   contenu: ["Contenu", content],
+  cv: ["CV et lettres", resumes],
   fichiers: ["Fichiers", media],
   compte: ["Compte", account],
 };
 const MENU = [
   ["", [["visites", "Visites", "chart-no-axes-column"], ["visiteurs", "Visiteurs", "users"]]],
   ["Contenu du site", Object.entries(SECTIONS).map(([key, [title, image]]) => ["contenu/" + key, title, image])],
+  ["Candidatures", [["cv", "CV et lettres", "file-text"]]],
   ["Réglages", [["fichiers", "Fichiers", "image"], ["compte", "Compte", "lock"]]],
 ];
 const narrow = matchMedia("(max-width: 900px)");
@@ -86,6 +91,9 @@ async function show({ keep = false } = {}) {
   document.querySelector(".side [aria-current]")?.scrollIntoView({ block: "nearest" });
   drawer(false);
   const main = document.querySelector("main");
+  const editing = key === "cv" && !!sub;
+  document.querySelector(".page").classList.toggle("editing", editing);
+  if (!editing) await closeBuilder();
   const top = scrollY;
   if (!keep) main.replaceChildren(skeleton());
   try {
@@ -117,6 +125,7 @@ function leave() {
 }
 
 async function logout() {
+  await closeBuilder();
   if (store.dirty && !(await save())) return;
   try {
     await api("logout", { method: "POST" });
@@ -126,6 +135,28 @@ async function logout() {
   }
 }
 
+/** Le menu réduit à ses icônes ; le choix est gardé dans ce navigateur. */
+function shrink(button) {
+  const small = !document.documentElement.classList.contains("slim");
+  document.documentElement.classList.toggle("slim", small);
+  try { localStorage.setItem("menu", small ? "slim" : "full"); } catch { /* stockage refusé */ }
+  paintShrink(button);
+}
+function paintShrink(button) {
+  const small = document.documentElement.classList.contains("slim"), label = small ? "Agrandir le menu" : "Réduire le menu";
+  button.replaceChildren(icon(small ? "panel-open" : "panel-close"), h("span", {}, label));
+  button.setAttribute("aria-expanded", String(!small));
+  button.title = label;
+  document.querySelectorAll(".side nav a").forEach((a) => { if (small) a.title = a.textContent; else a.removeAttribute("title"); });
+}
+
+const PAGES = MENU.flatMap(([, entries]) => entries.map(([key, name, image]) => [key, name, image, key.startsWith("contenu/") ? SECTIONS[key.slice(8)][2] : ""]));
+const find = () => search(PAGES, [
+  { title: "Publier", more: "Mettre le brouillon en ligne", image: "upload", go: () => document.getElementById("publish").click() },
+  { title: "Versions publiées", more: "Revenir à une version précédente", image: "history", go: () => history().catch((e) => toast(e.message, { bad: true })) },
+  { title: "Voir le site", more: me.site, image: "external-link", go: () => window.open(me.site, "_blank", "noreferrer") },
+]);
+
 function theme() {
   const button = h("button", { type: "button", onclick: () => {
     const dark = document.documentElement.classList.toggle("dark");
@@ -134,7 +165,8 @@ function theme() {
   } });
   const draw = () => {
     const dark = document.documentElement.classList.contains("dark");
-    button.replaceChildren(icon(dark ? "sun" : "moon"), dark ? "Thème clair" : "Thème sombre");
+    button.replaceChildren(icon(dark ? "sun" : "moon"), h("span", {}, dark ? "Thème clair" : "Thème sombre"));
+    button.title = dark ? "Thème clair" : "Thème sombre";
   };
   draw();
   return button;
@@ -148,13 +180,15 @@ async function start() {
     if (e.status !== 401) toast(e.message, { bad: true });
     return login();
   }
+  const fold = h("button", { type: "button", class: "shrink", onclick: () => shrink(fold) });
   app.replaceChildren(
     h("aside", { class: "side" },
-      h("a", { class: "brand", href: "#visites" }, h("img", { src: "icon.svg", alt: "", width: 24, height: 24 }), "Portfolio", h("span", {}, "admin")),
+      h("a", { class: "brand", href: "#visites" }, h("img", { src: "icon.svg", alt: "", width: 24, height: 24 }), h("b", {}, "Portfolio"), h("span", {}, "admin")),
+      h("button", { type: "button", class: "finder", "aria-label": "Rechercher", title: "Rechercher (Ctrl+K)", onclick: find }, icon("search"), h("span", {}, "Rechercher"), h("kbd", {}, "Ctrl K")),
       h("nav", { "aria-label": "Administration" }, MENU.map(([title, entries]) => h("div", {},
         title ? h("p", {}, title) : null,
-        entries.map(([key, name, image]) => h("a", { href: "#" + key, "data-screen": key }, icon(image), name))))),
-      h("footer", {}, theme(), h("div", { class: "who" }, h("span", { title: me.email }, me.email),
+        entries.map(([key, name, image]) => h("a", { href: "#" + key, "data-screen": key }, icon(image), h("span", {}, name)))))),
+      h("footer", {}, theme(), fold, h("div", { class: "who" }, h("span", { title: me.email }, me.email),
         h("button", { type: "button", class: "square", "aria-label": "Se déconnecter", title: "Se déconnecter", onclick: logout }, icon("log-out"))))),
     h("div", { class: "veil", hidden: true, onclick: () => drawer(false) }),
     h("div", { class: "page" },
@@ -167,6 +201,7 @@ async function start() {
           h("button", { type: "button", class: "btn small main", id: "publish", disabled: true, onclick: publish }, "Publier"))),
       h("main", {})));
   drawer(false);
+  paintShrink(fold);
   paint();
   if (where()[0] !== "contenu") load().catch(() => {});
   await show();
@@ -177,6 +212,11 @@ listen(async () => {
   else await load().catch((e) => toast(e.message, { bad: true }));
 });
 window.addEventListener("hashchange", () => { if (me) show(); });
+window.addEventListener("keydown", (event) => {
+  if (!me || !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
+  event.preventDefault();
+  find();
+});
 window.addEventListener("keydown", (event) => { if (event.key === "Escape" && document.querySelector(".side.open")) { drawer(false); document.getElementById("menu").focus(); } });
 narrow.addEventListener("change", () => drawer(false));
 start();

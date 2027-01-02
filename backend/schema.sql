@@ -82,3 +82,13 @@ create table if not exists github_account (
   username text not null,
   since int not null
 );
+-- CVs and letters written in the back office, in the format of Reactive Resume.
+create table if not exists resume (
+  id bigserial primary key,
+  name text not null,
+  lang text not null,
+  data jsonb not null,
+  revision bigint not null default 1,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);

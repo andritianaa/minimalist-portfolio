@@ -1,0 +1,33 @@
+{
+  "name": "resume-engine",
+  "private": true,
+  "type": "module",
+  "description": "Bundles the layout engine of Reactive Resume (MIT) for the back office",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@bramus/specificity": "2.4.7",
+    "@formepdf/core": "0.34.1",
+    "@formepdf/react": "0.34.1",
+    "@sindresorhus/slugify": "4.0.1",
+    "@uiw/color-convert": "2.10.20",
+    "cn": "0.5.2",
+    "css-tree": "3.2.1",
+    "docx": "9.25.0",
+    "esbuild": "0.28.2",
+    "fast-json-patch": "3.2.1",
+    "fast-png": "8.0.0",
+    "fflate": "0.8.4",
+    "harfbuzzjs": "1.6.4",
+    "node-html-parser": "9.1.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-reconciler": "0.34.0",
+    "unique-names-generator": "4.7.1",
+    "uuid": "14.0.3",
+    "wink-porter2-stemmer": "2.0.1",
+    "zod": "4.6.7"
+  }
+}

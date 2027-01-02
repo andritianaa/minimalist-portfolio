@@ -10,6 +10,25 @@ import { changed, load, store } from "./store.js";
 
 const LISTS = new Set(["work", "journey", "stack", "community", "posts"]);
 const open = new WeakSet(); // éléments dépliés
+let target = null;
+
+/** Mène au champ qui contient ce texte : ouvre la partie, déplie les éléments, pose le curseur. */
+export function jump(section, path, value, lang) {
+  target = { section, path, value };
+  if (lang && view.lang !== "both" && view.lang !== lang) view.lang = "both";
+  const to = "#contenu/" + section;
+  if (location.hash === to) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = to;
+}
+function unfold(holders) {
+  const { path, value } = target;
+  target = null;
+  for (const holder of holders) path.reduce((o, key) => { const next = o?.[key]; if (Array.isArray(o) && next && typeof next === "object") open.add(next); return next; }, holder);
+  const look = (tries) => {
+    const el = [...document.querySelectorAll(".editor input, .editor textarea")].find((x) => x.value === value || x.value.split(/\n|, /).includes(value));
+    if (el) { el.scrollIntoView({ block: "center" }); el.focus({ preventScroll: true }); } else if (tries) setTimeout(look, 60, tries - 1);
+  };
+  setTimeout(look, 0, 20);
+}
 
 const blank = (v) => Array.isArray(v) ? [] : v && typeof v === "object"
   ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, blank(x)])) : typeof v === "boolean" ? false : "";
@@ -162,6 +181,7 @@ export async function content({ reload, sub }) {
   if (key === "edition2026") Object.assign(langs, { codes: ["en", "fr"], shown: ["en", "fr"] });
   else Object.assign(langs, { codes: LANGUAGES.map(([code]) => code).filter((code) => data[code]), shown: data.display.languages });
   const holders = key === "edition2026" ? langs.codes.map((code) => old[code]) : SINGLE.has(key) ? [data[key]] : langs.codes.map((code) => data[code][key]);
+  if (target?.section === key) unfold(holders);
   const body = Array.isArray(holders[0]) ? [list(key, langs.codes.map((code) => data[code]), title)] : blocks(holders);
   const sample = key === "theme" ? palette(data.theme, reload) : null;
   if (sample) body.unshift(sample.box);
