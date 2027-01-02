@@ -112,3 +112,9 @@ My own site reads its content from a small API with a back office, which is not 
 ## Built with
 
 [Next.js 15](https://nextjs.org), [React 19](https://react.dev), [TypeScript](https://www.typescriptlang.org) and [Tailwind CSS 4](https://tailwindcss.com).
+
+## License
+
+The code is under the [MIT license](LICENSE): use it, change it and publish it, for free, as long as you keep the copyright notice.
+
+The license does not cover my personal content: the texts in `content/`, and the photos, project images, share images and CV in `public/`. Replace them with your own. Brand logos belong to their owners.
